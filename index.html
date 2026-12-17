@@ -358,7 +358,7 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
       <div id="mann3d" class="t3box">
         <div class="t3-hud"><div class="t3-sc" id="m3t" style="font-size:30px">Coberturas de suelo</div><div class="t3-q" id="m3q"></div></div>
         <div class="t3-zn chips" id="m3zones" style="top:auto;bottom:16px;left:14px;right:14px;max-width:none;justify-content:center"></div>
-        <div class="t3-ctl" style="left:auto;right:14px;bottom:auto;top:14px"><button class="chip t3-play" id="m3play" aria-label="Pausar">❚❚</button><button class="chip" id="m3map">Mapa 2D</button></div>
+        <div class="t3-ctl" style="left:auto;right:14px;bottom:auto;top:14px"><button class="chip" id="m3map">Mapa 2D</button></div>
       </div>
       <div class="fcap">Coberturas de suelo y Manning asignados sobre el DEM en 3D (relieve ×2.5); la cobertura elegida se eleva en proporción a su n. Raster de coberturas del modelo HEC-RAS.</div>
       <div hidden><img id="mann2d" src="img/manning.jpg" alt="Coberturas y Manning"></div>
@@ -493,7 +493,7 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
     <div class="col" style="gap:8px;min-height:0">
       <div id="t3d">
         <div class="t3-hud"><div class="t3-sc" id="t3sc">T = 100 años</div><div class="t3-q" id="t3q"></div></div>
-        <div class="t3-ctl"><div class="chips" id="t3chips"></div><button class="chip t3-play" id="t3play" aria-label="Pausar">❚❚</button></div>
+        <div class="t3-ctl"><div class="chips" id="t3chips"></div></div>
         <div class="t3-leg"><span>Profundidad</span><i></i><span>0</span><span>3 m</span><span>≥ 6 m</span></div>
         <div class="t3-hint">Arrastra para girar · pellizca para acercar</div>
       </div>
@@ -963,6 +963,14 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
  draw();info();}
 
 /* ---- modelo 3D animado ---- */
+/* ---- encuadre fijo de los modelos 3D: todo el terreno visible, norte arriba ---- */
+function FIT(cam,ctl,bb,pol,mx,my,dy){const c=bb.getCenter(new THREE.Vector3());ctl.target.copy(c);
+ const dir=new THREE.Vector3(0,Math.cos(pol),Math.sin(pol)),P=[];for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z])P.push(new THREE.Vector3(x,y,z));
+ cam.updateProjectionMatrix();let lo=50,hi=cam.far*.8;
+ for(let it=0;it<40;it++){const d=(lo+hi)/2;cam.position.copy(c).addScaledVector(dir,d);cam.lookAt(c);cam.updateMatrixWorld();
+  let ok=true;for(const q of P){const v=q.clone().project(cam);if(Math.abs(v.x)>mx||v.y-dy>my||dy-v.y>my){ok=false;break}}if(ok)hi=d;else lo=d}
+ cam.position.copy(c).addScaledVector(dir,hi);ctl.update()}
+function BB(pos,M,n){const bb=new THREE.Box3();const v=new THREE.Vector3();for(let k=0;k<n;k++)if(M[k]&1){v.set(pos[3*k],pos[3*k+1],pos[3*k+2]);bb.expandByPoint(v)}return bb}
 /* ---- brújula de los modelos 3D: la aguja apunta al norte (−z de la malla) ---- */
 function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div');el.className='ncmp';
  el.innerHTML='<div class="r"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="#c9bfa8" stroke-width="1.5"/><path d="M39 13 L46 39 L39 35 L32 39Z" fill="#c0392b"/><path d="M39 65 L46 39 L39 43 L32 39Z" fill="#7d8b91"/><circle cx="39" cy="39" r="3" fill="#123"/></svg><b>N</b></div>';
@@ -972,15 +980,14 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
 
 {const box=$('#t3d'),sec=$('#s-inund');const SC=[['Marzo',11],['Julio',3],['T2',12],['T10',14],['T100',17]];
  ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
- let ready=false,failed=false,idx=4,tt=1,playing=true,lastSwitch=0,R,scene,cam,ctl,wGeo,H,TZ,M,n,zmid,start=null;const VE=2.5,HOLD=3400,STEPS=80;
+ let ready=false,failed=false,idx=4,tt=1,playing=false,lastSwitch=0,R,scene,cam,ctl,wGeo,H,TZ,M,n,zmid,start=null,bb,moved=false;const VE=2.5,HOLD=3400,STEPS=80;
  $('#t3chips').innerHTML=SC.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
  function hud(i){const d=D[SC[i][1]];$('#t3sc').textContent=nm(d[0]);$('#t3q').innerHTML=`${fmt(d[1],1)} m³/s · <b>${fmt(d[2])} ha</b> inundadas · barra mojada ${fmt(d[4])} %`;$$('#t3chips .chip').forEach((b,k)=>b.classList.toggle('on',k===i))}
  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
  function current(){if(tt>=1)return H[idx];const e=ease(tt),T=H[idx],c=new Float32Array(n);for(let k=0;k<n;k++)c[k]=start[k]+(T[k]-start[k])*e;return c}
  function show(i){if(ready){start=current().slice();tt=0}idx=i;lastSwitch=performance.now();hud(i);window.AREA&&AREA.set(SC[i][1])}
- function pick(i){playing=false;$('#t3play').textContent='▶';show(i)}
+ function pick(i){show(i)}
  $$('#t3chips .chip').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
- $('#t3play').onclick=()=>{playing=!playing;$('#t3play').textContent=playing?'❚❚':'▶';if(playing)show((idx+1)%SC.length)};
  window.T3={fromChart(ci){const k=SC.findIndex(c=>c[1]===ci);if(k>=0&&k!==idx)pick(k)}};
  function init(){if(ready||failed)return;if(!window.THREE||!window.TRAMO3D){failed=true;box.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:0;display:grid;place-items:center;color:#566870">No se pudo cargar el modelo 3D</div>');return}
   try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){failed=true;return}
@@ -1001,15 +1008,15 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
   scene.add(new THREE.Mesh(tGeo,new THREE.MeshBasicMaterial({map:tex})));
   wGeo=new THREE.BufferGeometry();wGeo.setAttribute('position',new THREE.BufferAttribute(wPos,3));wGeo.setAttribute('color',new THREE.BufferAttribute(wCol,3));wGeo.setIndex(wi);
   scene.add(new THREE.Mesh(wGeo,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.88})));
-  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=.35;ctl.maxPolarAngle=1.3;ctl.minDistance=400;ctl.maxDistance=6000;ctl.target.set(0,-20,30);
-  cam.position.set(560,1250,1450);ctl.update();ctl.addEventListener('start',()=>{ctl.autoRotate=false});
+  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=false;ctl.maxPolarAngle=1.3;ctl.minDistance=400;ctl.maxDistance=12000;bb=BB(tPos,M,n);
+  ctl.addEventListener('start',()=>{moved=true});
   ready=true;start=H[idx];setW(H[idx]);resize();new ResizeObserver(resize).observe(box)}
  const C0=[.62,.87,.95],C1=[.2,.6,.83],C2=[.06,.22,.52];
  function setW(W){const p=wGeo.attributes.position.array,c=wGeo.attributes.color.array;
   for(let k=0;k<n;k++){if(!(M[k]&2))continue;const h=W[k];p[3*k+1]=(h-zmid)*VE;const d=Math.max(0,Math.min(1,(h-TZ[k])/6));
    let q,a,b;if(d<.5){q=d/.5;a=C0;b=C1}else{q=(d-.5)/.5;a=C1;b=C2}c[3*k]=a[0]+(b[0]-a[0])*q;c[3*k+1]=a[1]+(b[1]-a[1])*q;c[3*k+2]=a[2]+(b[2]-a[2])*q}
   wGeo.attributes.position.needsUpdate=true;wGeo.attributes.color.needsUpdate=true}
- function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!moved)FIT(cam,ctl,bb,.75,.94,.78,-.02)}
  let was=false;
  function frame(now){requestAnimationFrame(frame);const on=sec.classList.contains('on');if(!on){was=false;return}
   if(!ready){init();if(!ready)return}
@@ -1079,14 +1086,13 @@ if($('#zona3d')){const box=$('#zona3d'),sec=box.closest('section');const VE=4;
   ['Residencial','Residencial · n = 0.020','Pavimento: las viviendas ya están en el DEM',4,.02],
   ['Sin clasificar','Sin clasificar · n = 0.045','Resto del dominio, con el valor de planicie',5,.045]];
  ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
- let ready=false,failed=false,idx=0,playing=true,last=0,R,scene,cam,ctl,mat,lift=0,dim=0;const HOLD=3600;
+ let ready=false,failed=false,idx=0,playing=false,last=0,R,scene,cam,ctl,mat,lift=0,dim=0,bb,moved=false;const HOLD=3600;
  $('#m3zones').innerHTML=C.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
  function hud(i){$('#m3t').textContent=C[i][1];$('#m3q').textContent=C[i][2];$$('#m3zones .chip').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$$('tr[data-c]').forEach(r=>r.classList.toggle('on',+r.dataset.c===C[i][3]))}
  function go(i){idx=i;last=performance.now();hud(i);if(ready){mat.uniforms.sel.value=C[i][3];lift=0}}
- const stop=()=>{playing=false;$('#m3play').textContent='▶'};
+ const stop=()=>{playing=false};
  $$('#m3zones .chip').forEach(b=>b.onclick=()=>{stop();go(+b.dataset.i)});
  $$('tr[data-c]').forEach(r=>r.onclick=()=>{stop();go(C.findIndex(c=>c[3]===+r.dataset.c))});
- $('#m3play').onclick=()=>{playing=!playing;$('#m3play').textContent=playing?'❚❚':'▶';last=performance.now()};
  $('#m3map').onclick=()=>openLB($('#mann2d').src);
  function init(){if(ready||failed)return;if(!window.THREE||!window.TRAMO3D||!window.MANN3D){failed=true;return}
   try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){failed=true;return}
@@ -1105,10 +1111,10 @@ if($('#zona3d')){const box=$('#zona3d'),sec=box.closest('section');const VE=4;
    vertexShader:'uniform sampler2D cls;uniform float sel;uniform float lift;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float k=floor(texture2D(cls,uv).r*255./40.+.5);if(sel>0.&&abs(k-sel)<.5)p.y+=lift;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
    fragmentShader:'uniform sampler2D col;uniform sampler2D cls;uniform float sel;uniform float dim;varying vec2 vUv;void main(){vec4 c=texture2D(col,vUv);float k=floor(texture2D(cls,vUv).r*255./40.+.5);if(abs(k-5.)<.5){float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=vec3(.68,.58,.88)*(.5+.6*l);}if(sel>0.&&abs(k-sel)>.5){float g=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(g*.9+.08),dim);}gl_FragColor=c;}'});
   scene.add(new THREE.Mesh(geo,mat));
-  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=.35;ctl.maxPolarAngle=1.3;ctl.minDistance=250;ctl.maxDistance=6000;
-  ctl.target.set(0,-20,40);cam.position.set(300,2700,2400);ctl.update();ctl.addEventListener('start',()=>{ctl.autoRotate=false});
+  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=false;ctl.maxPolarAngle=1.3;ctl.minDistance=250;ctl.maxDistance=12000;
+  bb=BB(pos,M,n);bb.max.y+=450;ctl.addEventListener('start',()=>{moved=true});
   ready=true;resize();new ResizeObserver(resize).observe(box);go(idx)}
- function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!moved)FIT(cam,ctl,bb,.75,.94,.7,-.06)}
  let was=false;
  function frame(){requestAnimationFrame(frame);const now=performance.now();if(!sec.classList.contains('on')){was=false;return}
   if(!ready){init();if(!ready)return}
