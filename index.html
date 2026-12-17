@@ -399,7 +399,7 @@ svg text{font-family:var(--b)}
 <!-- 5 MODELACIÓN -->
 <section class="s" data-sec="5" data-t="Rugosidad">
   <div class="hd"><b>5</b>Modelación y análisis hidráulico · Rugosidad</div>
-  <h2>Manning por cobertura de suelo, sin datos para calibrar</h2>
+  <h2>Rugosidad de Manning por cobertura</h2>
   <div class="body c2w">
     <div class="col" style="gap:6px;min-height:0">
       <div id="mann3d" class="t3box">
@@ -418,11 +418,12 @@ svg text{font-family:var(--b)}
           <tr data-c="1" style="cursor:pointer"><td><span class="tag" style="background:#cfe7ec">Cauce</span> <span class="xs">cursos mayores, 0.025–0.060</span></td><td class="n"><b>0.040</b></td></tr>
           <tr data-c="2" style="cursor:pointer"><td><span class="tag" style="background:#e1ecc8">Planicie</span> <span class="xs">pasto alto, 0.030–0.050</span></td><td class="n"><b>0.045</b></td></tr>
           <tr data-c="3" style="cursor:pointer"><td><span class="tag" style="background:#c7dfc0">Bosque</span> <span class="xs">árboles y troncos</span></td><td class="n"><b>0.100</b></td></tr>
-          <tr data-c="4" style="cursor:pointer"><td><span class="tag" style="background:#eadbd6">Residencial</span> <span class="xs">hormigón sin alisar</span></td><td class="n"><b>0.020</b></td></tr>
+          <tr data-c="4" style="cursor:pointer"><td><span class="tag" style="background:#f2e2a0">Residencial</span> <span class="xs">hormigón sin alisar</span></td><td class="n"><b>0.020</b></td></tr>
           <tr data-c="5" style="cursor:pointer"><td><span class="tag" style="background:#e4e4e4">Sin clasificar</span> <span class="xs">resto del dominio</span></td><td class="n"><b>0.045</b></td></tr>
         </tbody>
       </table>
-      <p class="sm">La zona residencial va como superficie pavimentada porque las viviendas ya están en el DEM como obstáculos. Fuente: Manual de Carreteras Vol. 3, Tablas 3.707.104.A y 3.705.1.A (Dirección de Vialidad, 2025), basadas en Chow (1959).</p>
+      <p class="sm" style="margin:0">Residencial como superficie pavimentada: las viviendas ya están en el DEM como obstáculos.</p>
+      <p class="xs" style="margin:6px 0 0">Fuente: MC Vol. 3 <span class="cit">(Dirección de Vialidad, 2025)</span>, basado en Chow <span class="cit">(1959)</span>.</p>
     </div>
   </div>
 </section>
