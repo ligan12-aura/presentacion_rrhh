@@ -425,24 +425,26 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
 <section class="s" data-sec="5" data-t="Transporte y socavación">
   <div class="hd"><b>5</b>Modelación hidráulica y de sedimentos · Modelo y socavación</div>
   <h2>Modelo de transporte y socavación</h2>
-  <div class="body c2">
+  <div class="body c2" style="grid-template-rows:auto auto;align-content:start">
     <div class="col">
       <div class="eq"><math display="block"><msubsup><mi>q</mi><mi>b</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><msub><mi>q</mi><mi>b</mi></msub><msqrt><mo>(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo><mspace width="0.15em"/><mi>g</mi><mspace width="0.1em"/><msup><mi>d</mi><mn>3</mn></msup></msqrt></mfrac><mo>=</mo><mn>8</mn><msup><mrow><mo>(</mo><mi>θ</mi><mo>−</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></math><div class="xs">Meyer-Peter y Müller (1948)</div></div>
       <div class="eqs" style="display:grid;gap:16px">
         <div class="eq"><math display="block"><mi>θ</mi><mo>=</mo><mfrac><msub><mi>τ</mi><mi>b</mi></msub><mrow><mo>(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo>−</mo><mi>ρ</mi><mo>)</mo><mspace width="0.1em"/><mi>g</mi><mspace width="0.1em"/><mi>d</mi></mrow></mfrac></math><div class="xs">Parámetro de Shields</div></div>
       </div>
-      <div class="tcap">Esfuerzos críticos según Meyer-Peter y Müller (1948), con θ<sub>c</sub> = 0.047.</div>
-      <table class="tight">
-        <thead><tr><th>Umbral de movimiento</th><th class="n">d [mm]</th><th class="n">τ<sub>c</sub> [Pa]</th></tr></thead>
-        <tbody>
-          <tr><td>d<sub>10</sub></td><td class="n">36.7</td><td class="n hl">27.9</td></tr>
-          <tr><td>d<sub>50</sub></td><td class="n">151.5</td><td class="n hl">115.3</td></tr>
-        </tbody>
-      </table>
     </div>
     <div class="col">
       <div class="card"><h3>Configuración</h3><p class="sm">Capa activa de espesor d<sub>90</sub>, velocidad de caída de Soulsby (1997), carga de equilibrio en ENTRADA y SALIDA.</p></div>
       <div class="card acc"><h3>Criterio de movilidad</h3><p style="margin:0">El lecho se mueve donde el esfuerzo de corte τ<sub>b</sub> supera el esfuerzo crítico τ<sub>c</sub> de la tabla.</p></div>
+    </div>
+    <div style="grid-column:1/-1;justify-self:center;width:62%">
+        <div class="tcap">Esfuerzos críticos según Meyer-Peter y Müller (1948), con θ<sub>c</sub> = 0.047.</div>
+        <table class="tight">
+          <thead><tr><th>Umbral de movimiento</th><th class="n">d [mm]</th><th class="n">τ<sub>c</sub> [Pa]</th></tr></thead>
+          <tbody>
+            <tr><td>d<sub>10</sub></td><td class="n">36.7</td><td class="n hl">27.9</td></tr>
+            <tr><td>d<sub>50</sub></td><td class="n">151.5</td><td class="n hl">115.3</td></tr>
+          </tbody>
+        </table>
     </div>
   </div>
 </section>
