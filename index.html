@@ -550,26 +550,21 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
   </div>
 </section>
 
-<section class="s" data-sec="6" data-t="Movilidad del lecho" style="padding-right:770px">
+<section class="s" data-sec="6" data-t="Movilidad del lecho" style="padding-right:790px">
   <div class="hd"><b>6</b>Resultados · Movilidad del lecho</div>
   <h2 style="font-size:42px;white-space:nowrap">Movilidad del lecho por escenario</h2>
   <div class="body" style="grid-template-columns:1fr">
     <div class="col">
       <div class="chips" id="tauchips" style="gap:8px"></div>
-      <div class="bars" id="taubars" style="margin-top:34px"></div>
+      <div class="bars" id="taubars" style="margin-top:46px"></div>
       <div class="fcap">Percentil 90 del esfuerzo de corte τ<sub>90</sub> [Pa], régimen permanente, lecho fijo. Líneas: umbrales del d<sub>10</sub> (27.9 Pa) y del d<sub>50</sub> (115.3 Pa).</div>
       <div class="card" id="tauinfo" style="margin-top:auto;padding:14px 22px"></div>
       <ul class="l" style="margin-top:0"><li class="w">Con caudales medios solo se mueve R3; la barra no supera el umbral ni con T&nbsp;=&nbsp;100 años (9.8 Pa).</li></ul>
     </div>
-    <div style="position:absolute;top:28px;right:44px;bottom:108px;width:700px;display:flex;flex-direction:column;gap:6px">
-      <div id="tau3d" class="t3box">
-        <div class="t3-hud"><div class="t3-sc" style="font-size:30px">Esfuerzo de corte τ<sub>b</sub></div><div class="t3-q" id="tau3sc"></div></div>
-        <div class="t3-leg tl"><span>τ<sub>b</sub> [Pa]</span><b style="background:#dcdcdc"></b><em>&lt; 5</em><b style="background:#96c8e4"></b><em>5–27.9</em><b style="background:#fa8c32"></b><em>27.9–115.3 (mueve el d₁₀)</em><b style="background:#a50f19"></b><em>&gt; 115.3 (mueve el d₅₀)</em></div>
-        <div class="t3-zn chips" id="tau3zones"></div>
-        <div class="t3-ctl"><div class="chips" id="tau3chips"></div><button class="chip" id="tau3map">Mapa 2D</button></div>
-      </div>
-      <div class="fcap">Esfuerzo de corte por umbral sobre el DEM en 3D (relieve ×2.5) para el escenario elegido a la izquierda; régimen permanente, lecho fijo. Toca una zona para acercarte.</div>
-      <div hidden><img class="pz" src="img/tau_a.jpg" alt="Esfuerzo de corte, julio" data-z='{"R1": [0.68, 0.06, 0.99, 0.32], "R2": [0.44, 0.14, 0.9, 0.72], "Barra": [0.5, 0.33, 0.8, 0.68], "R3": [0.05, 0.24, 0.5, 0.78]}'><img class="pz" src="img/tau_b.jpg" alt="Esfuerzo de corte, T = 10 años" data-z='{"R1": [0.68, 0.06, 0.99, 0.32], "R2": [0.44, 0.14, 0.9, 0.72], "Barra": [0.5, 0.33, 0.8, 0.68], "R3": [0.05, 0.24, 0.5, 0.78]}'></div>
+    <div style="position:absolute;top:28px;right:44px;bottom:108px;width:720px;display:flex;flex-direction:column;justify-content:center;gap:10px">
+      <figure style="flex:none"><div style="font:700 26px var(--h);color:var(--deep);margin:0 0 6px 4px">Esfuerzo de corte τ<sub>b</sub> · <span id="tau2sc" style="font-weight:600;color:#566870"></span></div><img id="tau2img" src="img/tau2d/Jul.jpg" alt="Mapa de esfuerzo de corte" data-z='{"R1": [0.68, 0, 1, 0.33], "R2": [0.4, 0.06, 0.93, 0.93], "Barra": [0.47, 0.34, 0.82, 0.87], "R3": [0, 0.21, 0.47, 1]}' style="height:auto;flex:none">
+        <div class="chips" style="gap:6px 16px;font-size:18px;margin-top:8px;align-items:center"><span><i style="display:inline-block;width:22px;height:16px;background:#dcdcdc;margin-right:6px;vertical-align:middle"></i>&lt; 5 Pa</span><span><i style="display:inline-block;width:22px;height:16px;background:#96c8e4;margin-right:6px;vertical-align:middle"></i>5–27.9</span><span><i style="display:inline-block;width:22px;height:16px;background:#fa8c32;margin-right:6px;vertical-align:middle"></i>27.9–115.3 (mueve el d₁₀)</span><span><i style="display:inline-block;width:22px;height:16px;background:#a50f19;margin-right:6px;vertical-align:middle"></i>&gt; 115.3 (mueve el d₅₀)</span><span><i style="display:inline-block;width:18px;height:18px;border:3px solid #7e30c8;border-radius:50%;margin-right:6px;vertical-align:middle"></i>Escalones del DEM</span></div>
+        <figcaption>Esfuerzo de corte por umbral para el escenario elegido a la izquierda; régimen permanente, lecho fijo. Toca el mapa para ampliarlo.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -768,7 +763,6 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
 <script src="js/three.min.js"></script>
 <script src="js/OrbitControls.js"></script>
 <script src="js/tramo3d_data.js"></script>
-<script src="js/tau3d_all.js"></script>
 <script src="js/zona3d_data.js"></script>
 <script src="js/mann3d_data.js"></script>
 <script>
@@ -1085,59 +1079,6 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
   ctl.update();R.render(scene,cam);NC(box,cam,ctl)}
  hud(0);requestAnimationFrame(frame);}
 
-/* ---- esfuerzo de corte en 3D ---- */
-{const box=$('#tau3d'),sec=box.closest('section');const SC=D.map(d=>[d[0],nm(d[0])+' · '+fmt(d[1],1)+' m³/s']);
- const ZN={R1:[1150,-680,1100],R2:[694,300,1300],Barra:[364,273,1100],R3:[-806,300,1400]};
- ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
- let ready=false,failed=false,idx=0,mixT=0,mixGoal=0,playing=true,last=0,R,scene,cam,ctl,mat,fly=null,labels={};const HOLD=3200,VE=2.5;
- $('#tau3chips').innerHTML=`<button class="chip t3-play" id="tau3play" aria-label="Pausar">❚❚</button>`;
- $('#tau3zones').innerHTML=['Todo',...Object.keys(ZN)].map(k=>`<button class="chip" data-k="${k}">${k}</button>`).join('');
- function hud(i){$('#tau3sc').textContent=SC[i][1];window.TAUSEL&&TAUSEL(i)}
- let cur=-1,texs={};
- function show(i){idx=i;last=performance.now();hud(i);if(!ready)return;if(cur<0){mat.uniforms.a.value=tex(i);mat.uniforms.b.value=tex(i);cur=i;return}
-  if(i===cur)return;mat.uniforms.a.value=mixT>.5?mat.uniforms.b.value:mat.uniforms.a.value;mat.uniforms.b.value=tex(i);mixT=0;mixGoal=1;cur=i}
- window.TAU3={pick:i=>{playing=false;$('#tau3play').textContent='▶';show(i)}};
- $('#tau3play').onclick=()=>{playing=!playing;$('#tau3play').textContent=playing?'❚❚':'▶';last=performance.now()};
- const HOME={t:[0,-20,40],p:[300,3000,2600]};
- function flyTo(k){if(!ready)return;$$('#tau3zones .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===k));ctl.autoRotate=false;
-  let t,p;if(k==='Todo'){t=HOME.t;p=HOME.p;ctl.autoRotate=true}else{const z=ZN[k];t=[z[0],-10,z[1]];p=[z[0]+z[2]*.15,z[2]*1.25,z[1]+z[2]*.95]}
-  fly={t0:ctl.target.clone(),p0:cam.position.clone(),t1:new THREE.Vector3(...t),p1:new THREE.Vector3(...p),s:performance.now()}}
- $$('#tau3zones .chip').forEach(b=>b.onclick=()=>flyTo(b.dataset.k));
- $('#tau3map').onclick=()=>{const k=SC[idx][0],ims=sec.querySelectorAll('img.pz');if(k==='Jul'||k==='T10'){const im=ims[k==='Jul'?0:1];openLB(im.src,im.dataset.z)}else openLB(TAU3D[k])};
- function tex(i){const k=SC[i][0];if(texs[k])return texs[k];const im=new Image(),t=new THREE.Texture(im);im.onload=()=>{t.needsUpdate=true};im.src=TAU3D[k];t.anisotropy=4;return texs[k]=t}
- function init(){if(ready||failed)return;if(!window.THREE||!window.TRAMO3D||!window.TAU3D){failed=true;return}
-  try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){failed=true;return}
-  const T=TRAMO3D,m=T.meta,nx=m.nx,ny=m.ny,S=m.S,n=nx*ny;
-  const raw=atob(T.bin),u8=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u8[i]=raw.charCodeAt(i);
-  const u16=new Uint16Array(u8.buffer,0,n),M=u8.subarray(n*12);
-  let lo=1e9,hi=-1e9;const TZ=new Float32Array(n);for(let i=0;i<n;i++){TZ[i]=u16[i]/100+m.zmin;if(M[i]&1){if(TZ[i]<lo)lo=TZ[i];if(TZ[i]>hi)hi=TZ[i]}}const zmid=lo+(hi-lo)*.25;
-  R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
-  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(36,1,10,20000);
-  const pos=new Float32Array(n*3),uv=new Float32Array(n*2);
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;pos[3*k]=(i-nx/2)*S;pos[3*k+1]=(TZ[k]-zmid)*VE;pos[3*k+2]=(j-ny/2)*S;uv[2*k]=i/(nx-1);uv[2*k+1]=1-j/(ny-1)}
-  const ix=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;if(M[a]&M[b]&M[c]&M[d]&1)ix.push(a,c,b,b,c,d)}
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);
-  mat=new THREE.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},m:{value:0}},
-   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:'uniform sampler2D a;uniform sampler2D b;uniform float m;varying vec2 vUv;void main(){gl_FragColor=mix(texture2D(a,vUv),texture2D(b,vUv),m);}'});
-  scene.add(new THREE.Mesh(geo,mat));
-  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=.3;ctl.maxPolarAngle=1.3;ctl.minDistance=250;ctl.maxDistance=6000;
-  ctl.target.set(...HOME.t);cam.position.set(...HOME.p);ctl.update();ctl.addEventListener('start',()=>{ctl.autoRotate=false;fly=null});
-  for(const k in ZN){const d=document.createElement('div');d.className='t3-lab';d.textContent=k;box.appendChild(d);labels[k]=d}
-  ready=true;resize();new ResizeObserver(resize).observe(box)}
- function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
- let was=false;
- function frame(now){requestAnimationFrame(frame);if(!sec.classList.contains('on')){was=false;return}
-  if(!ready){init();if(!ready)return}
-  if(!was){was=true;resize();show(idx)}
-  if(playing&&!fly&&now-last>HOLD)show((idx+1)%SC.length);
-  mixT+=(mixGoal-mixT)*.08;mat.uniforms.m.value=mixT;
-  if(fly){let e=Math.min(1,(now-fly.s)/1400);e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;ctl.target.lerpVectors(fly.t0,fly.t1,e);cam.position.lerpVectors(fly.p0,fly.p1,e);if(e>=1)fly=null}
-  ctl.update();R.render(scene,cam);NC(box,cam,ctl);
-  const W=box.clientWidth,H=box.clientHeight;for(const k in ZN){const p=new THREE.Vector3(ZN[k][0],60,ZN[k][1]).project(cam);const l=labels[k];
-   if(p.z>1){l.style.display='none';continue}l.style.display='';l.style.transform=`translate(${(p.x+1)/2*W}px,${(1-p.y)/2*H}px) translate(-50%,-50%)`}}
- idx=3;requestAnimationFrame(frame);}
-
 /* ---- granulometría ---- */
 {const svg=$('#granchart');const S=[['MG-1','#1f7a8c',[50.3,99.4,185.1,193.5,227.6,237.9,246.4]],['MG-2','#e4572e',[8.5,56.5,147.7,185.5,221.2,233.8,244.4]],['MG-3','#a89878',[51.4,90.0,121.6,183.7,207.2,218.1,227.1]],['Integrada','#0d3640',[36.7,82.0,151.5,187.6,218.7,229.9,239.3]]];
  const P=[10,30,50,60,84,90,95];let on=3;
@@ -1159,8 +1100,8 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
  function draw(){$$('#tauchips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));const d=D[sel];
   const rows=[['Barra',d[5]],['R2 · brazos',d[6]],['R3 · aguas abajo',d[8]]];
   $('#taubars').innerHTML=rows.map((r,k)=>`<div class="brow" style="grid-template-columns:200px 1fr 100px"><b>${r[0]}</b><div class="btrack" style="height:42px">${TH.map(t=>`<div class="thr" style="left:${t[0]/max*100}%">${k===0?`<span>${t[1]}<br>${fmt(t[0])}</span>`:''}</div>`).join('')}<div class="bfill" style="width:${Math.max(.6,r[1]/max*100)}%;background:${r[1]>=27.9?'#e4572e':'#1f7a8c'}"></div></div><b style="font-size:26px;text-align:right">${fmt(r[1])}</b></div>`).join('');
-  $('#tauinfo').innerHTML=`<b>${nm(d[0])} (${fmt(d[1],1)} m³/s)</b><div class="sm">Barra: mojada en ${fmt(d[4])} %, sin movimiento<br>Área sobre el umbral del d<sub>10</sub>: R2 ${fmt(d[7])} % · R3 ${fmt(d[9])} % (d<sub>50</sub>: ${fmt(d[11])} %)</div>`}
- $$('#tauchips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw();window.TAU3&&TAU3.pick(sel)});window.TAUSEL=i=>{sel=i;draw()};draw();}
+  $('#tau2img').src='img/tau2d/'+d[0]+'.jpg';$('#tau2sc').textContent=nm(d[0])+' · '+fmt(d[1],1)+' m³/s';$('#tauinfo').innerHTML=`<b>${nm(d[0])} (${fmt(d[1],1)} m³/s)</b><div class="sm">Barra: mojada en ${fmt(d[4])} %, sin movimiento<br>Área sobre el umbral del d<sub>10</sub>: R2 ${fmt(d[7])} % · R3 ${fmt(d[9])} % (d<sub>50</sub>: ${fmt(d[11])} %)</div>`}
+ $$('#tauchips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});draw();}
 
 /* ---- lecho móvil ---- */
 {const BD={Abr:[0,66,126,-85],May:[0,107,254,-292],Jun:[3,146,390,-424],Jul:[3,156,431,-472],Ago:[4,137,365,-394],Sep:[3,125,305,-321],Oct:[0,126,323,-384],Nov:[0,106,240,-274],Dic:[0,86,174,-152],Ene:[-22,116,117,-157],Feb:[4,32,81,-60],Mar:[4,49,64,-131],T100:[1,-595,1936,-1685]};
