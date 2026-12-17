@@ -481,7 +481,7 @@ svg text{font-family:var(--b)}
 
 <section class="s" data-sec="5" data-t="Extensión de inundación" id="s-inund">
   <div class="hd"><b>5</b>Modelación y análisis hidráulico · Inundación</div>
-  <h2>Desde T = 2 años el río inunda la planicie: tres veces el área de julio</h2>
+  <h2>Extensión de inundación por escenario</h2>
   <div class="body" style="grid-template-columns:1.9fr 1fr;gap:26px">
     <div class="col" style="gap:8px;min-height:0">
       <div id="t3d">
@@ -496,7 +496,7 @@ svg text{font-family:var(--b)}
       <div class="card" style="padding:16px 16px 6px">
         <svg id="areachart" viewBox="0 0 560 330" style="width:100%"></svg>
       </div>
-      <div class="fcap">Área inundada por escenario (profundidad &gt; 5 cm); en crecidas son valores mínimos.</div>
+      <div class="fcap">Área inundada por escenario (profundidad &gt; 5 cm); en crecidas el agua llega al borde del dominio, por lo que son valores mínimos.</div>
       <div class="card dk" id="ainfo"></div>
     </div>
   </div>
@@ -942,7 +942,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
    el('rect',{x:x+bw*.14,y:B-h,width:bw*.72,height:h,rx:3,fill:i===sel?'#e4572e':(i<12?'#1f7a8c':'#0d3640')},g);
    txt(g,x+bw/2+5,B+12,d[0],{'font-size':19,'text-anchor':'end',fill:i===sel?'#e4572e':'#14242b','font-weight':i===sel?700:400,transform:`rotate(-60 ${x+bw/2+5} ${B+12})`});
    g.addEventListener('click',()=>{sel=i;draw();info();window.T3&&T3.fromChart(i)})});}
- function info(){const d=D[sel],jul=34.8;$('#ainfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${nm(d[0])} · ${fmt(d[1],1)} m³/s</div><div class="kpi" style="font-size:52px;margin:6px 0">${fmt(d[2])} <small>ha</small></div><div class="kl">${sel>=12?`${fmt(d[2]/jul,1)} veces el área de julio · barra mojada ${fmt(d[4])} %`:`flujo dentro del cauce · barra mojada ${fmt(d[4])} %`}</div>`}
+ function info(){$('#ainfo').innerHTML=`<div class="sm" style="color:#b8d4d8">T = 2 años · 814.3 m³/s</div><div class="kpi" style="font-size:52px;margin:6px 0">106.6 <small>ha</small></div><div class="kl">tres veces el área de julio (34.8 ha): desde T&nbsp;=&nbsp;2 el río inunda la planicie</div>`}
  window.AREA={set(i){sel=i;draw();info()}};
  draw();info();}
 
@@ -958,7 +958,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
  ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
  let ready=false,failed=false,idx=4,tt=1,playing=true,lastSwitch=0,R,scene,cam,ctl,wGeo,H,TZ,M,n,zmid,start=null;const VE=2.5,HOLD=3400,STEPS=80;
  $('#t3chips').innerHTML=SC.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
- function hud(i){const d=D[SC[i][1]];$('#t3sc').textContent=nm(d[0]);$('#t3q').innerHTML=`${fmt(d[1],1)} m³/s · <b>${fmt(d[2])} ha</b> inundadas`;$$('#t3chips .chip').forEach((b,k)=>b.classList.toggle('on',k===i))}
+ function hud(i){const d=D[SC[i][1]];$('#t3sc').textContent=nm(d[0]);$('#t3q').innerHTML=`${fmt(d[1],1)} m³/s · <b>${fmt(d[2])} ha</b> inundadas · barra mojada ${fmt(d[4])} %`;$$('#t3chips .chip').forEach((b,k)=>b.classList.toggle('on',k===i))}
  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
  function current(){if(tt>=1)return H[idx];const e=ease(tt),T=H[idx],c=new Float32Array(n);for(let k=0;k<n;k++)c[k]=start[k]+(T[k]-start[k])*e;return c}
  function show(i){if(ready){start=current().slice();tt=0}idx=i;lastSwitch=performance.now();hud(i);window.AREA&&AREA.set(SC[i][1])}
