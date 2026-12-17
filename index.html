@@ -163,6 +163,7 @@ svg text{font-family:var(--b)}
 .ncmp b{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font:800 17px/1 var(--fh,inherit);color:#c0392b}
 section[data-t="Conclusiones"] .kl{font-size:27px;line-height:1.35}section[data-t="Conclusiones"] .card.acc p:not(.xs){font-size:27px;line-height:1.35}
 section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recomendaciones"] .step .sm{font-size:26px;line-height:1.3}section[data-t="Recomendaciones"] .steps{gap:18px}
+.card.acc ul.l li::before,.card.dk ul.l li::before{background:#fff}
 </style>
 </head>
 <body>
@@ -592,12 +593,24 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
   <div class="hd"><b>6</b>Resultados · Consecuencias</div>
   <h2>Consecuencias para el proyecto</h2>
   <div class="body c2">
-    <div class="col"><div class="card"><h3>Estabilidad del lecho</h3><p class="sm">Barra y brazos estables; aguas abajo de la confluencia, lecho móvil en invierno.</p></div>
-      <div class="card" style="flex:1"><h3>Gasto sólido en los pozos</h3><div class="c2" style="display:grid;gap:14px;margin:auto 0"><div><div class="kpi" style="font-size:76px">0–5.2 <small>Pa</small></div><div class="kl">esfuerzo permanente en los pozos</div></div><div><div class="kpi" style="color:var(--accent);font-size:76px">22.8 <small>Pa</small></div><div class="kl">umbral con d<sub>50</sub> = 30 mm: gasto sólido nulo</div></div></div></div></div>
     <div class="col">
-      <div class="card acc"><h3>Implicancia para la extracción</h3><p>Sin reposición, la excavación sería un pozo permanente que en crecidas podría captar el flujo.</p></div>
-      <div class="card"><h3>Efectos aguas arriba y abajo</h3><p class="sm">En el cauce, la incisión podría avanzar hasta el Puente Cautín.</p></div>
-      <div class="card dk"><h3>Incertidumbre</h3><p>El resultado describe el modelo, no el río: depende del fondo del DEM.</p></div>
+      <div class="card"><h3>Estabilidad del lecho</h3><ul class="l" style="gap:8px;margin-top:10px">
+        <li>Barra y brazos estables, incluso en crecidas.</li>
+        <li>Aguas abajo de la confluencia (R3), el lecho se mueve todos los meses, sobre todo en invierno.</li></ul></div>
+      <div class="card"><h3>Pozos existentes (brazo secundario)</h3><ul class="l" style="gap:8px;margin-top:10px">
+        <li>Verificación con material más fino (d<sub>50</sub>&nbsp;=&nbsp;30&nbsp;mm).</li>
+        <li>Esfuerzo en los pozos: 0–5.2 Pa, bajo el umbral de 22.8 Pa.</li>
+        <li class="w"><b>Gasto sólido nulo:</b> ni siquiera material fino se movería.</li></ul></div>
+      <div class="card dk"><h3>Incertidumbre</h3><ul class="l" style="gap:8px;margin-top:10px">
+        <li>Depende del fondo del DEM; falta batimetría.</li></ul></div>
+    </div>
+    <div class="col">
+      <div class="card acc"><h3>Implicancia para la extracción</h3><ul class="l" style="gap:8px;margin-top:10px">
+        <li>Sin reposición, la excavación sería un pozo permanente, como los existentes (hoy lagunas).</li>
+        <li>En crecidas, el pozo podría captar el flujo.</li></ul></div>
+      <div class="card"><h3>Si se extrae en el cauce (R3)</h3><ul class="l" style="gap:8px;margin-top:10px">
+        <li>La incisión avanzaría aguas arriba por erosión retrogresiva y podría alcanzar el Puente Cautín.</li>
+        <li>Aguas abajo faltaría sedimento.</li></ul></div>
     </div>
   </div>
 </section>
