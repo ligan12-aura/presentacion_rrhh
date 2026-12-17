@@ -71,7 +71,7 @@ tr.no td{color:var(--accent)}
 .step.cond{border:2px dashed var(--gravel);background:transparent}
 .step.cond i{background:var(--gravel)}
 .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.flow>div{background:#fff;border-radius:16px;padding:18px;position:relative;font-size:22px;line-height:1.3}
+.flow>div{background:#fff;border-radius:16px;padding:18px;position:relative;font-size:24px;line-height:1.3}
 .flow>div b{display:block;font:800 30px/1 var(--h);color:var(--water);margin-bottom:10px}
 .flow>div.cond{background:transparent;border:2px dashed var(--gravel)}
 .flow>div:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--gravel)}
@@ -134,7 +134,7 @@ svg text{font-family:var(--b)}
 .alt dl{margin:0;display:grid;gap:6px}.alt dt{font:700 21px/1.2 var(--h);color:var(--mute)}.alt dd{margin:0 0 6px}
 .pill{font:700 20px/1 var(--h);padding:8px 14px;border-radius:20px;align-self:flex-start}
 .tapme{font-size:21px;color:var(--mute)}
-.ctab{max-width:1240px;margin:0 auto;width:100%}.ctab td{padding:14px 16px}.ctab th{padding:12px 16px}
+.ctab{max-width:1320px;margin:0 auto;width:100%}.ctab table{font-size:27px}.ctab th{font-size:24px}.ctab td{padding:14px 16px}.ctab th{padding:12px 16px}
 #t3d,.t3box{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fbf8f1 0%,#e8e0cf 70%,#d9cfba 100%);touch-action:none}
 #t3d canvas,.t3box canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .t3-hud{position:absolute;left:16px;top:14px;z-index:2;pointer-events:none;background:rgba(255,255,255,.84);padding:10px 18px 12px;border-radius:14px}
@@ -193,49 +193,49 @@ svg text{font-family:var(--b)}
       <div class="fcap">Ubicación del área de estudio: cuenca del río Cautín hasta el tramo (azul), área 2D del modelo (rojo) y límites regionales sobre el relieve 3D (×4). Fuentes: AWS Terrain Tiles y Natural Earth.</div>
       <div hidden><img id="zona2d" src="img/zona_estudio.jpg" alt="Ubicación del área de estudio" data-z='{"Región": [0.025, 0.032, 0.538, 0.983], "Cuenca": [0.2, 0.4, 0.465, 0.665], "Temuco": [0.1, 0.56, 0.26, 0.685], "Tramo": [0.615, 0.045, 0.995, 0.68], "Entrada": [0.86, 0.08, 0.995, 0.23], "Salida": [0.615, 0.215, 0.74, 0.355], "Leyenda": [0.583, 0.72, 0.962, 0.985]}'></div>
     </div>
-    <div class="col" style="justify-content:center">
-      <ul class="l" style="font-size:26px">
-        <li>Los ríos son una fuente habitual de <b>áridos para la construcción</b>, por su granulometría y cercanía a las ciudades.</li>
-        <li>Extraer más de lo que el río repone <b>profundiza el lecho</b> <span class="cit">(Kondolf, 1994; Rinaldi et al., 2005)</span>.</li>
-        <li>Tramo <b>urbano</b>: aguas abajo del Puente Cautín, junto a viviendas.</li>
-        <li>Instructivo DOH: solo es apto un sector donde el cauce <b>acumula material de forma natural</b> <span class="cit">(DOH, 2022)</span>.</li>
+    <div class="col">
+      <ul class="l" style="font-size:23px">
+        <li>Extraer más áridos de lo que el río repone <b>profundiza el lecho</b>, y la incisión se propaga aguas arriba y aguas abajo.</li>
+        <li>Tramo urbano de Temuco, aguas abajo del Puente Cautín, junto a viviendas en la planicie.</li>
+        <li>Riesgos: socavación de fundaciones, erosión de riberas, descenso del nivel freático y cambios del flujo en crecidas (Kondolf, 1994; Rinaldi et al., 2005).</li>
+        <li><b>Ley N.° 21.800</b> (vigente desde febrero de 2027): habilitación técnica de la DOH y autorización municipal (MOP, 2026).</li>
+        <li>El Informe 1 entregó los caudales; aquí se modela su efecto para decidir <b>dónde, cuánto y cuándo</b> extraer.</li>
       </ul>
-      <div class="card acc" style="margin-top:18px"><p style="margin:0;font-size:27px"><b>¿Repone el río el material en la zona de extracción?</b></p></div>
     </div>
   </div>
 </section>
 
 <section class="s" data-sec="1" data-t="Objetivos">
   <div class="hd"><b>1</b>Introducción y objetivos · Objetivos</div>
-  <h2>Objetivos</h2>
+  <h2>Objetivo: evaluar si es factible extraer áridos y, si lo es, en qué condiciones</h2>
   <div class="body" style="grid-template-rows:auto 1fr;gap:20px">
-    <div class="card dk"><span class="tag" style="align-self:flex-start">Objetivo general</span><p style="margin:10px 0 0;font-size:27px">Evaluar la factibilidad hidráulica y morfológica de extraer áridos en el río Cautín, en el sector urbano de Temuco, a partir de la modelación hidráulica del tramo y del análisis del transporte de sedimentos, y definir, en caso de ser factible, las condiciones para su ejecución.</p></div>
+    <div class="card dk"><p style="margin:0;font-size:24px">Evaluar la factibilidad hidráulica y morfológica de extraer áridos en el río Cautín, en el sector urbano de Temuco, a partir de la modelación hidráulica del tramo y del análisis del transporte de sedimentos, y definir, en caso de ser factible, las condiciones para su ejecución.</p></div>
     <div class="c4" style="display:grid;gap:18px">
-      <div class="card"><span class="tag" style="align-self:flex-start">Específico 1</span><h3 style="margin-top:10px">Hidráulica</h3><p class="sm" style="font-size:22px">Caracterizar el comportamiento hidráulico del tramo en términos de profundidades, velocidades y extensión de inundación, para los caudales medios mensuales y las crecidas de 2 a 100 años de período de retorno.</p></div>
-      <div class="card"><span class="tag" style="align-self:flex-start">Específico 2</span><h3 style="margin-top:10px">Movilidad del lecho</h3><p class="sm" style="font-size:22px">Evaluar la movilidad del lecho, comparando el esfuerzo de corte del flujo con el esfuerzo crítico del material, para identificar las zonas aptas para la extracción.</p></div>
-      <div class="card"><span class="tag" style="align-self:flex-start">Específico 3</span><h3 style="margin-top:10px">Transporte y reposición</h3><p class="sm" style="font-size:22px">Estimar el transporte de sedimentos de fondo y la evolución del lecho con el modelo de lecho móvil, para cuantificar la capacidad de reposición natural del material en esas zonas.</p></div>
-      <div class="card"><span class="tag" style="align-self:flex-start">Específico 4</span><h3 style="margin-top:10px">Factibilidad</h3><p class="sm" style="font-size:22px">Determinar si existe una zona y un volumen de extracción compatibles con la reposición natural y con las restricciones del cauce.</p></div>
+      <div class="card"><span class="tag">Objetivo 1</span><h3 style="margin-top:12px">Comportamiento hidráulico</h3><p class="sm">Profundidades, velocidades e inundación para caudales medios y crecidas de 2 a 100 años.</p><p class="xs"><b>Producto:</b> mapas de profundidad, velocidad e inundación; balance de volumen.</p></div>
+      <div class="card"><span class="tag">Objetivo 2</span><h3 style="margin-top:12px">Movilidad del lecho</h3><p class="sm">Comparar el esfuerzo de corte del flujo con el esfuerzo crítico del material.</p><p class="xs"><b>Producto:</b> mapas de esfuerzo de corte y zonas aptas.</p></div>
+      <div class="card"><span class="tag">Objetivo 3</span><h3 style="margin-top:12px">Transporte y reposición</h3><p class="sm">Transporte de fondo y evolución del lecho con el modelo de lecho móvil.</p><p class="xs"><b>Producto:</b> mapas de cambio de fondo y tasa de reposición.</p></div>
+      <div class="card"><span class="tag">Objetivo 4</span><h3 style="margin-top:12px">Factibilidad</h3><p class="sm">Determinar si existe una zona y un volumen compatibles con la reposición y las restricciones del cauce.</p><p class="xs"><b>Producto:</b> volumen extraíble frente a reposición y recomendación.</p></div>
     </div>
   </div>
 </section>
 
 <section class="s" data-sec="1" data-t="Alcance y metodología">
   <div class="hd"><b>1</b>Introducción y objetivos · Alcance y metodología</div>
-  <h2>Metodología en seis etapas</h2>
+  <h2>Seis etapas; la situación con proyecto solo se modela si hay reposición natural</h2>
   <div class="body" style="grid-template-rows:auto 1fr;gap:26px">
     <div class="flow">
       <div><b>1</b>Antecedentes: caudales del Informe 1, DEM e imagen satelital</div>
       <div><b>2</b>Geometría de cálculo y rugosidad</div>
-      <div><b>3</b>Modelación 2D con lecho fijo y lecho móvil<span style="display:block;margin-top:10px;font-size:20px;font-weight:700;color:var(--accent)">OE 1</span></div>
-      <div><b>4</b>Movilidad del lecho y transporte de sedimentos<span style="display:block;margin-top:10px;font-size:20px;font-weight:700;color:var(--accent)">OE 2 y OE 3</span></div>
+      <div><b>3</b>Modelación 2D con lecho fijo y lecho móvil</div>
+      <div><b>4</b>Movilidad del lecho y transporte de sedimentos</div>
       <div class="cond"><b>5</b>Situación con proyecto <span class="tag" style="margin-top:8px">solo si es favorable</span></div>
-      <div><b>6</b>Factibilidad y recomendación final<span style="display:block;margin-top:10px;font-size:20px;font-weight:700;color:var(--accent)">OE 4</span></div>
+      <div><b>6</b>Factibilidad y recomendación final</div>
     </div>
     <div class="c4" style="display:grid;gap:18px">
-      <div class="card"><h3>Área</h3><p class="sm" style="font-size:29px;line-height:1.35">Tramo de 4.5 km aguas abajo del Puente Cautín, limitado por el DEM.</p></div>
-      <div class="card"><h3>Escenarios</h3><p class="sm" style="font-size:29px;line-height:1.35">12 caudales medios y 6 crecidas (T = 2 a 100 años).<br>18 con lecho fijo, 13 con lecho móvil.</p></div>
-      <div class="card"><h3>Herramientas</h3><p class="sm" style="font-size:29px;line-height:1.35">HEC-RAS 6.4.1 (2D), QGIS y Meyer-Peter y Müller.</p></div>
-      <div class="card"><h3>Exclusiones</h3><p class="sm" style="font-size:29px;line-height:1.35">Carga en suspensión, calibración, Puente Cautín, efectos ecológicos y económicos.</p></div>
+      <div class="card"><h3>Área</h3><p class="sm">Tramo aguas abajo del Puente Cautín: cauce principal y planicie que alcanzan las crecidas.</p></div>
+      <div class="card"><h3>Escenarios</h3><p class="sm">18 caudales del registro 1980–2025, sobre la topografía existente (sin proyecto).</p></div>
+      <div class="card"><h3>Componentes</h3><p class="sm">Hidráulica 2D, movilidad del lecho, transporte de fondo y factibilidad.</p></div>
+      <div class="card"><h3>Exclusiones</h3><p class="sm">Carga en suspensión, calibración (sin niveles observados), Puente Cautín (fuera del dominio), efectos ecológicos y evaluación económica.</p></div>
     </div>
   </div>
 </section>
@@ -243,18 +243,20 @@ svg text{font-family:var(--b)}
 <!-- 2 ANTECEDENTES -->
 <section class="s" data-sec="2" data-t="Localización y contexto" style="padding-left:720px">
   <div class="hd"><b>2</b>Antecedentes y área de estudio · Localización</div>
-  <h2>Área de estudio: tramo urbano del Cautín en Temuco</h2>
+  <h2>Una barra entre dos brazos del Cautín, con pozos de extracciones anteriores</h2>
   <div class="body" style="grid-template-columns:1fr">
-    <figure style="position:absolute;top:28px;left:44px;bottom:108px;width:640px"><img src="img/zona_detalle_v3.jpg" alt="Detalle del tramo modelado"><figcaption>Elevación del DEM sobre imagen satelital, con el área 2D del modelo y sus condiciones de borde. Elaboración propia en QGIS; imagen: Esri World Imagery.</figcaption></figure>
+    <figure style="position:absolute;top:28px;left:44px;bottom:108px;width:640px"><img src="img/zona_detalle_v2.jpg" alt="Detalle del tramo modelado"><figcaption>Elevación del DEM sobre imagen satelital, con el área 2D del modelo y sus condiciones de borde. Elaboración propia en QGIS; imagen: Esri World Imagery.</figcaption></figure>
     <div class="col">
       <div class="c2" style="display:grid;gap:14px">
         <div class="card"><div class="kpi">2 943 <small>km²</small></div><div class="kl">cuenca aportante al punto de extracción</div></div>
         <div class="card"><div class="kpi">≈ 6 <small>km</small></div><div class="kl">hasta el Puente Cautín, aguas arriba</div></div>
       </div>
       <ul class="l">
-        <li>La barra entre el brazo principal y el secundario tiene lagunas de pozos anteriores: es la <b>posible zona de extracción</b>.</li>
-        <li>Aguas arriba, la Isla Cautín reparte el flujo entre dos brazos en crecidas <span class="cit">(Moreno Flores, 2023)</span>.</li>
-        <li class="w">Elementos expuestos: <b>viviendas</b> de la planicie y el <b>Puente Cautín</b>.</li>
+        <li>Centro del tramo en 702 298 E, 5 706 330 N (EPSG:32718).</li>
+        <li>Cuatro coberturas: cauce activo, planicie, bosque y zona residencial.</li>
+        <li>Aguas arriba, la Isla Cautín (28 ha), parque urbano concebido como infraestructura hidroecológica, reparte el flujo entre dos brazos en crecidas (Moreno Flores, 2023).</li>
+        <li>Lagunas de forma regular en la barra: pozos anteriores. Definen la <b>posible zona de extracción</b>.</li>
+        <li class="w">Elementos expuestos: viviendas de la planicie y el Puente Cautín.</li>
       </ul>
     </div>
   </div>
@@ -262,16 +264,16 @@ svg text{font-family:var(--b)}
 
 <section class="s" data-sec="2" data-t="Información disponible">
   <div class="hd"><b>2</b>Antecedentes y área de estudio · Información disponible</div>
-  <h2>Información disponible y sus limitaciones</h2>
+  <h2>Sin niveles observados, el modelo no se puede calibrar</h2>
   <div class="body" style="align-content:center">
-    <div class="ctab" style="max-width:1500px"><div class="tcap" style="font-size:22px">Inventario de antecedentes.</div>
-    <table style="font-size:28px">
-      <thead><tr><th style="width:30%;font-size:24px">Antecedente</th><th style="width:30%;font-size:24px">Fuente</th><th style="font-size:24px">Limitación</th></tr></thead>
+    <div class="ctab"><div class="tcap">Inventario de antecedentes.</div>
+    <table>
+      <thead><tr><th style="width:30%">Antecedente</th><th style="width:30%">Fuente</th><th>Limitación</th></tr></thead>
       <tbody>
-        <tr><td><b>Caudales de diseño</b></td><td>Informe 1, DGA Cajón (1980–2025)</td><td>Incertidumbre alta en T altos; máximos en descenso</td></tr>
+        <tr><td><b>Caudales de diseño</b></td><td>Informe 1, DGA Cajón (1980–2025)</td><td>IC amplios en T altos; máximos en descenso</td></tr>
         <tr><td><b>DEM del tramo</b></td><td>Dron (2024), píxel 0.13 m</td><td>Fondo bajo el agua aproximado; sin cota de referencia</td></tr>
         <tr><td><b>Imagen satelital</b></td><td>Google Satellite (QGIS)</td><td>Clasificación visual, sin terreno</td></tr>
-        <tr><td><b>Granulometría</b></td><td>GHD (2018), en Fuenzalida (2026), a 1 km del tramo</td><td>Solo superficial y diámetros característicos</td></tr>
+        <tr><td><b>Granulometría</b></td><td>GHD (2018), a 1 km del tramo</td><td>Solo superficial y diámetros característicos</td></tr>
         <tr class="no"><td><b>Niveles observados</b></td><td>No disponible</td><td>No se puede calibrar el modelo</td></tr>
         <tr class="no"><td><b>Fundaciones del Puente Cautín</b></td><td>No disponible</td><td>Exposición tratada de forma cualitativa</td></tr>
       </tbody>
@@ -282,20 +284,20 @@ svg text{font-family:var(--b)}
 <section class="s" data-sec="2" data-t="Criterios y normativa">
   <div class="hd"><b>2</b>Antecedentes y área de estudio · Criterios y referencias</div>
   <h2>Criterios de diseño y documentos aplicables</h2>
-  <div class="body c2n" style="align-items:center">
-    <div class="col" style="gap:18px">
-      <div class="card"><h3>Rugosidad</h3><p style="margin:0;font-size:27px">Manning por cobertura (MC Vol. 3), sin calibración.</p></div>
-      <div class="card"><h3>Escenarios</h3><p style="margin:0;font-size:27px">Caudales medios para la faena; crecidas de T = 2 a 100 años.</p></div>
-      <div class="card dk"><h3>Validez numérica</h3><p style="margin:0;font-size:27px">Error de balance <b>&lt; 1 %</b> y sin inestabilidades.</p></div>
+  <div class="body c2n">
+    <div class="col">
+      <div class="card"><h3>Rugosidad</h3><p class="sm">Manning por cobertura, del Manual de Carreteras Vol. 3 (Dirección de Vialidad, 2025), al no haber datos para calibrar.</p></div>
+      <div class="card"><h3>Escenarios de caudal</h3><p class="sm">Caudales medios mensuales para la operación de la faena; crecidas de 2 a 100 años para eventos frecuentes y extremos.</p></div>
+      <div class="card dk"><h3>Validez numérica</h3><p>Una simulación se acepta si su error de balance de volumen es <b>menor a 1 %</b> y no presenta inestabilidades.</p></div>
     </div>
-    <div><div class="tcap">Documentos técnicos y normativos aplicables.</div><table style="font-size:27px">
-      <thead><tr><th style="font-size:23px">Documento</th><th style="font-size:23px">Uso</th></tr></thead>
+    <div><div class="tcap">Documentos técnicos y normativos aplicables.</div><table>
+      <thead><tr><th>Documento</th><th>Versión</th><th>Aplicación</th></tr></thead>
       <tbody>
-        <tr><td><b>Manual de Carreteras, Vol. 3</b> <span class="cit">(Dirección de Vialidad, 2025)</span></td><td>Período de retorno y Manning</td></tr>
-        <tr><td><b>HEC-RAS 2D y Hydraulic Reference</b> <span class="cit">(USACE, 2024)</span></td><td>Ecuaciones y control numérico</td></tr>
-        <tr><td><b>HEC-RAS 2D Sediment Transport</b> <span class="cit">(USACE, 2023)</span></td><td>Transporte de sedimentos</td></tr>
-        <tr><td><b>Instructivo DOH</b> <span class="cit">(DOH, 2022)</span></td><td>Estudios exigidos y criterio de aptitud</td></tr>
-        <tr><td><b>Ley N.° 21.800</b> <span class="cit">(MOP, 2026)</span></td><td>Marco legal, vigente desde 2027</td></tr>
+        <tr><td><b>Manual de Carreteras, Vol. 3</b> <span class="cit">(Dirección de Vialidad, 2025)</span></td><td>2025 · Tablas 3.702.2.B, 3.707.104.A, 3.705.1.A</td><td>Período de retorno y coeficientes de Manning</td></tr>
+        <tr><td><b>HEC-RAS Hydraulic Reference y 2D User's Manual</b> <span class="cit">(USACE, 2024)</span></td><td>6.6 (simulado en 6.4.1)</td><td>Ecuaciones, malla, bordes y control numérico</td></tr>
+        <tr><td><b>HEC-RAS 2D Sediment Transport</b> <span class="cit">(USACE, 2023)</span></td><td>2023</td><td>Modelo de transporte de sedimentos</td></tr>
+        <tr><td><b>Ley N.° 21.800</b> <span class="cit">(MOP, 2026)</span></td><td>Publicada 24/02/2026, vigente feb. 2027</td><td>Habilitación técnica DOH previa a la autorización municipal</td></tr>
+        <tr><td><b>Instructivo DOH de extracción mecanizada</b> <span class="cit">(DOH, 2022)</span></td><td>2022</td><td>Estudios técnicos exigidos por la DOH</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -304,18 +306,19 @@ svg text{font-family:var(--b)}
 <!-- 3 TOPOGRAFÍA -->
 <section class="s" data-sec="3" data-t="Levantamiento: el DEM">
   <div class="hd"><b>3</b>Topografía y geometría · Levantamiento</div>
-  <h2>Perfil del cauce según el DEM</h2>
-  <div class="body c2w" style="grid-template-columns:1.75fr 1fr;align-items:center">
-    <figure><img src="img/perfil_v2.jpg" alt="Perfil longitudinal del thalweg"><figcaption>Perfil longitudinal del fondo entre ENTRADA y SALIDA, según el DEM, con su ajuste lineal y los dos escalones.</figcaption></figure>
+  <h2>El DEM no registra el fondo bajo el agua: plataformas de 1 m y dos escalones de varios metros</h2>
+  <div class="body c2w">
+    <figure><img src="img/perfil.jpg" alt="Perfil longitudinal del thalweg"><figcaption>Perfil longitudinal del fondo entre ENTRADA y SALIDA, según el DEM, con su ajuste lineal.</figcaption></figure>
     <div class="col">
       <div class="c2" style="display:grid;gap:14px">
         <div class="card"><div class="kpi">0.13 <small>m</small></div><div class="kl">píxel del DEM de dron (2024), UTM 18S</div></div>
         <div class="card"><div class="kpi">0.0019</div><div class="kl">pendiente media del fondo [m/m]</div></div>
       </div>
       <ul class="l">
-        <li class="w">Escalón cerca de la ENTRADA (de 78 a 84 m en 50 m) y otro en la curva de aguas abajo.</li>
-        <li>Árboles de hasta 20 m actúan como obstáculos.</li>
-        <li>Sin referencia vertical: afecta las cotas, no las profundidades.</li>
+        <li class="w">Escalón cerca de la ENTRADA: el fondo sube de 78 a 84 m en unos 50 m. Otro en la curva de aguas abajo.</li>
+        <li>En los escalones el modelo da velocidades y erosiones locales irreales.</li>
+        <li>Copas de árboles hasta 20 m sobre el terreno: actúan como obstáculos sólidos.</li>
+        <li>Sin referencia vertical: afecta cotas absolutas, no profundidades ni velocidades.</li>
       </ul>
     </div>
   </div>
@@ -323,33 +326,31 @@ svg text{font-family:var(--b)}
 
 <section class="s" data-sec="3" data-t="Geometría de cálculo">
   <div class="hd"><b>3</b>Topografía y geometría · Geometría de cálculo</div>
-  <h2>Geometría de cálculo</h2>
+  <h2>Malla 2D de 55 832 celdas, refinada a 5 m en el cauce</h2>
   <div class="body" style="grid-template-columns:1fr 290px;gap:20px">
     <figure><img src="img/malla_v2.jpg" alt="Dominio y malla de cálculo"><figcaption>a) Dominio del área 2D, breaklines, condiciones de borde y secciones S1 a S3; b) detalle de la malla. Elaboración propia en QGIS.</figcaption></figure>
     <div class="col" style="gap:12px">
       <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">2.7 <small>km²</small></div><div class="kl">área 2D; tramo de 4.5 km</div></div>
       <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">10 / 5 <small>m</small></div><div class="kl">celda base y en el cauce (3 breaklines)</div></div>
       <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">6 <small>m</small></div><div class="kl">cara media; celdas de 7.5 a 218 m²</div></div>
-      <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">55 832</div><div class="kl">celdas en la malla 2D</div></div>
+      <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">1.9 <small>km</small></div><div class="kl">de la confluencia a la SALIDA</div></div>
     </div>
   </div>
 </section>
 
 <section class="s" data-sec="3" data-t="Secciones transversales">
   <div class="hd"><b>3</b>Topografía y geometría · Secciones representativas</div>
-  <h2>Secciones transversales representativas</h2>
-  <div class="body c2w" style="grid-template-columns:1.8fr 1fr">
-    <figure><img src="img/secciones_v2.jpg" alt="Secciones transversales S1 a S3"><figcaption>Secciones S1 (900 m), S2 (1900 m) y S3 (2900 m) desde la ENTRADA, obtenidas del DEM.</figcaption></figure>
-    <div class="col" style="gap:14px">
-      <div class="c2" style="display:grid;gap:14px">
-        <div class="card" style="padding:16px 22px"><div class="kpi" style="font-size:52px">30–70 <small>m</small></div><div class="kl">ancho del cauce principal</div></div>
-        <div class="card" style="padding:16px 22px"><div class="kpi" style="font-size:52px">9–13 <small>m</small></div><div class="kl">altura de las bancas</div></div>
-      </div>
-      <ul class="l" style="font-size:24px;margin:0">
-        <li>En S3 aparece el brazo secundario, en la margen derecha.</li>
-        <li class="w">Las secciones S1 a S3 no corresponden a los subtramos R1 a R3.</li>
+  <h2>Bancas de 9 a 13 m confinan el cauce; la planicie se abre a ambos lados</h2>
+  <div class="body c2w">
+    <figure><img src="img/secciones.jpg" alt="Secciones transversales S1 a S3"><figcaption>Secciones S1 (900 m), S2 (1900 m) y S3 (2900 m) desde la ENTRADA, obtenidas del DEM.</figcaption></figure>
+    <div class="col">
+      <ul class="l">
+        <li>Cauce principal de 30 a 70 m de ancho.</li>
+        <li>Bancas de 9 a 13 m sobre el fondo registrado en el DEM.</li>
+        <li>En S3 aparece el brazo secundario en la margen izquierda.</li>
+        <li class="w">El dominio quedó limitado por la cobertura del DEM: desde T = 2 años el agua llega al borde, por lo que las áreas inundadas son <b>valores mínimos</b>.</li>
+        <li>Solo se modeló la geometría existente.</li>
       </ul>
-      <figure style="flex:1;min-height:0"><img src="img/ubic_secciones.jpg" alt="Ubicación de las secciones S1 a S3"><figcaption>Ubicación de S1 a S3 en el tramo.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -357,7 +358,7 @@ svg text{font-family:var(--b)}
 <!-- 4 CAUDALES -->
 <section class="s" data-sec="4" data-t="Escenarios de caudal">
   <div class="hd"><b>4</b>Caudales de diseño · Escenarios</div>
-  <h2>Escenarios de caudal</h2>
+  <h2>18 escenarios: 12 caudales medios mensuales y 6 crecidas GEV</h2>
   <div class="body c2w">
     <div class="col">
       <svg id="qchart" viewBox="0 0 860 560" style="width:100%;flex:1"></svg>
@@ -367,7 +368,7 @@ svg text{font-family:var(--b)}
       <div class="card dk" id="qinfo" style="min-height:250px"></div>
       <ul class="l">
         <li>Caudales medios: base para estimar la reposición anual y el volumen extraíble.</li>
-        <li>Crecidas: inundación y movilidad del lecho; T = 100 años como referencia (MC Vol. 3).</li>
+        <li>Crecidas: inundación y movilidad del lecho en condiciones extremas. T = 100 años como referencia (defensas fluviales, MC Vol. 3).</li>
       </ul>
     </div>
   </div>
@@ -375,17 +376,17 @@ svg text{font-family:var(--b)}
 
 <section class="s" data-sec="4" data-t="Verificación de caudales">
   <div class="hd"><b>4</b>Caudales de diseño · Verificación e interpretación</div>
-  <h2>GEV: ajuste, incertidumbre y tendencia</h2>
+  <h2>GEV por criterio conservador; los máximos anuales vienen bajando</h2>
   <div class="body c3">
-    <figure><img src="img/gev_gamma_v2.jpg" alt="Ajuste GEV y Gamma"><figcaption>Distribución empírica y ajustes GEV y Gamma, 1980–2025.</figcaption></figure>
-    <div class="col" style="gap:14px">
-      <div class="card" style="padding-top:20px;padding-bottom:18px"><h3>Anderson-Darling</h3>
-        <div class="tcap">Bondad de ajuste de los máximos anuales.</div><table style="font-size:21px"><thead><tr><th>Distribución</th><th class="n">A<sub>n</sub></th><th class="n">p</th></tr></thead><tbody><tr><td>Gamma</td><td class="n">0.4404</td><td class="n">0.8071</td></tr><tr><td><b>GEV</b></td><td class="n">0.5085</td><td class="n">0.7372</td></tr></tbody></table>
-        <p class="xs" style="margin-top:6px">Ambas pasan; GEV tiene cola superior más pesada.</p></div>
-      <div class="card" style="padding-top:20px;padding-bottom:18px"><h3>Incertidumbre</h3><p class="sm">IC 95 %: ±14 % para T = 2 años y ±33 % para T = 100 años (registro de 46 años).</p></div>
+    <figure><img src="img/gev_gamma.jpg" alt="Ajuste GEV y Gamma"><figcaption>Distribución empírica y ajustes GEV y Gamma, 1980–2025.</figcaption></figure>
+    <div class="col">
+      <div class="card"><h3>Anderson-Darling</h3>
+        <div class="tcap">Bondad de ajuste de los máximos anuales.</div><table style="font-size:23px"><thead><tr><th>Distribución</th><th class="n">A<sub>n</sub></th><th class="n">p</th></tr></thead><tbody><tr><td>Gamma</td><td class="n">0.4404</td><td class="n">0.8071</td></tr><tr><td><b>GEV</b></td><td class="n">0.5085</td><td class="n">0.7372</td></tr></tbody></table>
+        <p class="xs" style="margin-top:10px">Ambas pasan; GEV tiene cola superior más pesada.</p></div>
+      <div class="card"><h3>Incertidumbre</h3><p class="sm">IC 95 %: ±14 % para T = 2 años y ±33 % para T = 100 años (registro de 46 años).</p></div>
     </div>
     <div class="col">
-      <div class="card dk"><h3>Tendencia decreciente</h3><p>Mann-Kendall y Spearman: significativa (p &lt; 0.01). Los caudales estimados quedan del lado de la seguridad.</p></div>
+      <div class="card dk"><h3>Tendencia decreciente</h3><p>Mann-Kendall τ = −0.326 (p = 0.0015) y Spearman ρ = −0.479 (p = 0.0008). Los caudales estimados quedan del lado de la seguridad.</p></div>
       <div class="card"><h3>Comparación: Q<sub>100</sub></h3>
         <div class="bars" style="margin-top:8px">
           <div class="brow" style="grid-template-columns:130px 1fr 90px"><span class="sm">Este estudio</span><div class="btrack"><div class="bfill" style="width:77%"></div></div><b>1867</b></div>
@@ -396,10 +397,10 @@ svg text{font-family:var(--b)}
   </div>
 </section>
 
-<!-- 5 MODELACIÓN HIDRÁULICA Y DE SEDIMENTOS -->
+<!-- 5 MODELACIÓN -->
 <section class="s" data-sec="5" data-t="Rugosidad">
-  <div class="hd"><b>5</b>Modelación hidráulica y de sedimentos · Rugosidad</div>
-  <h2>Rugosidad de Manning por cobertura</h2>
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Rugosidad</div>
+  <h2>Manning por cobertura de suelo, sin datos para calibrar</h2>
   <div class="body c2w">
     <div class="col" style="gap:6px;min-height:0">
       <div id="mann3d" class="t3box">
@@ -413,93 +414,39 @@ svg text{font-family:var(--b)}
     <div class="col">
       <div class="tcap">Coeficientes de rugosidad de Manning por cobertura.</div>
       <table>
-        <thead><tr><th>Cobertura</th><th class="n">n</th></tr></thead>
+        <thead><tr><th>Cobertura</th><th class="n">n [s/m<sup>1/3</sup>]</th></tr></thead>
         <tbody>
           <tr data-c="1" style="cursor:pointer"><td><span class="tag" style="background:#cfe7ec">Cauce</span> <span class="xs">cursos mayores, 0.025–0.060</span></td><td class="n"><b>0.040</b></td></tr>
           <tr data-c="2" style="cursor:pointer"><td><span class="tag" style="background:#e1ecc8">Planicie</span> <span class="xs">pasto alto, 0.030–0.050</span></td><td class="n"><b>0.045</b></td></tr>
           <tr data-c="3" style="cursor:pointer"><td><span class="tag" style="background:#c7dfc0">Bosque</span> <span class="xs">árboles y troncos</span></td><td class="n"><b>0.100</b></td></tr>
-          <tr data-c="4" style="cursor:pointer"><td><span class="tag" style="background:#f2e2a0">Residencial</span> <span class="xs">hormigón sin alisar</span></td><td class="n"><b>0.020</b></td></tr>
+          <tr data-c="4" style="cursor:pointer"><td><span class="tag" style="background:#eadbd6">Residencial</span> <span class="xs">hormigón sin alisar</span></td><td class="n"><b>0.020</b></td></tr>
           <tr data-c="5" style="cursor:pointer"><td><span class="tag" style="background:#e4e4e4">Sin clasificar</span> <span class="xs">resto del dominio</span></td><td class="n"><b>0.045</b></td></tr>
         </tbody>
       </table>
-      <p class="sm" style="margin:0">Residencial como superficie pavimentada: las viviendas ya están en el DEM como obstáculos.</p>
-      <p class="xs" style="margin:6px 0 0">Fuente: MC Vol. 3 <span class="cit">(Dirección de Vialidad, 2025)</span>, basado en Chow <span class="cit">(1959)</span>.</p>
+      <p class="sm">La zona residencial va como superficie pavimentada porque las viviendas ya están en el DEM como obstáculos. Fuente: Manual de Carreteras Vol. 3, Tablas 3.707.104.A y 3.705.1.A (Dirección de Vialidad, 2025), basadas en Chow (1959).</p>
     </div>
   </div>
 </section>
 
 <section class="s" data-sec="5" data-t="Condiciones de borde y simulación">
-  <div class="hd"><b>5</b>Modelación hidráulica y de sedimentos · Configuración</div>
-  <h2>Configuración del modelo</h2>
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Configuración</div>
+  <h2>Caudal en la ENTRADA, profundidad normal en la SALIDA y un día de simulación</h2>
   <div class="body c2">
     <div class="col">
-      <div class="card"><h3>ENTRADA: hidrograma de caudal</h3><p class="sm">Constante hasta 158.8 m³/s; desde 204.2 m³/s, rampa lineal en las primeras 12 h para evitar un frente de onda irreal (T = 100: de 190 a 1867 m³/s).</p></div>
+      <div class="card"><h3>ENTRADA: hidrograma de caudal</h3><p class="sm">Constante hasta 158.8 m³/s. Desde 204.2 m³/s, rampa lineal en las primeras 12 h (T = 100: de 190 a 1867.22 m³/s) para evitar un frente de onda irreal. S<sub>f</sub> = 0.002 m/m.</p></div>
       <div class="card"><h3>SALIDA: profundidad normal</h3><p class="xs" style="margin:-4px 0 0">Ecuación de Manning (Chow, 1959)</p><div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mspace width="0.15em"/><mi>A</mi><mspace width="0.1em"/><msup><mi>R</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mspace width="0.1em"/><msubsup><mi>S</mi><mi>f</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msubsup></math></div><p class="sm" style="margin-top:10px">S<sub>f</sub> = 0.002 m/m, cercana a la pendiente media (0.0019). Las pendientes locales (0.012 y 0.020) se descartaron.</p></div>
     </div>
     <div class="col">
-      <div class="card"><h3>Ecuaciones (HEC-RAS 6.4.1)</h3><p class="sm">Aguas someras completas en lecho fijo (paso de 15 s) y onda difusiva en lecho móvil (paso de 1 min).</p></div>
-      <div class="card"><h3>Condición inicial y duración</h3><p class="sm">Dominio seco, calentamiento de 2 a 6 h; 1 día por escenario, hasta régimen permanente.</p></div>
+      <div class="card"><h3>Condición inicial</h3><p class="sm">Dominio seco. Calentamiento de 2 h (lecho fijo), 6 h (T = 100 y lecho móvil), rampa 0.8.</p></div>
+      <div class="card"><h3>Duración y registro</h3><p class="sm">1 día por escenario hasta régimen permanente. Resultados cada 15 min.</p></div>
       <div class="card dk"><h3>Simulaciones</h3><p><b>18</b> de lecho fijo y <b>13</b> de lecho móvil (12 meses y T = 100). Solo la situación sin proyecto.</p></div>
     </div>
   </div>
 </section>
 
-<section class="s" data-sec="5" data-t="Material del lecho">
-  <div class="hd"><b>5</b>Modelación hidráulica y de sedimentos · Material</div>
-  <h2>Bolones y gravas gruesas: d<sub>50</sub> = 151.5 mm</h2>
-  <div class="body c2w">
-    <div class="col">
-      <svg id="granchart" viewBox="0 0 860 520" style="width:100%;flex:1"></svg>
-      <div class="fcap">Curvas granulométricas del lecho. GHD (2018) en Fuenzalida Curín (2026).</div>
-      <div class="chips" id="granleg"></div>
-    </div>
-    <div class="col">
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
-        <div class="card dk" style="padding:18px 20px"><div class="kpi" style="font-size:54px">151.5</div><div class="kl">d<sub>50</sub> integrado [mm]</div></div>
-        <div class="card" style="padding:18px 20px"><div class="kpi" style="font-size:54px">36.7</div><div class="kl">d<sub>10</sub> integrado [mm]</div></div>
-        <div class="card" style="padding:18px 20px"><div class="kpi" style="font-size:54px">5.11</div><div class="kl">C<sub>u</sub> integrado (MG-2: 21.8)</div></div>
-      </div>
-      <ul class="l">
-        <li>Macrogranulometría GHD (2018), muestras MG-1 a MG-3 en Los Cipreses 2, a 1 km del tramo.</li>
-        <li>Densidad relativa 2.65 y porosidad 0.3, asignadas a todo el dominio.</li>
-        <li>En HEC-RAS: clases de 16 a 256 mm (CG, VCG, SC, LC).</li>
-        <li class="w">Solo material superficial y solo diámetros característicos; sin datos de estratificación.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="s" data-sec="5" data-t="Transporte y socavación">
-  <div class="hd"><b>5</b>Modelación hidráulica y de sedimentos · Modelo y socavación</div>
-  <h2>Modelo de transporte y socavación</h2>
-  <div class="body c2">
-    <div class="col">
-      <div class="eq"><math display="block"><msubsup><mi>q</mi><mi>b</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><msub><mi>q</mi><mi>b</mi></msub><msqrt><mo>(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo><mspace width="0.15em"/><mi>g</mi><mspace width="0.1em"/><msup><mi>d</mi><mn>3</mn></msup></msqrt></mfrac><mo>=</mo><mn>8</mn><msup><mrow><mo>(</mo><mi>θ</mi><mo>−</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></math><div class="xs">Meyer-Peter y Müller (1948)</div></div>
-      <div class="c2 eqs" style="display:grid;gap:16px">
-        <div class="eq"><math display="block"><mi>θ</mi><mo>=</mo><mfrac><msub><mi>τ</mi><mi>b</mi></msub><mrow><mo>(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo>−</mo><mi>ρ</mi><mo>)</mo><mspace width="0.1em"/><mi>g</mi><mspace width="0.1em"/><mi>d</mi></mrow></mfrac></math><div class="xs">Parámetro de Shields</div></div>
-        <div class="eq"><math display="block" style="font-size:25px"><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>λ</mi><mi>p</mi></msub><mo>)</mo><mfrac><mrow><mo>∂</mo><msub><mi>z</mi><mi>b</mi></msub></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>·</mo><msub><mi>q</mi><mi>b</mi></msub><mo>=</mo><mn>0</mn></math><div class="xs">Exner</div></div>
-      </div>
-      <div class="tcap">Esfuerzos críticos según Meyer-Peter y Müller (1948), con θ<sub>c</sub> = 0.047.</div>
-      <table class="tight">
-        <thead><tr><th>Umbral de movimiento</th><th class="n">d [mm]</th><th class="n">τ<sub>c</sub> [Pa]</th></tr></thead>
-        <tbody>
-          <tr><td>d<sub>10</sub></td><td class="n">36.7</td><td class="n hl">27.9</td></tr>
-          <tr><td>d<sub>50</sub></td><td class="n">151.5</td><td class="n hl">115.3</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="col">
-      <div class="card"><h3>Configuración</h3><p class="sm">Capa activa de espesor d<sub>90</sub>, velocidad de caída de Soulsby (1997), carga de equilibrio en ENTRADA y SALIDA.</p></div>
-      <div class="card"><h3>Mecanismos de socavación</h3>
-        <p class="sm"><b>Degradación general:</b> movilidad del lecho y cambio de fondo.<br><b>Contracción:</b> no aplica, sin obras ni geometría con extracción.<br><b>Local:</b> no aplica, el puente está fuera del dominio.</p></div>
-      <div class="card acc"><p style="margin:0">MPM se calibró con gravas de hasta unos 30 mm: los volúmenes se leen como <b>órdenes de magnitud</b>.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="s" data-sec="5" data-t="Control de calidad">
-  <div class="hd"><b>5</b>Modelación hidráulica y de sedimentos · Escenarios y control de calidad</div>
-  <h2>Control de calidad de las simulaciones</h2>
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Escenarios y control de calidad</div>
+  <h2>Las 18 simulaciones cierran el balance de volumen: error máximo de 0.44 %</h2>
   <div class="body c2">
     <div class="col">
       <svg id="balchart" viewBox="0 0 760 470" style="width:100%;flex:1"></svg>
@@ -509,19 +456,18 @@ svg text{font-family:var(--b)}
       <figure style="flex:1"><img src="img/hidrogramas.jpg" alt="Hidrogramas de entrada y salida"><figcaption>Caudal en ENTRADA y SALIDA, julio y T = 100 años.</figcaption></figure>
       <ul class="l">
         <li>Salida a menos de 0.6 % de la entrada, estable desde la hora 13.5.</li>
-        <li>Lecho móvil: en los 13 escenarios el caudal de salida coincide con el de entrada (diferencia ≤ 0.03 %).</li>
+        <li>Los máximos corresponden al régimen permanente de cada escenario.</li>
         <li class="w">Sin calibración ni análisis de sensibilidad de Manning o tamaño de celda.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 6 RESULTADOS -->
-<section class="s" data-sec="6" data-t="Profundidades y velocidades">
-  <div class="hd"><b>6</b>Resultados · Hidráulica</div>
-  <h2>Profundidad y velocidad: julio y T = 100 años</h2>
-  <div class="body c2w" style="grid-template-columns:1.75fr 1fr">
-    <figure><img src="img/prof_vel_v2.jpg" alt="Profundidad y velocidad máximas"><figcaption>Profundidad (arriba) y velocidad (abajo) máximas, julio y T = 100 años, lecho fijo; misma escala de velocidad (0 a 6 m/s). Elaboración propia en QGIS.</figcaption></figure>
+<section class="s" data-sec="5" data-t="Profundidades y velocidades">
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Resultados</div>
+  <h2>Con caudales medios el agua no sale del cauce; con T = 100 la planicie queda bajo 2.5 a 3 m</h2>
+  <div class="body c2w">
+    <figure><img src="img/prof_vel.jpg" alt="Profundidad y velocidad máximas"><figcaption>Profundidad (arriba) y velocidad (abajo) máximas, julio y T = 100 años, lecho fijo; misma escala de velocidad (0 a 6 m/s). Elaboración propia en QGIS.</figcaption></figure>
     <div class="col">
       <div class="card"><div class="kpi">2.7–3.3 <small>m/s</small></div><div class="kl">V<sub>95</sub> con caudales medios; hasta 4.5 m/s en la curva S2</div></div>
       <ul class="l">
@@ -533,9 +479,9 @@ svg text{font-family:var(--b)}
   </div>
 </section>
 
-<section class="s" data-sec="6" data-t="Extensión de inundación" id="s-inund">
-  <div class="hd"><b>6</b>Resultados · Inundación</div>
-  <h2>Extensión de inundación por escenario</h2>
+<section class="s" data-sec="5" data-t="Extensión de inundación" id="s-inund">
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Inundación</div>
+  <h2>Desde T = 2 años el río inunda la planicie: tres veces el área de julio</h2>
   <div class="body" style="grid-template-columns:1.9fr 1fr;gap:26px">
     <div class="col" style="gap:8px;min-height:0">
       <div id="t3d">
@@ -550,29 +496,80 @@ svg text{font-family:var(--b)}
       <div class="card" style="padding:16px 16px 6px">
         <svg id="areachart" viewBox="0 0 560 330" style="width:100%"></svg>
       </div>
-      <div class="fcap">Área inundada por escenario (profundidad &gt; 5 cm); en crecidas el agua llega al borde del dominio, por lo que son valores mínimos.</div>
+      <div class="fcap">Área inundada por escenario (profundidad &gt; 5 cm); en crecidas son valores mínimos.</div>
       <div class="card dk" id="ainfo"></div>
     </div>
   </div>
 </section>
 
+<!-- 6 SEDIMENTOS -->
+<section class="s" data-sec="6" data-t="Material del lecho">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Material</div>
+  <h2>Bolones y gravas gruesas: d<sub>50</sub> = 151.5 mm</h2>
+  <div class="body c2w">
+    <div class="col">
+      <svg id="granchart" viewBox="0 0 860 520" style="width:100%;flex:1"></svg>
+      <div class="fcap">Curvas granulométricas del lecho. GHD (2018) en Fuenzalida Curín (2026).</div>
+      <div class="chips" id="granleg"></div>
+    </div>
+    <div class="col">
+      <div class="c2" style="display:grid;gap:14px">
+        <div class="card dk"><div class="kpi">151.5</div><div class="kl">d<sub>50</sub> integrado [mm]</div></div>
+        <div class="card"><div class="kpi">5.11</div><div class="kl">C<sub>u</sub> integrado; MG-2 llega a 21.8</div></div>
+      </div>
+      <ul class="l">
+        <li>Macrogranulometría GHD (2018), muestras MG-1 a MG-3 en Los Cipreses 2, a 1 km del tramo.</li>
+        <li>Densidad relativa 2.65 y porosidad 0.3, asignadas a todo el dominio.</li>
+        <li>En HEC-RAS: clases de 16 a 256 mm (CG, VCG, SC, LC).</li>
+        <li class="w">Solo material superficial y solo diámetros característicos; sin datos de estratificación.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="6" data-t="Transporte y socavación">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Modelo y socavación</div>
+  <h2>Meyer-Peter y Müller fija los umbrales; la socavación pertinente es la degradación general</h2>
+  <div class="body c2">
+    <div class="col">
+      <div class="eq"><math display="block"><msubsup><mi>q</mi><mi>b</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><msub><mi>q</mi><mi>b</mi></msub><msqrt><mo>(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo><mspace width="0.15em"/><mi>g</mi><mspace width="0.1em"/><msup><mi>d</mi><mn>3</mn></msup></msqrt></mfrac><mo>=</mo><mn>8</mn><msup><mrow><mo>(</mo><mi>θ</mi><mo>−</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></math></div>
+      <div class="c2 eqs" style="display:grid;gap:16px">
+        <div class="eq"><math display="block"><mi>θ</mi><mo>=</mo><mfrac><msub><mi>τ</mi><mi>b</mi></msub><mrow><mo>(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo>−</mo><mi>ρ</mi><mo>)</mo><mspace width="0.1em"/><mi>g</mi><mspace width="0.1em"/><mi>d</mi></mrow></mfrac></math></div>
+        <div class="eq"><math display="block"><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>λ</mi><mi>p</mi></msub><mo>)</mo><mfrac><mrow><mo>∂</mo><msub><mi>z</mi><mi>b</mi></msub></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>·</mo><msub><mi>q</mi><mi>b</mi></msub><mo>=</mo><mn>0</mn></math><div class="xs">Exner</div></div>
+      </div>
+      <div class="tcap">Esfuerzos críticos del material del lecho según Meyer-Peter y Müller (1948).</div>
+      <table class="tight">
+        <thead><tr><th>Umbral de movimiento</th><th class="n">d [mm]</th><th class="n">τ<sub>c</sub> [Pa]</th></tr></thead>
+        <tbody>
+          <tr><td>d<sub>10</sub> (MPM, θ<sub>c</sub> = 0.047)</td><td class="n">36.7</td><td class="n hl">27.9</td></tr>
+          <tr><td>d<sub>50</sub> (MPM)</td><td class="n">151.5</td><td class="n hl">115.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Configuración</h3><p class="sm">Capa activa de espesor d<sub>90</sub>, velocidad de caída de Soulsby (1997), carga de equilibrio en ENTRADA y SALIDA.</p></div>
+      <div class="card"><h3>Mecanismos de socavación</h3>
+        <p class="sm"><b>Degradación general:</b> movilidad del lecho y cambio de fondo.<br><b>Contracción:</b> no aplica, sin obras ni geometría con extracción.<br><b>Local:</b> no aplica, el puente está fuera del dominio.</p></div>
+      <div class="card acc"><p style="margin:0">MPM se calibró con gravas de hasta unos 30 mm: los volúmenes se leen como <b>órdenes de magnitud</b>.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="s" data-sec="6" data-t="Funcionamiento hidráulico del tramo">
-  <div class="hd"><b>6</b>Resultados · Eje hidráulico</div>
-  <h2>Eje hidráulico a lo largo del tramo</h2>
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Eje hidráulico</div>
+  <h2>Los brazos que rodean la barra funcionan como un embalse alargado</h2>
   <div class="body c2w">
-    <figure><img src="img/eje_hidraulico_v2.jpg" alt="Eje hidráulico a lo largo del thalweg"><figcaption>Eje hidráulico (arriba) y velocidad máxima (abajo) a lo largo del thalweg, régimen permanente (promedio de las últimas 12 h), lecho fijo. Distancias sobre el thalweg, por eso difieren de las del perfil del DEM.</figcaption></figure>
+    <figure><img src="img/eje_hidraulico.jpg" alt="Eje hidráulico a lo largo del thalweg"><figcaption>Eje hidráulico (arriba) y velocidad máxima (abajo) a lo largo del thalweg, régimen permanente (promedio de las últimas 12 h), lecho fijo.</figcaption></figure>
     <div class="col" style="gap:14px">
-      <div class="card" style="padding:18px 26px"><h3>R1 · 0 a 600 m</h3><p class="sm">Superficie casi horizontal, retenida por el escalón.</p></div>
-      <div class="card acc" style="padding:18px 26px"><h3>R2 · 650 a 2850 m</h3><p style="margin:0">Pendiente del agua 10 a 100 veces menor que la del fondo, con remanso por el escalón de aguas abajo. Velocidades bajas, de 1 a 2 m/s.</p></div>
+      <div class="card" style="padding:18px 26px"><h3>R1 · 0 a 600 m</h3><p class="sm">Superficie casi horizontal, retenida por el escalón de la ENTRADA.</p></div>
+      <div class="card acc" style="padding:18px 26px"><h3>R2 · brazos, 650 a 2850 m</h3><p>Pendiente de la superficie de 8×10⁻⁵ a 3×10⁻⁴ m/m: <b>1 a 2 órdenes menor</b> que la del fondo. Remanso por el escalón de aguas abajo (4 a 5 m en &lt; 100 m).</p></div>
       <div class="card" style="padding:18px 26px"><h3>R3 · 3150 a 4500 m</h3><p class="sm">Pendiente de 0.0022 a 0.0031 m/m; velocidades de 1 a 4 m/s.</p></div>
-      <ul class="l" style="margin-top:6px"><li class="w">En R2 los brazos funcionan como un <b>embalse alargado</b>: el agua pierde velocidad y el lecho se mueve poco.</li></ul>
     </div>
   </div>
 </section>
 
 <section class="s" data-sec="6" data-t="Movilidad del lecho" style="padding-right:770px">
-  <div class="hd"><b>6</b>Resultados · Movilidad del lecho</div>
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Movilidad del lecho</div>
   <h2>La barra no se mueve; solo el lecho de R3</h2>
   <div class="body" style="grid-template-columns:1fr">
     <div class="col">
@@ -595,7 +592,7 @@ svg text{font-family:var(--b)}
 </section>
 
 <section class="s" data-sec="6" data-t="Modelo de lecho móvil" style="padding-right:640px">
-  <div class="hd"><b>6</b>Resultados · Lecho móvil</div>
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Lecho móvil</div>
   <h2>Cambio de fondo nulo en la barra: no hay reposición que medir</h2>
   <div class="body" style="grid-template-columns:1fr">
     <div class="col">
@@ -614,7 +611,7 @@ svg text{font-family:var(--b)}
 </section>
 
 <section class="s" data-sec="6" data-t="Consecuencias para el proyecto">
-  <div class="hd"><b>6</b>Resultados · Consecuencias</div>
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Consecuencias</div>
   <h2>Un pozo en la barra quedaría como laguna permanente</h2>
   <div class="body c2">
     <div class="col"><div class="card"><h3>Estabilidad del lecho</h3><p class="sm">Barra y brazos estables frente a caudales medios y crecidas. Aguas abajo de la confluencia, lecho móvil en invierno y en crecidas.</p></div>
@@ -683,7 +680,7 @@ svg text{font-family:var(--b)}
   <div class="hd"><b>8</b>Discusión y conclusiones · Discusión integrada</div>
   <h2>El resultado lo explica la geometría, no el caudal ni el tamaño del material</h2>
   <div class="body" style="grid-template-columns:1.25fr 1fr">
-    <figure><img src="img/zonas_rio.jpg" alt="Zonas del río: R1, R2, barra y R3"><figcaption>Zonas del tramo: R1, brazos R2 con la barra, y R3 aguas abajo de la confluencia. Círculos: escalones del DEM.</figcaption></figure>
+    <figure><img src="img/zonas_rio.jpg" alt="Zonas del río: R1, R2, barra y R3"><figcaption>Zonas del tramo: R1, brazos R2 con la barra, y R3 aguas abajo de la confluencia, sobre el esfuerzo de corte de julio. Círculos: escalones del DEM.</figcaption></figure>
     <div class="col">
       <div class="card"><h3>Barra</h3><p class="sm">Unos 10 m sobre el fondo de los brazos: solo se moja en crecidas y con poca velocidad.</p></div>
       <div class="card acc"><h3>Brazos R2</h3><p style="margin:0">Remansados por los escalones del DEM: pendiente 8 a 27 veces menor que en R3, donde con el mismo caudal y material el lecho sí se mueve.</p></div>
@@ -795,7 +792,7 @@ svg text{font-family:var(--b)}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const stage=$('#stage'),slides=$$('.s');let cur=0;
-const SEC={1:'Introducción',2:'Antecedentes',3:'Topografía',4:'Caudales',5:'Modelación',6:'Resultados',7:'Propuesta',8:'Conclusiones',9:'Referencias'};
+const SEC={1:'Introducción',2:'Antecedentes',3:'Topografía',4:'Caudales',5:'Modelación',6:'Sedimentos',7:'Propuesta',8:'Conclusiones',9:'Referencias'};
 
 /* escala del escenario 1600x900 */
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${s}) translate(-50%,-50%)`;stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`;stage.style.left='0';stage.style.top='0';}
@@ -925,11 +922,11 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
    g.addEventListener('click',()=>{sel=i;draw();info()});});
   txt(svg,pc.x0,B+52,'Barras de error: IC 95 %',{'font-size':21,fill:'#566870'});
  }
- function info(){const d=D[sel],isM=sel<12;$('#qinfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${isM?'Caudal medio mensual':'Crecida de diseño (GEV)'}</div><h3 style="font-size:34px;margin:4px 0 10px">${nm(d[0])}</h3><div class="kpi">${fmt(d[1],2)} <small>m³/s</small></div>${isM?'':`<div class="kl">IC 95 %: ${fmt(IC[d[0]][0],0)} a ${fmt(IC[d[0]][1],0)} m³/s</div>`}`}
+ function info(){const d=D[sel],isM=sel<12;$('#qinfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${isM?'Caudal medio mensual':'Crecida de diseño (GEV)'}</div><h3 style="font-size:34px;margin:4px 0 10px">${nm(d[0])}</h3><div class="kpi">${fmt(d[1],2)} <small>m³/s</small></div>${isM?'':`<div class="kl">IC 95 %: ${fmt(IC[d[0]][0],0)} a ${fmt(IC[d[0]][1],0)} m³/s</div>`}<div class="kl" style="margin-top:12px">Área inundada ${fmt(d[2])} ha · V<sub>95</sub> ${fmt(d[3],2)} m/s</div>`}
  draw();info();}
 
 /* ---- balance ---- */
-{const svg=$('#balchart');const W=760,H=470,L=100,R=740,T=20,B=380,max=1.1;
+{const svg=$('#balchart');const W=760,H=470,L=96,R=740,T=20,B=380,max=1.1;
  [0,0.25,0.5,0.75,1].forEach(t=>{const y=B-(B-T)*t/max;el('line',{x1:L,x2:R,y1:y,y2:y,stroke:'#d6cdb9'},svg);txt(svg,L-8,y+6,fmt(t,2)+' %',{'text-anchor':'end','font-size':21,fill:'#566870'})});
  const y1=B-(B-T)/max;el('line',{x1:L,x2:R,y1:y1,y2:y1,stroke:'#e4572e','stroke-width':3,'stroke-dasharray':'8 6'},svg);txt(svg,R,y1-10,'Criterio: 1 %',{'text-anchor':'end','font-size':22,fill:'#e4572e','font-weight':700});
  const bw=(R-L)/18;D.forEach((d,i)=>{const h=Math.max(2,(B-T)*d[12]/max),x=L+i*bw+bw*.18;el('rect',{x,y:B-h,width:bw*.64,height:h,rx:3,fill:i<12?'#1f7a8c':'#0d3640'},svg);
@@ -945,7 +942,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
    el('rect',{x:x+bw*.14,y:B-h,width:bw*.72,height:h,rx:3,fill:i===sel?'#e4572e':(i<12?'#1f7a8c':'#0d3640')},g);
    txt(g,x+bw/2+5,B+12,d[0],{'font-size':19,'text-anchor':'end',fill:i===sel?'#e4572e':'#14242b','font-weight':i===sel?700:400,transform:`rotate(-60 ${x+bw/2+5} ${B+12})`});
    g.addEventListener('click',()=>{sel=i;draw();info();window.T3&&T3.fromChart(i)})});}
- function info(){$('#ainfo').innerHTML=`<div class="sm" style="color:#b8d4d8">T = 2 años · 814.3 m³/s</div><div class="kpi" style="font-size:52px;margin:6px 0">106.6 <small>ha</small></div><div class="kl">tres veces el área de julio (34.8 ha): desde T&nbsp;=&nbsp;2 el río inunda la planicie</div>`}
+ function info(){const d=D[sel],jul=34.8;$('#ainfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${nm(d[0])} · ${fmt(d[1],1)} m³/s</div><div class="kpi" style="font-size:52px;margin:6px 0">${fmt(d[2])} <small>ha</small></div><div class="kl">${sel>=12?`${fmt(d[2]/jul,1)} veces el área de julio · barra mojada ${fmt(d[4])} %`:`flujo dentro del cauce · barra mojada ${fmt(d[4])} %`}</div>`}
  window.AREA={set(i){sel=i;draw();info()}};
  draw();info();}
 
@@ -961,7 +958,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
  ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
  let ready=false,failed=false,idx=4,tt=1,playing=true,lastSwitch=0,R,scene,cam,ctl,wGeo,H,TZ,M,n,zmid,start=null;const VE=2.5,HOLD=3400,STEPS=80;
  $('#t3chips').innerHTML=SC.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
- function hud(i){const d=D[SC[i][1]];$('#t3sc').textContent=nm(d[0]);$('#t3q').innerHTML=`${fmt(d[1],1)} m³/s · <b>${fmt(d[2])} ha</b> inundadas · barra mojada ${fmt(d[4])} %`;$$('#t3chips .chip').forEach((b,k)=>b.classList.toggle('on',k===i))}
+ function hud(i){const d=D[SC[i][1]];$('#t3sc').textContent=nm(d[0]);$('#t3q').innerHTML=`${fmt(d[1],1)} m³/s · <b>${fmt(d[2])} ha</b> inundadas`;$$('#t3chips .chip').forEach((b,k)=>b.classList.toggle('on',k===i))}
  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
  function current(){if(tt>=1)return H[idx];const e=ease(tt),T=H[idx],c=new Float32Array(n);for(let k=0;k<n;k++)c[k]=start[k]+(T[k]-start[k])*e;return c}
  function show(i){if(ready){start=current().slice();tt=0}idx=i;lastSwitch=performance.now();hud(i);window.AREA&&AREA.set(SC[i][1])}
@@ -1169,7 +1166,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
   S.forEach((s,i)=>{const a=i===on;const d=s[2].map((v,k)=>(k?'L':'M')+lx(v)+' '+ly(P[k])).join('');el('path',{d,fill:'none',stroke:s[1],'stroke-width':a?6:2.5,opacity:a?1:.45},svg);
    if(a)s[2].forEach((v,k)=>{el('circle',{cx:lx(v),cy:ly(P[k]),r:7,fill:s[1]},svg)})});
   const s=S[on];txt(svg,lx(s[2][2])-14,ly(50)-14,`d50 = ${fmt(s[2][2])} mm`,{'text-anchor':'end','font-size':22,'font-weight':700,fill:s[1]});
-  $('#granleg').innerHTML=S.map((s,i)=>`<button class="chip ${i===on?'on':''}" data-g="${i}" style="${i===on?`background:${s[1]};border-color:${s[1]}`:`border-color:${s[1]}`}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${i===on?'#fff':s[1]};margin-right:8px;vertical-align:middle"></span>${s[0]}</button>`).join('');
+  $('#granleg').innerHTML=S.map((s,i)=>`<button class="chip ${i===on?'on':''}" data-g="${i}" style="${i===on?`background:${s[1]};border-color:${s[1]}`:''}">${s[0]}</button>`).join('');
   $$('#granleg button').forEach(b=>b.onclick=()=>{on=+b.dataset.g;draw()});}
  draw();}
 
@@ -1195,6 +1192,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
  $$('#bedchips button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});draw();}
 
 /* ---- alternativas ---- */
+
 
 /* numeración de figuras y tablas */
 {let f=0,t=0;slides.forEach(sl=>sl.querySelectorAll('figcaption,.fcap,.tcap').forEach(c=>{const b=document.createElement('b');b.textContent=c.classList.contains('tcap')?`Tabla ${++t}. `:`Figura ${++f}. `;c.prepend(b)}))}
