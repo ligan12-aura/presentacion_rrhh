@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Extracción de áridos en el río Cautín</title>
+<meta name="claude:search" content="Presentación táctil a pantalla completa sobre la modelación hidráulica 2D y el transporte de sedimentos para evaluar la extracción de áridos en el río Cautín, Temuco. Se navega deslizando, con botones grandes, un índice por capítulos y una vista general; las figuras se amplían con el dedo y los gráficos de caudales, inundación, esfuerzo de corte y cambio de fondo responden al toque. Estilo de diapositivas de ingeniería, fondo claro arena con tonos de agua profunda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--deep:#0d3640;--water:#1f7a8c;--teal:#2a9d8f;--sand:#f4f0e7;--sand2:#e9e2d3;--gravel:#a89878;--ink:#14242b;--mute:#566870;--accent:#e4572e;--ok:#2a9d8f;--line:#d6cdb9;--white:#fff;
+--h:'Archivo',system-ui,sans-serif;--b:'Source Sans 3',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0a2a32;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font:26px/1.4 var(--b);color:var(--ink)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#vp{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:var(--sand);overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.4)}
+.s{position:absolute;inset:0;padding:54px 72px 112px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(60px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.s.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.s.prev{transform:translateX(-60px)}
+.hd{display:flex;align-items:center;gap:14px;font:600 22px/1 var(--h);color:var(--water);margin-bottom:14px}
+.hd b{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border-radius:18px;background:var(--deep);color:#fff;font-size:18px}
+h1,h2,h3{font-family:var(--h);margin:0;letter-spacing:-.01em}
+h2{font-size:48px;line-height:1.06;font-weight:800;color:var(--deep);margin-bottom:26px;max-width:1400px}
+h3{font-size:27px;line-height:1.15;font-weight:700;color:var(--deep);margin-bottom:8px}
+p{margin:0 0 12px}
+.body{flex:1;display:grid;gap:34px;min-height:0}
+.c2{grid-template-columns:1fr 1fr}.c2w{grid-template-columns:1.35fr 1fr}.c2n{grid-template-columns:1fr 1.35fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+ul.l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+ul.l li{padding-left:28px;position:relative}
+ul.l li::before{content:"";position:absolute;left:4px;top:.55em;width:11px;height:11px;border-radius:50%;background:var(--water)}
+ul.l li.w::before{background:var(--accent)}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:24px 26px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(13,54,64,.06)}
+.card.dk{background:var(--deep);color:#e6f1f2}.card.dk h3{color:#fff}
+.card.acc{background:var(--accent);color:#fff}.card.acc h3{color:#fff}
+.push{margin-top:auto}.kpi{font:800 58px/1 var(--h);color:var(--deep);letter-spacing:-.02em}
+.kpi small{font-size:26px;font-weight:700}
+.kl{font-size:24px;color:#3d5058;margin-top:6px;line-height:1.3}
+.dk .kpi{color:#fff}.dk .kl{color:#b8d4d8}
+.sm{font-size:25px;color:#3d5058;line-height:1.35}
+.xs{font-size:22px;color:var(--mute)}
+.hl{color:var(--accent);font-weight:700}
+.tag{display:inline-block;padding:5px 16px;border-radius:30px;font:600 22px/1.3 var(--h);background:var(--sand2);color:var(--deep)}
+.tag.r{background:var(--accent);color:#fff}.tag.g{background:var(--teal);color:#fff}
+figure{margin:0;position:relative;background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;min-height:0;cursor:zoom-in;box-shadow:0 8px 24px rgba(13,54,64,.08)}
+figure img{width:100%;height:100%;object-fit:contain;min-height:0;flex:1;border-radius:8px;pointer-events:none}
+figcaption,.fcap{font-size:21px;color:var(--mute);padding:8px 6px 2px;line-height:1.3}.fcap{padding:6px 0 0}figcaption b,.fcap b,.tcap b{color:var(--deep)}
+.tcap{font:600 22px/1.3 var(--b);color:var(--mute);margin-bottom:8px}
+.pzf::after{display:none}.pzf img.pz{pointer-events:auto;cursor:zoom-in;min-height:0;flex:1 1 0}
+#lbz{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:none;gap:10px;z-index:2}#lbz.on{display:flex}#lbz button{min-height:56px;padding:0 24px;border-radius:28px;font:700 22px/1 var(--h);background:rgba(13,54,64,.88);color:#fff;border:2px solid rgba(255,255,255,.5);box-shadow:0 4px 14px rgba(0,0,0,.25)}#lbz button.on{background:var(--accent);border-color:var(--accent)}
+figure::after{content:"";position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;background:rgba(13,54,64,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center/24px no-repeat}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th{font:700 22px/1.2 var(--h);color:var(--mute);text-align:left;padding:10px 12px;border-bottom:2px solid var(--deep)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.no td{color:var(--accent)}
+.eq{font:600 30px/1.5 'Cambria Math','Times New Roman',serif;color:var(--deep);background:#fff;border-radius:14px;padding:14px 20px;text-align:center}
+.eq sub,.eq sup{font-size:.62em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:52px;padding:8px 18px;border-radius:26px;background:#fff;border:2px solid var(--line);font:600 22px/1.1 var(--h);color:var(--deep);transition:background .2s,color .2s,border-color .2s}
+.chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.chip.fl{border-color:#cfe0e3}
+.steps{display:grid;gap:10px;align-content:start}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px 20px}.step .sm{font-size:24px;line-height:1.3}.step b{font-size:25px}.cmp .step{padding:8px 18px}.cmp .step .sm{line-height:1.2}
+.step i{font:800 24px/52px var(--h);font-style:normal;width:52px;height:52px;border-radius:50%;background:var(--water);color:#fff;text-align:center}
+.step.cond{border:2px dashed var(--gravel);background:transparent}
+.step.cond i{background:var(--gravel)}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.flow>div{background:#fff;border-radius:16px;padding:18px;position:relative;font-size:22px;line-height:1.3}
+.flow>div b{display:block;font:800 30px/1 var(--h);color:var(--water);margin-bottom:10px}
+.flow>div.cond{background:transparent;border:2px dashed var(--gravel)}
+.flow>div:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--gravel)}
+/* cover */
+#s-portada{padding:0;flex-direction:row;background:var(--deep);color:#fff}
+#s-portada .ph{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,38,45,.55) 0%,rgba(9,38,45,.72) 55%,rgba(9,38,45,.88) 100%),url(img/portada.jpg) center/cover}
+#s-portada .tx{position:relative;flex:1;padding:70px 120px 130px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px}
+#s-portada h1{font-size:84px;max-width:1200px;text-shadow:0 4px 24px rgba(0,0,0,.35);line-height:1.02;font-weight:800;color:#fff}
+#s-portada .sub{font-size:38px;color:#cfe3e6;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+#s-portada .who{font-size:31px;color:#f0f6f7;line-height:1.5;margin-top:18px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+#s-portada .logo{position:absolute;left:36px;top:36px;background:#fff;border-radius:16px;padding:10px 14px}
+#s-portada .logo img{height:120px;display:block}#s-portada .logo.rv{left:auto;right:36px;padding:8px}#s-portada .logo.rv img{height:124px}
+.start{align-self:flex-start;margin-top:22px;background:var(--accent);color:#fff;font:700 26px/1 var(--h);padding:22px 36px;border-radius:44px}
+/* controls */
+#bar{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;gap:10px;padding:0 18px;background:rgba(244,240,231,.96);border-top:1px solid var(--line);z-index:5}
+#s-portada.on~#bar,#stage.dark #bar{background:rgba(13,54,64,.92);border-color:#21505b}
+.nb{width:64px;height:64px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;flex:none}
+.nb svg{width:30px;height:30px}
+.nb.ghost{background:transparent;color:var(--deep);border:2px solid var(--line)}
+#stage.dark .nb.ghost{color:#fff;border-color:#3d6a74}
+#secs{flex:1;display:flex;gap:6px;overflow:hidden;justify-content:center}
+#secs button{height:52px;min-width:52px;padding:0 14px;border-radius:26px;font:700 18px/1 var(--h);color:var(--deep);background:transparent;white-space:nowrap}
+#secs button span{display:none;font-weight:600;margin-left:8px}
+#secs button.on{background:var(--deep);color:#fff}
+#secs button.on span{display:inline}
+#stage.dark #secs button{color:#cfe3e6}#stage.dark #secs button.on{background:#fff;color:var(--deep)}
+#cnt{font:700 20px/1 var(--h);color:var(--mute);min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+#clk{font:600 18px/1 var(--h);color:var(--mute);min-width:70px;text-align:center;height:52px;border-radius:26px;border:2px solid var(--line);padding:0 10px;font-variant-numeric:tabular-nums}
+#ini{font:600 18px/1 var(--h);color:var(--mute);letter-spacing:.04em;white-space:nowrap;margin-right:6px}
+#stage.dark #ini,#stage.dark #cnt,#stage.dark #clk{color:#b8d4d8;border-color:#3d6a74}
+#prog{position:absolute;left:0;bottom:84px;height:5px;background:var(--accent);z-index:6;transition:width .45s ease}
+/* overview */
+#ov{position:absolute;inset:0;z-index:20;background:rgba(10,42,50,.97);padding:40px 56px 40px;display:none;flex-direction:column;gap:20px}
+#ov.on{display:flex}
+#ov h2{color:#fff;font-size:40px;margin:0}
+#ovg{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-content:start;touch-action:pan-y}
+#ovg button{background:#fff;border-radius:14px;padding:14px 16px;text-align:left;min-height:110px;display:flex;flex-direction:column;gap:6px}
+#ovg button small{font:700 15px/1 var(--h);color:var(--water)}
+#ovg button span{font:700 19px/1.2 var(--h);color:var(--deep)}
+#ovg button.on{outline:4px solid var(--accent)}
+#ov .x{position:absolute;right:40px;top:30px}
+/* lightbox */
+#lb{position:absolute;inset:0;z-index:30;background:rgba(6,24,29,.97);display:none;overflow:hidden}
+#lb.on{display:block}
+#lb img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform}
+#lb .x{position:absolute;right:28px;top:28px;z-index:2}
+#lb .hint{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#b8d4d8;font-size:20px;z-index:2;pointer-events:none}
+#lb .zb{position:absolute;right:28px;bottom:28px;display:flex;gap:12px;z-index:2}
+/* charts */
+svg text{font-family:var(--b)}
+.bars{display:flex;flex-direction:column;gap:14px}
+.brow{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:14px;font-size:24px}
+.btrack{position:relative;height:40px;background:var(--sand2);border-radius:8px}
+.bfill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--water);transition:width .5s ease}
+.thr{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--accent)}
+.thr span{position:absolute;top:-50px;left:50%;transform:translateX(-50%);font:600 20px/1.1 var(--h);color:var(--accent);white-space:nowrap;text-align:center}
+.alt{background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:left;border:3px solid transparent;transition:border-color .2s}
+.alt.on{border-color:var(--deep)}
+.alt .more{display:block;font-size:22px;line-height:1.3}
+.alt dl{margin:0;display:grid;gap:6px}.alt dt{font:700 21px/1.2 var(--h);color:var(--mute)}.alt dd{margin:0 0 6px}
+.pill{font:700 20px/1 var(--h);padding:8px 14px;border-radius:20px;align-self:flex-start}
+.tapme{font-size:21px;color:var(--mute)}
+.ctab{max-width:1240px;margin:0 auto;width:100%}.ctab td{padding:14px 16px}.ctab th{padding:12px 16px}
+#t3d,.t3box{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fbf8f1 0%,#e8e0cf 70%,#d9cfba 100%);touch-action:none}
+#t3d canvas,.t3box canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.t3-hud{position:absolute;left:16px;top:14px;z-index:2;pointer-events:none;background:rgba(255,255,255,.84);padding:10px 18px 12px;border-radius:14px}
+.t3-sc{font:800 40px/1.05 var(--h);color:var(--deep);letter-spacing:-.01em}
+.t3-q{font-size:23px;color:var(--mute);margin-top:4px}.t3-q b{color:var(--accent)}
+.t3-ctl{position:absolute;left:18px;bottom:16px;z-index:2;display:flex;gap:10px;align-items:center}
+.t3-ctl .chip{min-height:52px;font-size:22px;box-shadow:0 2px 8px rgba(13,54,64,.12)}
+.t3-play{width:56px;padding:0;justify-content:center}
+.t3-leg{position:absolute;right:18px;top:16px;z-index:2;display:grid;grid-template-columns:auto auto auto;gap:2px 10px;font-size:18px;color:var(--mute);background:rgba(255,255,255,.82);padding:10px 14px;border-radius:12px;pointer-events:none}
+.t3-leg span:first-child{grid-column:1/4;font-weight:700;color:var(--deep);font-size:19px}
+.t3-leg i{grid-column:1/4;height:12px;border-radius:6px;background:linear-gradient(90deg,#9fdcf0,#3a9fd1 50%,#123f8a)}
+.t3-hint{position:absolute;right:18px;bottom:18px;z-index:2;font-size:18px;color:var(--mute);pointer-events:none;background:rgba(255,255,255,.82);padding:6px 12px;border-radius:10px}
+.t3-n{position:absolute;right:22px;top:112px;z-index:2;font:700 18px var(--h);color:var(--deep);pointer-events:none}
+.t3box{flex:1;min-height:0;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#fbf8f1 0%,#e8e0cf 70%,#d9cfba 100%);touch-action:none}
+.t3-leg.tl{display:grid;grid-template-columns:22px auto;gap:4px 8px;align-items:center;top:auto;bottom:84px;right:14px}.t3-leg.tl span{grid-column:1/3}.t3-leg.tl b{width:22px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.15)}.t3-leg.tl em{font-style:normal;font-size:16px}
+.t3-zn{position:absolute;right:14px;top:14px;z-index:2;gap:8px;justify-content:flex-end;max-width:300px}.t3-zn .chip,#tau3map{min-height:46px;font-size:20px;padding:4px 14px;box-shadow:0 2px 8px rgba(13,54,64,.12)}
+.t3-lab{position:absolute;left:0;top:0;z-index:1;font:800 20px/1 var(--h);color:var(--deep);background:rgba(255,255,255,.85);padding:4px 9px;border-radius:9px;pointer-events:none;white-space:nowrap}.t3-lab.hot{background:#e4572e;color:#fff}tr[data-c].on td{background:#fff3d6}.t3-lab.rg{background:none;color:#1d2b30;font:italic 700 22px/1 var(--h);text-shadow:0 0 6px #fff,0 0 3px #fff}#z3zones{top:auto;bottom:16px;max-width:none}
+.eq math{font-size:40px;color:var(--deep)}.eqs .eq math{font-size:29px}.eqs .eq{padding:12px 14px}.tight td,.tight th{padding-top:7px;padding-bottom:7px}
+@media (prefers-reduced-motion:reduce){.s,.s.on,.bfill,#prog{transition:none}}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<!-- PORTADA -->
+<section class="s" id="s-portada" data-sec="0" data-t="Portada">
+  <div class="ph"></div>
+  <div class="logo"><img src="img/logo.png" alt="Universidad de La Frontera"></div>
+  <div class="logo rv"><img src="img/roble.png" alt="Roble Viejo, consultora de ingeniería"></div>
+  <div class="tx">
+    <div class="sub">IIO484 · Proyecto de Recursos Hídricos e Hidráulica</div>
+    <h1>Extracción de áridos en el río Cautín</h1>
+    <div class="sub">Modelación hidráulica 2D y transporte de sedimentos<br>Sector Los Fundadores, Temuco</div>
+    <div class="who">Benjamín Merino · Joaquín Michellod · Benjamín Poblete · Matías Riquelme<br>Profesora: Natalia Bustamante<br>Facultad de Ingeniería y Ciencias, Universidad de La Frontera · 18 de diciembre de 2026</div>
+  </div>
+</section>
+
+<!-- 1 INTRODUCCIÓN -->
+<section class="s" data-sec="1" data-t="Introducción">
+  <div class="hd"><b>1</b>Introducción y objetivos · Problema y justificación</div>
+  <h2>Introducción</h2>
+  <div class="body c2" style="grid-template-columns:1.75fr 1fr;gap:34px">
+    <div class="col" style="gap:6px;min-height:0">
+      <div id="zona3d" class="t3box">
+        <div class="t3-hud"><div class="t3-sc" id="z3t" style="font-size:30px">Región de La Araucanía</div><div class="t3-q" id="z3q"></div></div>
+        <div class="t3-zn chips" id="z3zones"></div>
+        <div class="t3-ctl"><button class="chip t3-play" id="z3play" aria-label="Pausar">❚❚</button><button class="chip" id="z3map">Mapa 2D</button></div>
+      </div>
+      <div class="fcap">Ubicación del área de estudio: cuenca del río Cautín hasta el tramo (azul), área 2D del modelo (rojo) y límites regionales sobre el relieve 3D (×4). Fuentes: AWS Terrain Tiles y Natural Earth.</div>
+      <div hidden><img id="zona2d" src="img/zona_estudio.jpg" alt="Ubicación del área de estudio" data-z='{"Región": [0.025, 0.032, 0.538, 0.983], "Cuenca": [0.2, 0.4, 0.465, 0.665], "Temuco": [0.1, 0.56, 0.26, 0.685], "Tramo": [0.615, 0.045, 0.995, 0.68], "Entrada": [0.86, 0.08, 0.995, 0.23], "Salida": [0.615, 0.215, 0.74, 0.355], "Leyenda": [0.583, 0.72, 0.962, 0.985]}'></div>
+    </div>
+    <div class="col">
+      <ul class="l" style="font-size:23px">
+        <li>Extraer más áridos de lo que el río repone <b>profundiza el lecho</b>, y la incisión se propaga aguas arriba y aguas abajo.</li>
+        <li>Tramo urbano de Temuco, aguas abajo del Puente Cautín, junto a viviendas en la planicie.</li>
+        <li>Riesgos: socavación de fundaciones, erosión de riberas, descenso del nivel freático y cambios del flujo en crecidas (Kondolf, 1994; Rinaldi et al., 2005).</li>
+        <li><b>Ley N.° 21.800</b> (vigente desde febrero de 2027): habilitación técnica de la DOH y autorización municipal.</li>
+        <li>El Informe 1 entregó los caudales; aquí se modela su efecto para decidir <b>dónde, cuánto y cuándo</b> extraer.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="1" data-t="Objetivos">
+  <div class="hd"><b>1</b>Introducción y objetivos · Objetivos</div>
+  <h2>Objetivo: evaluar si es factible extraer áridos y, si lo es, en qué condiciones</h2>
+  <div class="body" style="grid-template-rows:auto 1fr;gap:20px">
+    <div class="card dk"><p style="margin:0;font-size:24px">Evaluar la factibilidad hidráulica y morfológica de extraer áridos en el río Cautín, en el sector urbano de Temuco, a partir de la modelación hidráulica del tramo y del análisis del transporte de sedimentos, y definir, en caso de ser factible, las condiciones para su ejecución.</p></div>
+    <div class="c4" style="display:grid;gap:18px">
+      <div class="card"><span class="tag">Objetivo 1</span><h3 style="margin-top:12px">Comportamiento hidráulico</h3><p class="sm">Profundidades, velocidades e inundación para caudales medios y crecidas de 2 a 100 años.</p><p class="xs"><b>Producto:</b> mapas de profundidad, velocidad e inundación; balance de volumen.</p></div>
+      <div class="card"><span class="tag">Objetivo 2</span><h3 style="margin-top:12px">Movilidad del lecho</h3><p class="sm">Comparar el esfuerzo de corte del flujo con el esfuerzo crítico del material.</p><p class="xs"><b>Producto:</b> mapas de esfuerzo de corte y zonas aptas.</p></div>
+      <div class="card"><span class="tag">Objetivo 3</span><h3 style="margin-top:12px">Transporte y reposición</h3><p class="sm">Transporte de fondo y evolución del lecho con el modelo de lecho móvil.</p><p class="xs"><b>Producto:</b> mapas de cambio de fondo y tasa de reposición.</p></div>
+      <div class="card"><span class="tag">Objetivo 4</span><h3 style="margin-top:12px">Factibilidad</h3><p class="sm">Determinar si existe una zona y un volumen compatibles con la reposición y las restricciones del cauce.</p><p class="xs"><b>Producto:</b> volumen extraíble frente a reposición y recomendación.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="1" data-t="Alcance y metodología">
+  <div class="hd"><b>1</b>Introducción y objetivos · Alcance y metodología</div>
+  <h2>Seis etapas; la situación con proyecto solo se modela si hay reposición natural</h2>
+  <div class="body" style="grid-template-rows:auto 1fr;gap:26px">
+    <div class="flow">
+      <div><b>1</b>Antecedentes: caudales del Informe 1, DEM e imagen satelital</div>
+      <div><b>2</b>Geometría de cálculo y rugosidad</div>
+      <div><b>3</b>Modelación 2D con lecho fijo y lecho móvil</div>
+      <div><b>4</b>Movilidad del lecho y transporte de sedimentos</div>
+      <div class="cond"><b>5</b>Situación con proyecto <span class="tag" style="margin-top:8px">solo si es favorable</span></div>
+      <div><b>6</b>Factibilidad y recomendación final</div>
+    </div>
+    <div class="c4" style="display:grid;gap:18px">
+      <div class="card"><h3>Área</h3><p class="sm">Tramo aguas abajo del Puente Cautín: cauce principal y planicie que alcanzan las crecidas.</p></div>
+      <div class="card"><h3>Escenarios</h3><p class="sm">18 caudales del registro 1980–2025, sobre la topografía existente (sin proyecto).</p></div>
+      <div class="card"><h3>Componentes</h3><p class="sm">Hidráulica 2D, movilidad del lecho, transporte de fondo y factibilidad.</p></div>
+      <div class="card"><h3>Exclusiones</h3><p class="sm">Carga en suspensión, calibración (sin niveles observados), Puente Cautín (fuera del dominio), efectos ecológicos y evaluación económica.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ANTECEDENTES -->
+<section class="s" data-sec="2" data-t="Localización y contexto" style="padding-left:720px">
+  <div class="hd"><b>2</b>Antecedentes y área de estudio · Localización</div>
+  <h2>Una barra entre dos brazos del Cautín, con pozos de extracciones anteriores</h2>
+  <div class="body" style="grid-template-columns:1fr">
+    <figure style="position:absolute;top:28px;left:44px;bottom:108px;width:640px"><img src="img/zona_detalle_v2.jpg" alt="Detalle del tramo modelado"><figcaption>Elevación del DEM sobre imagen satelital, con el área 2D del modelo y sus condiciones de borde. Elaboración propia en QGIS; imagen: Esri World Imagery.</figcaption></figure>
+    <div class="col">
+      <div class="c2" style="display:grid;gap:14px">
+        <div class="card"><div class="kpi">2 943 <small>km²</small></div><div class="kl">cuenca aportante al punto de extracción</div></div>
+        <div class="card"><div class="kpi">≈ 6 <small>km</small></div><div class="kl">hasta el Puente Cautín, aguas arriba</div></div>
+      </div>
+      <ul class="l">
+        <li>Centro del tramo en 702 298 E, 5 706 330 N (EPSG:32718).</li>
+        <li>Cuatro coberturas: cauce activo, planicie, bosque y zona residencial.</li>
+        <li>Aguas arriba, la Isla Cautín (28 ha) reparte el flujo entre dos brazos en crecidas.</li>
+        <li>Lagunas de forma regular en la barra: pozos anteriores. Definen la <b>posible zona de extracción</b>.</li>
+        <li class="w">Elementos expuestos: viviendas de la planicie y el Puente Cautín.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="2" data-t="Información disponible">
+  <div class="hd"><b>2</b>Antecedentes y área de estudio · Información disponible</div>
+  <h2>Sin niveles observados, el modelo no se puede calibrar</h2>
+  <div class="body" style="align-content:center">
+    <div class="ctab"><div class="tcap">Inventario de antecedentes.</div>
+    <table>
+      <thead><tr><th style="width:30%">Antecedente</th><th style="width:30%">Fuente</th><th>Limitación</th></tr></thead>
+      <tbody>
+        <tr><td><b>Caudales de diseño</b></td><td>Informe 1, DGA Cajón (1980–2025)</td><td>IC amplios en T altos; máximos en descenso</td></tr>
+        <tr><td><b>DEM del tramo</b></td><td>Dron (2024), píxel 0.13 m</td><td>Fondo bajo el agua aproximado; sin cota de referencia</td></tr>
+        <tr><td><b>Imagen satelital</b></td><td>Google Satellite (QGIS)</td><td>Clasificación visual, sin terreno</td></tr>
+        <tr><td><b>Granulometría</b></td><td>GHD (2018), a 1 km del tramo</td><td>Solo superficial y diámetros característicos</td></tr>
+        <tr class="no"><td><b>Niveles observados</b></td><td>No disponible</td><td>No se puede calibrar el modelo</td></tr>
+        <tr class="no"><td><b>Fundaciones del Puente Cautín</b></td><td>No disponible</td><td>Exposición tratada de forma cualitativa</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="s" data-sec="2" data-t="Criterios y normativa">
+  <div class="hd"><b>2</b>Antecedentes y área de estudio · Criterios y referencias</div>
+  <h2>Criterios de diseño y documentos aplicables</h2>
+  <div class="body c2n">
+    <div class="col">
+      <div class="card"><h3>Rugosidad</h3><p class="sm">Manning por cobertura, del Manual de Carreteras Vol. 3, al no haber datos para calibrar.</p></div>
+      <div class="card"><h3>Escenarios de caudal</h3><p class="sm">Caudales medios mensuales para la operación de la faena; crecidas de 2 a 100 años para eventos frecuentes y extremos.</p></div>
+      <div class="card dk"><h3>Validez numérica</h3><p>Una simulación se acepta si su error de balance de volumen es <b>menor a 1 %</b> y no presenta inestabilidades.</p></div>
+    </div>
+    <div><div class="tcap">Documentos técnicos y normativos aplicables.</div><table>
+      <thead><tr><th>Documento</th><th>Versión</th><th>Aplicación</th></tr></thead>
+      <tbody>
+        <tr><td><b>Manual de Carreteras, Vol. 3</b></td><td>2025 · Tablas 3.702.2.B, 3.707.104.A, 3.705.1.A</td><td>Período de retorno y coeficientes de Manning</td></tr>
+        <tr><td><b>HEC-RAS Hydraulic Reference y 2D User's Manual</b></td><td>6.6 (simulado en 6.4.1)</td><td>Ecuaciones, malla, bordes y control numérico</td></tr>
+        <tr><td><b>HEC-RAS 2D Sediment Transport</b></td><td>2023</td><td>Modelo de transporte de sedimentos</td></tr>
+        <tr><td><b>Ley N.° 21.800</b></td><td>Publicada 24/02/2026, vigente feb. 2027</td><td>Habilitación técnica DOH previa a la autorización municipal</td></tr>
+        <tr><td><b>Instructivo DOH de extracción mecanizada</b></td><td>2022</td><td>Estudios técnicos exigidos por la DOH</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 3 TOPOGRAFÍA -->
+<section class="s" data-sec="3" data-t="Levantamiento: el DEM">
+  <div class="hd"><b>3</b>Topografía y geometría · Levantamiento</div>
+  <h2>El DEM no registra el fondo bajo el agua: plataformas de 1 m y dos escalones de varios metros</h2>
+  <div class="body c2w">
+    <figure><img src="img/perfil.jpg" alt="Perfil longitudinal del thalweg"><figcaption>Perfil longitudinal del fondo entre ENTRADA y SALIDA, según el DEM, con su ajuste lineal.</figcaption></figure>
+    <div class="col">
+      <div class="c2" style="display:grid;gap:14px">
+        <div class="card"><div class="kpi">0.13 <small>m</small></div><div class="kl">píxel del DEM de dron (2024), UTM 18S</div></div>
+        <div class="card"><div class="kpi">0.0019</div><div class="kl">pendiente media del fondo [m/m]</div></div>
+      </div>
+      <ul class="l">
+        <li class="w">Escalón cerca de la ENTRADA: el fondo sube de 78 a 84 m en unos 50 m. Otro en la curva de aguas abajo.</li>
+        <li>En los escalones el modelo da velocidades y erosiones locales irreales.</li>
+        <li>Copas de árboles hasta 20 m sobre el terreno: actúan como obstáculos sólidos.</li>
+        <li>Sin referencia vertical: afecta cotas absolutas, no profundidades ni velocidades.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="3" data-t="Geometría de cálculo">
+  <div class="hd"><b>3</b>Topografía y geometría · Geometría de cálculo</div>
+  <h2>Malla 2D de 55 832 celdas, refinada a 5 m en el cauce</h2>
+  <div class="body" style="grid-template-columns:1fr 290px;gap:20px">
+    <figure><img src="img/malla_v2.jpg" alt="Dominio y malla de cálculo"><figcaption>a) Dominio del área 2D, breaklines, condiciones de borde y secciones S1 a S3; b) detalle de la malla. Elaboración propia en QGIS.</figcaption></figure>
+    <div class="col" style="gap:12px">
+      <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">2.7 <small>km²</small></div><div class="kl">área 2D; tramo de 4.5 km</div></div>
+      <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">10 / 5 <small>m</small></div><div class="kl">celda base y en el cauce (3 breaklines)</div></div>
+      <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">6 <small>m</small></div><div class="kl">cara media; celdas de 7.5 a 218 m²</div></div>
+      <div class="card" style="padding:14px 20px"><div class="kpi" style="font-size:46px">1.9 <small>km</small></div><div class="kl">de la confluencia a la SALIDA</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="3" data-t="Secciones transversales">
+  <div class="hd"><b>3</b>Topografía y geometría · Secciones representativas</div>
+  <h2>Bancas de 9 a 13 m confinan el cauce; la planicie se abre a ambos lados</h2>
+  <div class="body c2w">
+    <figure><img src="img/secciones.jpg" alt="Secciones transversales S1 a S3"><figcaption>Secciones S1 (900 m), S2 (1900 m) y S3 (2900 m) desde la ENTRADA, obtenidas del DEM.</figcaption></figure>
+    <div class="col">
+      <ul class="l">
+        <li>Cauce principal de 30 a 70 m de ancho.</li>
+        <li>Bancas de 9 a 13 m sobre el fondo registrado en el DEM.</li>
+        <li>En S3 aparece el brazo secundario en la margen izquierda.</li>
+        <li class="w">El dominio quedó limitado por la cobertura del DEM: desde T = 2 años el agua llega al borde, por lo que las áreas inundadas son <b>valores mínimos</b>.</li>
+        <li>Solo se modeló la geometría existente.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CAUDALES -->
+<section class="s" data-sec="4" data-t="Escenarios de caudal">
+  <div class="hd"><b>4</b>Caudales de diseño · Escenarios</div>
+  <h2>18 escenarios: 12 caudales medios mensuales y 6 crecidas GEV</h2>
+  <div class="body c2w">
+    <div class="col">
+      <svg id="qchart" viewBox="0 0 860 560" style="width:100%;flex:1"></svg>
+      <div class="fcap">Escenarios de caudal (Informe de avance 1, Cajón transpuesto por áreas, factor 1.07). Toca una barra.</div>
+    </div>
+    <div class="col">
+      <div class="card dk" id="qinfo" style="min-height:250px"></div>
+      <ul class="l">
+        <li>Caudales medios: base para estimar la reposición anual y el volumen extraíble.</li>
+        <li>Crecidas: inundación y movilidad del lecho en condiciones extremas. T = 100 años como referencia (defensas fluviales, MC Vol. 3).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="4" data-t="Verificación de caudales">
+  <div class="hd"><b>4</b>Caudales de diseño · Verificación e interpretación</div>
+  <h2>GEV por criterio conservador; los máximos anuales vienen bajando</h2>
+  <div class="body c3">
+    <figure><img src="img/gev_gamma.jpg" alt="Ajuste GEV y Gamma"><figcaption>Distribución empírica y ajustes GEV y Gamma, 1980–2025.</figcaption></figure>
+    <div class="col">
+      <div class="card"><h3>Anderson-Darling</h3>
+        <div class="tcap">Bondad de ajuste de los máximos anuales.</div><table style="font-size:23px"><thead><tr><th>Distribución</th><th class="n">A<sub>n</sub></th><th class="n">p</th></tr></thead><tbody><tr><td>Gamma</td><td class="n">0.4404</td><td class="n">0.8071</td></tr><tr><td><b>GEV</b></td><td class="n">0.5085</td><td class="n">0.7372</td></tr></tbody></table>
+        <p class="xs" style="margin-top:10px">Ambas pasan; GEV tiene cola superior más pesada.</p></div>
+      <div class="card"><h3>Incertidumbre</h3><p class="sm">IC 95 %: ±14 % para T = 2 años y ±33 % para T = 100 años (registro de 46 años).</p></div>
+    </div>
+    <div class="col">
+      <div class="card dk"><h3>Tendencia decreciente</h3><p>Mann-Kendall τ = −0.326 (p = 0.0015) y Spearman ρ = −0.479 (p = 0.0008). Los caudales estimados quedan del lado de la seguridad.</p></div>
+      <div class="card"><h3>Comparación: Q<sub>100</sub></h3>
+        <div class="bars" style="margin-top:8px">
+          <div class="brow" style="grid-template-columns:130px 1fr 90px"><span class="sm">Este estudio</span><div class="btrack"><div class="bfill" style="width:77%"></div></div><b>1867</b></div>
+          <div class="brow" style="grid-template-columns:130px 1fr 90px"><span class="sm">Fuenzalida (2026)</span><div class="btrack"><div class="bfill" style="width:100%;background:var(--gravel)"></div></div><b>2417</b></div>
+        </div>
+        <p class="xs" style="margin-top:10px">+29 %: registro desde 1962 y factor 1.12. Compatibles: cada uno cae en el IC del otro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 MODELACIÓN -->
+<section class="s" data-sec="5" data-t="Rugosidad">
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Rugosidad</div>
+  <h2>Manning por cobertura de suelo, sin datos para calibrar</h2>
+  <div class="body c2w">
+    <div class="col" style="gap:6px;min-height:0">
+      <div id="mann3d" class="t3box">
+        <div class="t3-hud"><div class="t3-sc" id="m3t" style="font-size:30px">Coberturas de suelo</div><div class="t3-q" id="m3q"></div></div>
+        <div class="t3-zn chips" id="m3zones" style="top:auto;bottom:16px;left:14px;right:14px;max-width:none;justify-content:center"></div>
+        <div class="t3-ctl" style="left:auto;right:14px;bottom:auto;top:14px"><button class="chip t3-play" id="m3play" aria-label="Pausar">❚❚</button><button class="chip" id="m3map">Mapa 2D</button></div>
+      </div>
+      <div class="fcap">Coberturas de suelo y Manning asignados sobre el DEM en 3D (relieve ×2.5); la cobertura elegida se eleva en proporción a su n. Raster de coberturas del modelo HEC-RAS.</div>
+      <div hidden><img id="mann2d" src="img/manning.jpg" alt="Coberturas y Manning"></div>
+    </div>
+    <div class="col">
+      <div class="tcap">Coeficientes de rugosidad de Manning por cobertura.</div>
+      <table>
+        <thead><tr><th>Cobertura</th><th class="n">n [s/m<sup>1/3</sup>]</th></tr></thead>
+        <tbody>
+          <tr data-c="1" style="cursor:pointer"><td><span class="tag" style="background:#cfe7ec">Cauce</span> <span class="xs">cursos mayores, 0.025–0.060</span></td><td class="n"><b>0.040</b></td></tr>
+          <tr data-c="2" style="cursor:pointer"><td><span class="tag" style="background:#e1ecc8">Planicie</span> <span class="xs">pasto alto, 0.030–0.050</span></td><td class="n"><b>0.045</b></td></tr>
+          <tr data-c="3" style="cursor:pointer"><td><span class="tag" style="background:#c7dfc0">Bosque</span> <span class="xs">árboles y troncos</span></td><td class="n"><b>0.100</b></td></tr>
+          <tr data-c="4" style="cursor:pointer"><td><span class="tag" style="background:#eadbd6">Residencial</span> <span class="xs">hormigón sin alisar</span></td><td class="n"><b>0.020</b></td></tr>
+          <tr data-c="5" style="cursor:pointer"><td><span class="tag" style="background:#e4e4e4">Sin clasificar</span> <span class="xs">resto del dominio</span></td><td class="n"><b>0.045</b></td></tr>
+        </tbody>
+      </table>
+      <p class="sm">La zona residencial va como superficie pavimentada porque las viviendas ya están en el DEM como obstáculos. Fuente: Manual de Carreteras Vol. 3, Tablas 3.707.104.A y 3.705.1.A.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="5" data-t="Condiciones de borde y simulación">
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Configuración</div>
+  <h2>Caudal en la ENTRADA, profundidad normal en la SALIDA y un día de simulación</h2>
+  <div class="body c2">
+    <div class="col">
+      <div class="card"><h3>ENTRADA: hidrograma de caudal</h3><p class="sm">Constante hasta 158.8 m³/s. Desde 204.2 m³/s, rampa lineal en las primeras 12 h (T = 100: de 190 a 1867.22 m³/s) para evitar un frente de onda irreal. S<sub>f</sub> = 0.002 m/m.</p></div>
+      <div class="card"><h3>SALIDA: profundidad normal</h3><div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mspace width="0.15em"/><mi>A</mi><mspace width="0.1em"/><msup><mi>R</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mspace width="0.1em"/><msubsup><mi>S</mi><mi>f</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msubsup></math></div><p class="sm" style="margin-top:10px">S<sub>f</sub> = 0.002 m/m, cercana a la pendiente media (0.0019). Las pendientes locales (0.012 y 0.020) se descartaron.</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Condición inicial</h3><p class="sm">Dominio seco. Calentamiento de 2 h (lecho fijo), 6 h (T = 100 y lecho móvil), rampa 0.8.</p></div>
+      <div class="card"><h3>Duración y registro</h3><p class="sm">1 día por escenario hasta régimen permanente. Resultados cada 15 min.</p></div>
+      <div class="card dk"><h3>Simulaciones</h3><p><b>18</b> de lecho fijo y <b>13</b> de lecho móvil (12 meses y T = 100). Solo la situación sin proyecto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="5" data-t="Control de calidad">
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Escenarios y control de calidad</div>
+  <h2>Las 18 simulaciones cierran el balance de volumen: error máximo de 0.44 %</h2>
+  <div class="body c2">
+    <div class="col">
+      <svg id="balchart" viewBox="0 0 760 470" style="width:100%;flex:1"></svg>
+      <div class="fcap">Error de balance de volumen por escenario frente al criterio de 1 %.</div>
+    </div>
+    <div class="col">
+      <figure style="flex:1"><img src="img/hidrogramas.jpg" alt="Hidrogramas de entrada y salida"><figcaption>Caudal en ENTRADA y SALIDA, julio y T = 100 años.</figcaption></figure>
+      <ul class="l">
+        <li>Salida a menos de 0.6 % de la entrada, estable desde la hora 13.5.</li>
+        <li>Los máximos corresponden al régimen permanente de cada escenario.</li>
+        <li class="w">Sin calibración ni análisis de sensibilidad de Manning o tamaño de celda.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="5" data-t="Profundidades y velocidades">
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Resultados</div>
+  <h2>Con caudales medios el agua no sale del cauce; con T = 100 la planicie queda bajo 2.5 a 3 m</h2>
+  <div class="body c2w">
+    <figure><img src="img/prof_vel.jpg" alt="Profundidad y velocidad máximas"><figcaption>Profundidad (arriba) y velocidad (abajo) máximas, julio y T = 100 años, lecho fijo; misma escala de velocidad (0 a 6 m/s). Elaboración propia en QGIS.</figcaption></figure>
+    <div class="col">
+      <div class="card"><div class="kpi">2.7–3.3 <small>m/s</small></div><div class="kl">V<sub>95</sub> con caudales medios; hasta 4.5 m/s en la curva S2</div></div>
+      <ul class="l">
+        <li>Crecidas: planicie con V &lt; 1 m/s; cauce principal con 3 a 5 m/s.</li>
+        <li>En S2 la velocidad máxima baja al subir el caudal: más flujo escurre por la planicie.</li>
+        <li class="w">En los escalones del DEM aparecen velocidades puntuales de 8 a 21 m/s, sin significado físico. Por eso se informa el percentil 95.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="5" data-t="Extensión de inundación" id="s-inund">
+  <div class="hd"><b>5</b>Modelación y análisis hidráulico · Inundación</div>
+  <h2>Desde T = 2 años el río inunda la planicie: tres veces el área de julio</h2>
+  <div class="body" style="grid-template-columns:1.9fr 1fr;gap:26px">
+    <div class="col" style="gap:8px;min-height:0">
+      <div id="t3d">
+        <div class="t3-hud"><div class="t3-sc" id="t3sc">T = 100 años</div><div class="t3-q" id="t3q"></div></div>
+        <div class="t3-ctl"><div class="chips" id="t3chips"></div><button class="chip t3-play" id="t3play" aria-label="Pausar">❚❚</button></div>
+        <div class="t3-leg"><span>Profundidad</span><i></i><span>0</span><span>3 m</span><span>≥ 6 m</span></div>
+        <div class="t3-hint">Arrastra para girar · pellizca para acercar</div>
+      </div>
+      <div class="fcap">Modelo 3D: DEM de dron (relieve ×2.5) y cota máxima del agua de HEC-RAS; los árboles sobresalen del agua.</div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="card" style="padding:16px 16px 6px">
+        <svg id="areachart" viewBox="0 0 560 330" style="width:100%"></svg>
+      </div>
+      <div class="fcap">Área inundada por escenario (profundidad &gt; 5 cm); en crecidas son valores mínimos.</div>
+      <div class="card dk" id="ainfo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 SEDIMENTOS -->
+<section class="s" data-sec="6" data-t="Material del lecho">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Material</div>
+  <h2>Bolones y gravas gruesas: d<sub>50</sub> = 151.5 mm</h2>
+  <div class="body c2w">
+    <div class="col">
+      <svg id="granchart" viewBox="0 0 860 520" style="width:100%;flex:1"></svg>
+      <div class="fcap">Curvas granulométricas del lecho. GHD (2018) en Fuenzalida Curín (2026).</div>
+      <div class="chips" id="granleg"></div>
+    </div>
+    <div class="col">
+      <div class="c2" style="display:grid;gap:14px">
+        <div class="card dk"><div class="kpi">151.5</div><div class="kl">d<sub>50</sub> integrado [mm]</div></div>
+        <div class="card"><div class="kpi">5.11</div><div class="kl">C<sub>u</sub> integrado; MG-2 llega a 21.8</div></div>
+      </div>
+      <ul class="l">
+        <li>Macrogranulometría GHD (2018), muestras MG-1 a MG-3 en Los Cipreses 2, a 1 km del tramo.</li>
+        <li>Densidad relativa 2.65 y porosidad 0.3, asignadas a todo el dominio.</li>
+        <li>En HEC-RAS: clases de 16 a 256 mm (CG, VCG, SC, LC).</li>
+        <li class="w">Solo material superficial y solo diámetros característicos; sin datos de estratificación.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="6" data-t="Transporte y socavación">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Modelo y socavación</div>
+  <h2>Meyer-Peter y Müller fija los umbrales; la socavación pertinente es la degradación general</h2>
+  <div class="body c2">
+    <div class="col">
+      <div class="eq"><math display="block"><msubsup><mi>q</mi><mi>b</mi><mo>*</mo></msubsup><mo>=</mo><mfrac><msub><mi>q</mi><mi>b</mi></msub><msqrt><mo>(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo><mspace width="0.15em"/><mi>g</mi><mspace width="0.1em"/><msup><mi>d</mi><mn>3</mn></msup></msqrt></mfrac><mo>=</mo><mn>8</mn><msup><mrow><mo>(</mo><mi>θ</mi><mo>−</mo><msub><mi>θ</mi><mi>c</mi></msub><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></math></div>
+      <div class="c2 eqs" style="display:grid;gap:16px">
+        <div class="eq"><math display="block"><mi>θ</mi><mo>=</mo><mfrac><msub><mi>τ</mi><mi>b</mi></msub><mrow><mo>(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo>−</mo><mi>ρ</mi><mo>)</mo><mspace width="0.1em"/><mi>g</mi><mspace width="0.1em"/><mi>d</mi></mrow></mfrac></math></div>
+        <div class="eq"><math display="block"><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>λ</mi><mi>p</mi></msub><mo>)</mo><mfrac><mrow><mo>∂</mo><msub><mi>z</mi><mi>b</mi></msub></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>·</mo><msub><mi>q</mi><mi>b</mi></msub><mo>=</mo><mn>0</mn></math><div class="xs">Exner</div></div>
+      </div>
+      <div class="tcap">Esfuerzos críticos del material del lecho.</div>
+      <table class="tight">
+        <thead><tr><th>Umbral de movimiento</th><th class="n">d [mm]</th><th class="n">τ<sub>c</sub> [Pa]</th></tr></thead>
+        <tbody>
+          <tr><td>d<sub>10</sub> (MPM, θ<sub>c</sub> = 0.047)</td><td class="n">36.7</td><td class="n hl">27.9</td></tr>
+          <tr><td>d<sub>50</sub> (MPM)</td><td class="n">151.5</td><td class="n hl">115.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Configuración</h3><p class="sm">Capa activa de espesor d<sub>90</sub>, velocidad de caída de Soulsby, carga de equilibrio en ENTRADA y SALIDA.</p></div>
+      <div class="card"><h3>Mecanismos de socavación</h3>
+        <p class="sm"><b>Degradación general:</b> movilidad del lecho y cambio de fondo.<br><b>Contracción:</b> no aplica, sin obras ni geometría con extracción.<br><b>Local:</b> no aplica, el puente está fuera del dominio.</p></div>
+      <div class="card acc"><p style="margin:0">MPM se calibró con gravas de hasta unos 30 mm: los volúmenes se leen como <b>órdenes de magnitud</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="6" data-t="Funcionamiento hidráulico del tramo">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Eje hidráulico</div>
+  <h2>Los brazos que rodean la barra funcionan como un embalse alargado</h2>
+  <div class="body c2w">
+    <figure><img src="img/eje_hidraulico.jpg" alt="Eje hidráulico a lo largo del thalweg"><figcaption>Eje hidráulico (arriba) y velocidad máxima (abajo) a lo largo del thalweg, régimen permanente (promedio de las últimas 12 h), lecho fijo.</figcaption></figure>
+    <div class="col" style="gap:14px">
+      <div class="card" style="padding:18px 26px"><h3>R1 · 0 a 600 m</h3><p class="sm">Superficie casi horizontal, retenida por el escalón de la ENTRADA.</p></div>
+      <div class="card acc" style="padding:18px 26px"><h3>R2 · brazos, 650 a 2850 m</h3><p>Pendiente de la superficie de 8×10⁻⁵ a 3×10⁻⁴ m/m: <b>1 a 2 órdenes menor</b> que la del fondo. Remanso por el escalón de aguas abajo (4 a 5 m en &lt; 100 m).</p></div>
+      <div class="card" style="padding:18px 26px"><h3>R3 · 3150 a 4500 m</h3><p class="sm">Pendiente de 0.0022 a 0.0031 m/m; velocidades de 1 a 4 m/s.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="6" data-t="Movilidad del lecho" style="padding-right:770px">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Movilidad del lecho</div>
+  <h2>La barra no se mueve; solo el lecho de R3</h2>
+  <div class="body" style="grid-template-columns:1fr">
+    <div class="col">
+      <div class="chips" id="tauchips" style="gap:8px"></div>
+      <div class="bars" id="taubars" style="margin-top:44px"></div>
+      <div class="fcap">Percentil 90 del esfuerzo de corte τ<sub>90</sub> [Pa], régimen permanente, lecho fijo. Líneas: umbrales del d<sub>10</sub> (27.9 Pa) y del d<sub>50</sub> (115.3 Pa).</div>
+      <div class="card" id="tauinfo" style="margin-top:auto;padding:14px 22px"></div>
+    </div>
+    <div style="position:absolute;top:28px;right:44px;bottom:108px;width:700px;display:flex;flex-direction:column;gap:6px">
+      <div id="tau3d" class="t3box">
+        <div class="t3-hud"><div class="t3-sc" style="font-size:30px">Esfuerzo de corte τ<sub>b</sub></div><div class="t3-q" id="tau3sc"></div></div>
+        <div class="t3-leg tl"><span>τ<sub>b</sub> [Pa]</span><b style="background:#dcdcdc"></b><em>&lt; 5</em><b style="background:#96c8e4"></b><em>5–27.9</em><b style="background:#fa8c32"></b><em>27.9–115.3 (mueve el d₁₀)</em><b style="background:#a50f19"></b><em>&gt; 115.3 (mueve el d₅₀)</em></div>
+        <div class="t3-zn chips" id="tau3zones"></div>
+        <div class="t3-ctl"><div class="chips" id="tau3chips"></div><button class="chip" id="tau3map">Mapa 2D</button></div>
+      </div>
+      <div class="fcap">Esfuerzo de corte por umbral sobre el DEM en 3D (relieve ×2.5) para el escenario elegido en la Figura 16; régimen permanente, lecho fijo. Toca una zona para acercarte.</div>
+      <div hidden><img class="pz" src="img/tau_a.jpg" alt="Esfuerzo de corte, julio" data-z='{"R1": [0.68, 0.06, 0.99, 0.32], "R2": [0.44, 0.14, 0.9, 0.72], "Barra": [0.5, 0.33, 0.8, 0.68], "R3": [0.05, 0.24, 0.5, 0.78]}'><img class="pz" src="img/tau_b.jpg" alt="Esfuerzo de corte, T = 10 años" data-z='{"R1": [0.68, 0.06, 0.99, 0.32], "R2": [0.44, 0.14, 0.9, 0.72], "Barra": [0.5, 0.33, 0.8, 0.68], "R3": [0.05, 0.24, 0.5, 0.78]}'></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="6" data-t="Modelo de lecho móvil" style="padding-right:640px">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Lecho móvil</div>
+  <h2>Cambio de fondo nulo en la barra: no hay reposición que medir</h2>
+  <div class="body" style="grid-template-columns:1fr">
+    <div class="col">
+      <div class="chips" id="bedchips"></div>
+      <svg id="bedchart" viewBox="0 0 760 360" style="width:100%;height:300px;flex:none"></svg>
+      <div class="fcap">Cambio neto de volumen del lecho al término de 1 día [m³]; positivo: depósito.</div>
+    </div>
+    <div class="col">
+      <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:570px"><img src="img/cambio_fondo_v.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, junio y T = 100 años.</figcaption></figure>
+      <ul class="l">
+        <li>Barra: ≤ 22 m³ netos; menos del 0.1 % cambia más de 1 cm, incluso con T = 100.</li>
+        <li class="w">La erosión sale de los escalones del DEM: no es aporte natural a la barra.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="6" data-t="Consecuencias para el proyecto">
+  <div class="hd"><b>6</b>Socavación y transporte de sedimentos · Consecuencias</div>
+  <h2>Un pozo en la barra quedaría como laguna permanente</h2>
+  <div class="body c2">
+    <div class="col"><div class="card"><h3>Estabilidad del lecho</h3><p class="sm">Barra y brazos estables frente a caudales medios y crecidas. Aguas abajo de la confluencia, lecho móvil en invierno y en crecidas.</p></div>
+      <div class="card" style="flex:1"><h3>Gasto sólido en los pozos</h3><p class="sm">Aun con d<sub>50</sub> = 30 mm (τ<sub>c</sub> = 22.8 Pa), el esfuerzo permanente de 0 a 5.2 Pa da gasto nulo los 12 meses. Usar el máximo de la simulación (618 a 1176 Pa, llenado inicial) daría 4×10⁸ m³/año: un artefacto numérico.</p><div class="c2 push" style="display:grid;gap:14px"><div><div class="kpi">0–5.2 <small>Pa</small></div><div class="kl">esfuerzo permanente en los pozos</div></div><div><div class="kpi" style="color:var(--accent)">22.8 <small>Pa</small></div><div class="kl">umbral con d<sub>50</sub> = 30 mm</div></div></div></div></div>
+    <div class="col">
+      <div class="card acc"><h3>Implicancia para la extracción</h3><p>Sin reposición, la excavación sería un pozo permanente. En crecidas (desde T = 2 años) podría captar el flujo y erosionar sus bordes.</p></div>
+      <div class="card"><h3>Efectos aguas arriba y abajo</h3><p class="sm">En el cauce, la incisión avanzaría por erosión retrogresiva y por déficit de sedimento, hasta el Puente Cautín.</p></div>
+      <div class="card dk"><h3>Incertidumbre</h3><p>Si el remanso de los brazos no existe en el río real, su movilidad sería parecida a la de R3. El resultado describe el modelo, no el río.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 PROPUESTA -->
+<section class="s" data-sec="7" data-t="Alternativas">
+  <div class="hd"><b>7</b>Propuesta de intervención · Alternativas</div>
+  <h2>Se selecciona no extraer (A0): ninguna zona permite una extracción factible</h2>
+  <div class="body c3" id="alts">
+    <div class="alt on"><span class="pill" style="background:var(--teal);color:#fff">Seleccionada</span><h3>A0 · Sin extracción</h3>
+      <div class="more"><dl><dt>Reposición natural</dt><dd>No aplica</dd><dt>Acceso y operación</dt><dd>No aplica</dd><dt>Riesgos</dt><dd>Ninguno adicional</dd></dl></div></div>
+    <div class="alt"><span class="pill" style="background:var(--accent);color:#fff">Descartada</span><h3>A1 · Barra</h3>
+      <div class="more"><dl><dt>Reposición natural</dt><dd><b>Nula:</b> la barra no se moviliza ni con T = 100 años</dd><dt>Acceso y operación</dt><dd>Posible: seca con caudales medios</dd><dt>Riesgos</dt><dd>Pozos permanentes que pueden captar el flujo en crecidas</dd></dl></div></div>
+    <div class="alt"><span class="pill" style="background:var(--accent);color:#fff">Descartada</span><h3>A2 · Aguas abajo de la confluencia</h3>
+      <div class="more"><dl><dt>Reposición natural</dt><dd>Parcial: el lecho se moviliza en invierno</dd><dt>Acceso y operación</dt><dd><b>No posible:</b> thalweg con 0.9 a 6.2 m de agua incluso en marzo, sin bancos secos</dd><dt>Riesgos</dt><dd>Incisión hacia aguas arriba; viviendas cercanas</dd></dl></div></div>
+  </div>
+  <div class="fcap" style="margin-top:12px">Resultado condicionado por el fondo del cauce en el DEM: podría cambiar con un levantamiento real del lecho.</div>
+</section>
+
+<section class="s" data-sec="7" data-t="Secuencia de estudio">
+  <div class="hd"><b>7</b>Propuesta de intervención · Secuencia de ejecución</div>
+  <h2>Sin zona factible: secuencia de estudio para reevaluar el tramo</h2>
+  <div class="body c2w">
+    <div class="steps cmp" style="gap:8px">
+      <div class="step"><i>1</i><div><b>Levantamiento del lecho</b><div class="sm">Perfiles cada 100 m, de la ENTRADA a 2 km aguas abajo de la confluencia.</div></div></div>
+      <div class="step"><i>2</i><div><b>Corrección de la geometría</b><div class="sm">Reemplazar el fondo del DEM y eliminar escalones sin respaldo.</div></div></div>
+      <div class="step"><i>3</i><div><b>Ampliación y calibración</b><div class="sm">Extender el dominio; calibrar Manning con niveles medidos.</div></div></div>
+      <div class="step"><i>4</i><div><b>Lecho móvil</b><div class="sm">Secuencia anual de caudales: movilidad y tasa de reposición.</div></div></div>
+      <div class="step"><i>5</i><div><b>Verificación del acceso</b><div class="sm">¿Hay bancos de grava secos en estiaje para operar?</div></div></div>
+      <div class="step cond"><i>6</i><div><b>Situación con proyecto</b><div class="sm">Solo con reposición suficiente y acceso en seco.</div></div></div>
+    </div>
+    <div class="col">
+      <div class="card dk"><h3>Si resultara favorable</h3><p>Faena en estiaje, <b>diciembre a abril</b> (37.5 a 83.8 m³/s), solo sobre bancos emergidos y sin excavar bajo el thalweg.</p><p style="margin:0">Suspender ante aviso de crecida o si el caudal en Cajón supera el umbral del estudio.</p></div>
+      <div class="card"><h3>Volumen extraíble</h3><p class="sm">No debe superar la reposición anual del modelo de lecho móvil, para que el lecho no pierda material.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="7" data-t="Manejo y seguimiento">
+  <div class="hd"><b>7</b>Propuesta de intervención · Medidas de manejo y seguimiento</div>
+  <h2>Programa de seguimiento con alertas y acciones</h2>
+  <div class="body" style="align-content:center">
+    <div class="ctab"><div class="tcap">Programa de seguimiento.</div>
+    <table>
+      <thead><tr><th style="width:20%">Qué se vigila</th><th style="width:27%">Cómo se mide</th><th style="width:23%">Cada cuánto</th><th>Alerta y acción</th></tr></thead>
+      <tbody>
+        <tr><td><b>Descenso del lecho</b></td><td>Perfiles del cauce cada 200 m</td><td>Anual y tras cada crecida</td><td><span class="hl">Baja &gt; 0.5 m:</span> informar a la DOH</td></tr>
+        <tr><td><b>Pozos de la barra</b></td><td>Vuelo de dron</td><td>Tras crecidas que inunden la barra</td><td><span class="hl">Pozo conectado a un brazo:</span> informar a la DOH</td></tr>
+        <tr><td><b>Puente Cautín</b></td><td>Inspección de cepas y estribos</td><td>Anual y tras cada crecida</td><td><span class="hl">Fundación expuesta:</span> informar a Vialidad</td></tr>
+        <tr><td><b>Niveles del agua</b></td><td>Ambos brazos y aguas abajo</td><td>Mensual</td><td><span class="hl">Diferencia &gt; 0.3 m:</span> recalibrar</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 8 DISCUSIÓN Y CONCLUSIONES -->
+<section class="s" data-sec="8" data-t="Discusión integrada">
+  <div class="hd"><b>8</b>Discusión y conclusiones · Discusión integrada</div>
+  <h2>El resultado lo explica la geometría, no el caudal ni el tamaño del material</h2>
+  <div class="body" style="grid-template-columns:1.25fr 1fr">
+    <figure><img src="img/zonas_rio.jpg" alt="Zonas del río: R1, R2, barra y R3"><figcaption>Zonas del tramo: R1, brazos R2 con la barra, y R3 aguas abajo de la confluencia. Círculos: escalones del DEM.</figcaption></figure>
+    <div class="col">
+      <div class="card"><h3>Barra</h3><p class="sm">Unos 10 m sobre el fondo de los brazos: solo se moja en crecidas y con poca velocidad.</p></div>
+      <div class="card acc"><h3>Brazos R2</h3><p style="margin:0">Remansados por los escalones del DEM: pendiente 8 a 27 veces menor que en R3, donde con el mismo caudal y material el lecho sí se mueve.</p></div>
+      <div class="card dk"><p style="margin:0"><b>Pendiente:</b> verificar con batimetría si el remanso existe en el río real.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="8" data-t="Conclusiones">
+  <div class="hd"><b>8</b>Discusión y conclusiones · Conclusiones</div>
+  <h2>Según la modelación, ninguna de las zonas evaluadas permite una extracción factible</h2>
+  <div class="body c4">
+    <div class="card"><span class="tag">Objetivo 1 · Hidráulica</span><div class="kpi" style="margin-top:14px;white-space:nowrap;font-size:46px">27.6–34.8 <small>ha</small></div><div class="kl">con caudales medios; las crecidas inundan al menos 106.6 a 162.8 ha, con 1 a 3 m en zonas residenciales. Balance ≤ 0.44 %.</div></div>
+    <div class="card"><span class="tag">Objetivo 2 · Movilidad</span><div class="kpi" style="margin-top:14px">≤ 9.8 <small>Pa</small></div><div class="kl">τ<sub>90</sub> en la barra con T = 100, bajo 27.9 Pa (d<sub>10</sub>) y 115.3 Pa (d<sub>50</sub>). Brazos ≤ 1.1 %; solo R3 se moviliza (hasta 25 % sobre el d<sub>10</sub> en julio).</div></div>
+    <div class="card"><span class="tag">Objetivo 3 · Reposición</span><div class="kpi" style="margin-top:14px">≈ 0</div><div class="kl">cambio de fondo en la barra en los 12 meses y con T = 100: no hay tasa de reposición para definir un volumen.</div></div>
+    <div class="card acc"><span class="tag" style="background:#fff;color:var(--accent)">Objetivo 4 · Factibilidad</span><h3 style="margin-top:14px">Ninguna zona factible</h3><p>Barra: sin reposición. Aguas abajo de la confluencia: agua todo el año, sin bancos en seco. No se modeló la situación con proyecto.</p><p class="xs" style="color:#ffe3d9;margin:0">Condicionado por el fondo del DEM y la extensión del dominio.</p></div>
+  </div>
+</section>
+
+<section class="s" data-sec="8" data-t="Recomendaciones">
+  <div class="hd"><b>8</b>Discusión y conclusiones · Recomendaciones</div>
+  <h2>Recomendaciones</h2>
+  <div class="body c2">
+    <div class="steps">
+      <div class="step"><i>1</i><div><b>Batimetría del cauce</b><div class="sm">Entre la línea de ENTRADA y al menos 2 km aguas abajo de la confluencia, reemplazando el fondo del DEM; principal fuente de incertidumbre.</div></div></div>
+      <div class="step"><i>2</i><div><b>Ampliar y calibrar el modelo</b><div class="sm">Dominio aguas abajo y hacia la planicie; calibración con niveles medidos.</div></div></div>
+      <div class="step"><i>3</i><div><b>Repetir el lecho móvil</b><div class="sm">Geometría corregida, aguas someras completas y secuencia anual de caudales, para estimar la reposición en los brazos y aguas abajo de la confluencia.</div></div></div>
+    </div>
+    <div class="steps" style="align-content:start">
+      <div class="step"><i>4</i><div><b>Buscar bancos en seco</b><div class="sm">Verificar con la geometría corregida si hay bancos de grava que queden en seco en estiaje, condición para reevaluar una extracción.</div></div></div>
+      <div class="step"><i>5</i><div><b>Más antecedentes</b><div class="sm">Muestras subsuperficiales en el tramo y exposición de las fundaciones del Puente Cautín.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 REFERENCIAS Y ANEXOS -->
+<section class="s" data-sec="9" data-t="Referencias">
+  <div class="hd"><b>9</b>Referencias y anexos · Referencias</div>
+  <h2>Referencias</h2>
+  <div class="body c2" style="font-size:23px;line-height:1.35;gap:32px">
+    <div class="col" style="gap:10px">
+      <p>Chow, V. T. (1959). <i>Open-Channel Hydraulics</i>. McGraw-Hill.</p>
+      <p>Dirección de Obras Hidráulicas. (2022). <i>Instructivo de extracción mecanizada de áridos desde cauces naturales</i>. MOP.</p>
+      <p>Dirección de Vialidad. (2025). <i>Manual de Carreteras, Volumen 3</i>. MOP.</p>
+      <p>Fuenzalida Curín, F. I. (2026). <i>Análisis hidrodinámico y de diseño de estabilidad geotécnica para obras de mitigación fluvial ante eventos de crecida centenaria: Proyecto Los Cipreses 2, río Cautín</i>. Universidad de La Frontera.</p>
+      <p>Kondolf, G. M. (1994). Geomorphic and environmental effects of instream gravel mining. <i>Landscape and Urban Planning</i>, 28(2-3), 225-243.</p>
+      <p>Meyer-Peter, E., &amp; Müller, R. (1948). Formulas for bed-load transport. <i>Proc. 2nd Meeting IAHR</i>, 39-64.</p>
+      <p>Ministerio de Obras Públicas. (2026). <i>Ley N.° 21.800: Regula la extracción de áridos</i>.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <p>Moreno Flores, O. (2023). Parque Urbano Isla Cautín, Temuco. <i>ARQ</i>, (114), 70-79.</p>
+      <p>Rinaldi, M., Wyżga, B., &amp; Surian, N. (2005). Sediment mining in alluvial channels. <i>River Research and Applications</i>, 21(7), 805-828.</p>
+      <p>Soulsby, R. (1997). <i>Dynamics of Marine Sands</i>. Thomas Telford.</p>
+      <p>U.S. Army Corps of Engineers, HEC. (2023). <i>HEC-RAS 2D Sediment Transport User's Manual</i>.</p>
+      <p>U.S. Army Corps of Engineers, HEC. (2024). <i>HEC-RAS 2D User's Manual</i> y <i>Hydraulic Reference Manual</i>, versión 6.6.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: diferencias del DEM">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo A</div>
+  <h2>Las simulaciones usaron una versión del DEM distinta de la final</h2>
+  <div class="body c2w">
+    <figure><img src="img/dif_dem.jpg" alt="Diferencias entre versiones del DEM"><figcaption>Diferencia de cota entre la versión final del DEM y la del modelo (escala ±10 cm).</figcaption></figure>
+    <div class="col"><ul class="l">
+      <li>Diferencias concentradas en bancas, fondo del cauce, vegetación y construcciones.</li>
+      <li>Escala de ±10 cm: no cambian los escalones de varios metros que controlan el resultado.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="s" data-sec="9" data-t="Preguntas" data-dark="1" style="background:var(--deep);color:#fff;justify-content:center;align-items:flex-start">
+  <h1 style="font-size:92px;color:#fff;line-height:1">¡Gracias!</h1>
+  <p style="font-size:34px;color:#b8d4d8;margin-top:20px">¿Preguntas?</p>
+  <p style="font-size:22px;color:#e6f1f2;margin-top:40px;line-height:1.6">Benjamín Merino · Joaquín Michellod · Benjamín Poblete · Matías Riquelme<br>IIO484 Proyecto de Recursos Hídricos e Hidráulica · Universidad de La Frontera</p>
+  <button class="start" data-go="0" style="margin-top:36px;background:#fff;color:var(--deep)">Volver al inicio</button>
+</section>
+
+<div id="prog"></div>
+<nav id="bar">
+  <button class="nb ghost" id="bov" aria-label="Ver todas las diapositivas"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+  <button id="clk" aria-label="Cronómetro, tocar para reiniciar">0:00</button>
+  <div id="secs"></div>
+  <span id="ini">BML · JMT · BPL · MRM</span>
+  <span id="cnt"></span>
+  <button class="nb ghost" id="bfs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="nb" id="bpv" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nb" id="bnx" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<div id="ov"><h2>Todas las diapositivas</h2><button class="nb x" id="ovx" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="ovg"></div></div>
+<div id="lb"><img id="lbi" alt=""><div id="lbz"></div><button class="nb x" id="lbx" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="zb"><button class="nb" id="zout" aria-label="Alejar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg></button><button class="nb" id="zin" aria-label="Acercar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button></div>
+  <div class="hint">Pellizca o toca dos veces para hacer zoom · arrastra para moverte</div></div>
+
+</div></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script src="js/tramo3d_data.js"></script>
+<script src="js/tau3d_all.js"></script>
+<script src="js/zona3d_data.js"></script>
+<script src="js/mann3d_data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),slides=$$('.s');let cur=0;
+const SEC={1:'Introducción',2:'Antecedentes',3:'Topografía',4:'Caudales',5:'Modelación',6:'Sedimentos',7:'Propuesta',8:'Conclusiones',9:'Referencias'};
+
+/* escala del escenario 1600x900 */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${s}) translate(-50%,-50%)`;stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`;stage.style.left='0';stage.style.top='0';}
+addEventListener('resize',fit);fit();
+
+/* secciones */
+const secOrder=['1','2','3','4','5','6','7','8','9'];
+$('#secs').innerHTML=secOrder.map(k=>`<button data-s="${k}">${k}<span>${SEC[k]}</span></button>`).join('');
+$$('#secs button').forEach(b=>b.onclick=()=>go(slides.findIndex(s=>s.dataset.sec===b.dataset.s)));
+
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i)});
+  cur=i;const s=slides[i];
+  stage.classList.toggle('dark',s.id==='s-portada'||!!s.dataset.dark);
+  $$('#secs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s.dataset.sec));
+  $('#cnt').textContent=`${i+1} / ${slides.length}`;
+  $('#prog').style.width=(i/(slides.length-1)*100)+'%';
+  try{history.replaceState(null,'','#d'+(i+1))}catch(e){}
+}
+$('#bnx').onclick=()=>go(cur+1);$('#bpv').onclick=()=>go(cur-1);
+$$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+
+/* teclado y presentadores (PageUp/PageDown) */
+addEventListener('keydown',e=>{
+  if($('#lb').classList.contains('on')){if(e.key==='Escape')closeLB();return}
+  if($('#ov').classList.contains('on')){if(e.key==='Escape')$('#ov').classList.remove('on');return}
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F')fs();else if(e.key==='g'||e.key==='G')openOV();
+});
+
+/* deslizar */
+let sx=null,sy=0,st=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#lb,#ov,#bar'))return;sx=e.clientX;sy=e.clientY;st=Date.now()});
+stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-st<900){go(cur+(dx<0?1:-1))}});
+stage.addEventListener('pointercancel',()=>sx=null);
+
+/* pantalla completa */
+function fs(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}}
+$('#bfs').onclick=fs;
+
+/* cronómetro */
+let t0=Date.now();$('#clk').onclick=()=>{t0=Date.now();tick()};
+function tick(){const s=Math.floor((Date.now()-t0)/1000);$('#clk').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+setInterval(tick,1000);
+
+/* vista general */
+$('#ovg').innerHTML=slides.map((s,i)=>`<button data-i="${i}"><small>${i+1} · ${s.dataset.sec==='0'?'Portada':'Cap. '+s.dataset.sec+' · '+SEC[s.dataset.sec]}</small><span>${s.dataset.t}</span></button>`).join('');
+function openOV(){$$('#ovg button').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur));$('#ov').classList.add('on')}
+$('#bov').onclick=openOV;$('#ovx').onclick=()=>$('#ov').classList.remove('on');
+$$('#ovg button').forEach(b=>b.onclick=()=>{go(+b.dataset.i);$('#ov').classList.remove('on')});
+
+/* visor de figuras con zoom táctil */
+const lb=$('#lb'),li=$('#lbi');let z={s:1,x:0,y:0,base:1},pts=new Map(),pinch=null,lastTap=0,drag=null;
+function apply(){li.style.transform=`translate(${z.x}px,${z.y}px) scale(${z.s})`}
+function fitLB(){const W=lb.clientWidth,H=lb.clientHeight,w=li.naturalWidth,h=li.naturalHeight;z.base=Math.min((W-60)/w,(H-120)/h);z.s=z.base;z.x=(W-w*z.s)/2;z.y=(H-h*z.s)/2;apply()}
+function zoomAt(f,cx,cy){const ns=Math.max(z.base,Math.min(z.base*8,z.s*f));const k=ns/z.s;z.x=cx-(cx-z.x)*k;z.y=cy-(cy-z.y)*k;z.s=ns;if(ns===z.base)fitLB();else apply()}
+function rel(e){const r=lb.getBoundingClientRect(),sc=r.width/lb.offsetWidth;return[(e.clientX-r.left)/sc,(e.clientY-r.top)/sc]}
+function openLB(src,zones){li.style.transition='';li.onload=null;li.src=src;const zb=$('#lbz');
+  if(zones){const Z=JSON.parse(zones);zb.innerHTML=['Todo',...Object.keys(Z)].map((k,i)=>`<button class="${i?'':'on'}" data-k="${k}">${k}</button>`).join('');zb.classList.add('on');
+    zb.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();zb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));li.style.transition='transform .6s ease';
+      if(b.dataset.k==='Todo')fitLB();else zoomBox(Z[b.dataset.k]);setTimeout(()=>li.style.transition='',650)})}
+  else{zb.classList.remove('on');zb.innerHTML=''}
+  lb.classList.add('on');if(li.complete&&li.naturalWidth)fitLB();else li.onload=fitLB}
+function zoomBox(b){const W=lb.clientWidth,H=lb.clientHeight,w=li.naturalWidth,h=li.naturalHeight;const bw=(b[2]-b[0])*w,bh=(b[3]-b[1])*h;
+  const ns=Math.min(z.base*8,Math.min((W-80)/bw,(H-200)/bh));z.s=ns;z.x=W/2-(b[0]+b[2])/2*w*ns;z.y=H/2+20-(b[1]+b[3])/2*h*ns;apply()}
+$$('figure').forEach(f=>f.addEventListener('click',()=>{if(f.classList.contains('pzf'))return;const im=f.querySelector('img');openLB(im.src,im.dataset.z)}));
+$$('img.pz').forEach(im=>im.addEventListener('click',e=>{e.stopPropagation();openLB(im.src,im.dataset.z)}));
+function closeLB(){lb.classList.remove('on')}
+$('#lbx').onclick=closeLB;
+$('#zin').onclick=()=>zoomAt(1.6,lb.offsetWidth/2,lb.offsetHeight/2);$('#zout').onclick=()=>zoomAt(1/1.6,lb.offsetWidth/2,lb.offsetHeight/2);
+lb.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;lb.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};drag=null}
+  else{const now=Date.now();if(now-lastTap<300){const[cx,cy]=rel(e);zoomAt(z.s>z.base*1.05?0.0001:2.5,cx,cy)}lastTap=now;drag=rel(e)}});
+lb.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=rel(e);pts.set(e.pointerId,p);
+  if(pts.size===2&&pinch){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d}
+  else if(drag){z.x+=p[0]-drag[0];z.y+=p[1]-drag[1];drag=p;apply()}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)drag=null};
+lb.addEventListener('pointerup',up);lb.addEventListener('pointercancel',up);
+lb.addEventListener('wheel',e=>{e.preventDefault();const[cx,cy]=rel(e);zoomAt(e.deltaY<0?1.15:1/1.15,cx,cy)},{passive:false});
+
+/* ======== DATOS ======== */
+const NS='http://www.w3.org/2000/svg';
+const D=[ // nombre, Q, área ha, V95, %moj barra, tau barra, tau R2, %d10 R2, tau R3, %d10 R3, %Dm R3, %d50 R3, error %
+['Abr',55.2,28.0,2.95,2.8,0.6,1.9,0.0,13.9,4.0,1.2,0.3,0.034],
+['May',128.2,29.8,3.10,4.1,0.7,4.1,0.2,31.0,11.4,3.1,0.5,0.091],
+['Jun',254.8,33.7,3.28,8.1,1.9,7.9,1.1,48.7,23.2,8.4,1.0,0.002],
+['Jul',277.1,34.8,3.32,8.8,2.2,8.4,1.1,51.5,25.1,9.1,1.2,0.001],
+['Ago',237.6,32.9,3.24,7.3,1.7,7.5,1.1,46.7,21.8,8.0,0.9,0.001],
+['Sep',204.2,31.9,3.19,5.8,0.9,6.6,0.8,43.5,19.0,6.5,0.8,0.005],
+['Oct',158.8,30.6,3.03,4.9,1.0,5.3,0.6,37.1,14.0,4.3,0.6,0.008],
+['Nov',120.1,29.6,3.10,3.9,0.7,4.0,0.1,29.2,10.6,3.0,0.5,0.018],
+['Dic',83.8,28.6,3.17,3.0,0.7,2.9,0.0,20.5,6.2,2.0,0.3,0.050],
+['Ene',50.5,27.9,2.87,2.8,0.5,1.7,0.0,12.7,3.8,1.1,0.3,0.022],
+['Feb',40.3,27.7,2.71,2.6,0.4,1.3,0.0,10.1,3.4,1.0,0.2,0.129],
+['Mar',37.5,27.6,2.67,2.6,0.4,1.2,0.0,9.5,3.1,1.0,0.3,0.444],
+['T2',814.34,106.6,3.35,79.9,2.5,16.5,3.9,88.0,48.6,25.1,4.0,0.004],
+['T5',1130.51,140.3,3.43,87.5,4.6,23.6,7.8,111.7,52.0,32.1,9.1,0.001],
+['T10',1325.22,148.6,3.50,88.3,5.8,28.9,10.5,121.2,53.2,35.0,11.0,0.001],
+['T25',1555.74,155.1,3.60,89.4,7.4,35.1,14.1,127.7,53.8,37.2,12.1,0.001],
+['T50',1716.24,159.0,3.66,89.8,8.6,39.3,17.5,130.2,54.5,37.9,12.5,0.001],
+['T100',1867.22,162.8,3.60,90.2,9.8,43.0,20.2,135.3,55.5,39.1,13.3,0.001]];
+const IC={T2:[699.57,929.12],T5:[988.36,1272.66],T10:[1136.10,1514.34],T25:[1238.24,1873.24],T50:[1259.72,2172.77],T100:[1243.57,2490.88]};
+const MES={Abr:'Abril',May:'Mayo',Jun:'Junio',Jul:'Julio',Ago:'Agosto',Sep:'Septiembre',Oct:'Octubre',Nov:'Noviembre',Dic:'Diciembre',Ene:'Enero',Feb:'Febrero',Mar:'Marzo'};
+const nm=n=>MES[n]||('T = '+n.slice(1)+' años');
+const fmt=(v,d=1)=>{const[a,b]=Math.abs(v).toFixed(d).split('.');return(v<0?'−':'')+a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')+(b?'.'+b:'')};
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textContent=s;return e};
+
+/* ---- caudales ---- */
+{const svg=$('#qchart');let sel=3;
+ function draw(){svg.innerHTML='';const W=860,H=560,L=70,B=480,T=30;
+  // panel meses (0-300) y crecidas (0-2600)
+  const pm={x0:L,x1:470,max:300},pc={x0:540,x1:850,max:2600};
+  [[pm,[0,100,200,300]],[pc,[0,500,1000,1500,2000,2500]]].forEach(([p,ticks])=>{ticks.forEach(t=>{const y=B-(B-T)*t/p.max;el('line',{x1:p.x0,x2:p.x1,y1:y,y2:y,stroke:'#d6cdb9','stroke-width':1},svg);txt(svg,p.x0-8,y+6,fmt(t,0),{'text-anchor':'end','font-size':23,fill:'#566870'})})});
+  txt(svg,pm.x0,T-8,'Caudales medios mensuales [m³/s]',{'font-size':22,fill:'#14242b','font-weight':700});
+  txt(svg,pc.x0,T-8,'Crecidas GEV [m³/s]',{'font-size':22,fill:'#14242b','font-weight':700});
+  D.forEach((d,i)=>{const isM=i<12,p=isM?pm:pc,n=isM?12:6,k=isM?i:i-12,bw=(p.x1-p.x0)/n,x=p.x0+k*bw+bw*.15,w=bw*.7,h=(B-T)*d[1]/p.max;
+   const g=el('g',{style:'cursor:pointer'},svg);
+   el('rect',{x:x-bw*.15,y:T,width:bw,height:B-T+50,fill:'transparent'},g);
+   el('rect',{x,y:B-h,width:w,height:h,rx:5,fill:i===sel?'#e4572e':(isM?'#1f7a8c':'#0d3640')},g);
+   if(!isM){const c=IC[d[0]],y1=B-(B-T)*c[0]/p.max,y2=B-(B-T)*c[1]/p.max,cx=x+w/2;el('line',{x1:cx,x2:cx,y1,y2,stroke:'#a89878','stroke-width':3},g);el('line',{x1:cx-8,x2:cx+8,y1:y2,y2:y2,stroke:'#a89878','stroke-width':3},g);el('line',{x1:cx-8,x2:cx+8,y1:y1,y2:y1,stroke:'#a89878','stroke-width':3},g)}
+   txt(g,x+w/2,B+26,isM?d[0]:d[0].replace('T','T'),{'text-anchor':'middle','font-size':isM?16:17,fill:i===sel?'#e4572e':'#14242b','font-weight':i===sel?700:400});
+   g.addEventListener('click',()=>{sel=i;draw();info()});});
+  txt(svg,pc.x0,B+52,'Barras de error: IC 95 %',{'font-size':21,fill:'#566870'});
+ }
+ function info(){const d=D[sel],isM=sel<12;$('#qinfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${isM?'Caudal medio mensual':'Crecida de diseño (GEV)'}</div><h3 style="font-size:34px;margin:4px 0 10px">${nm(d[0])}</h3><div class="kpi">${fmt(d[1],2)} <small>m³/s</small></div>${isM?'':`<div class="kl">IC 95 %: ${fmt(IC[d[0]][0],0)} a ${fmt(IC[d[0]][1],0)} m³/s</div>`}<div class="kl" style="margin-top:12px">Área inundada ${fmt(d[2])} ha · V<sub>95</sub> ${fmt(d[3],2)} m/s</div>`}
+ draw();info();}
+
+/* ---- balance ---- */
+{const svg=$('#balchart');const W=760,H=470,L=60,R=740,T=20,B=380,max=1.1;
+ [0,0.25,0.5,0.75,1].forEach(t=>{const y=B-(B-T)*t/max;el('line',{x1:L,x2:R,y1:y,y2:y,stroke:'#d6cdb9'},svg);txt(svg,L-8,y+6,fmt(t,2)+' %',{'text-anchor':'end','font-size':21,fill:'#566870'})});
+ const y1=B-(B-T)/max;el('line',{x1:L,x2:R,y1:y1,y2:y1,stroke:'#e4572e','stroke-width':3,'stroke-dasharray':'8 6'},svg);txt(svg,R,y1-10,'Criterio: 1 %',{'text-anchor':'end','font-size':22,fill:'#e4572e','font-weight':700});
+ const bw=(R-L)/18;D.forEach((d,i)=>{const h=Math.max(2,(B-T)*d[12]/max),x=L+i*bw+bw*.18;el('rect',{x,y:B-h,width:bw*.64,height:h,rx:3,fill:i<12?'#1f7a8c':'#0d3640'},svg);
+  const t=txt(svg,x+bw*.32,B+14,d[0],{'font-size':22,fill:'#14242b','text-anchor':'end',transform:`rotate(-55 ${x+bw*.32} ${B+14})`});
+  if(d[12]>0.1)txt(svg,x+bw*.32,B-h-8,fmt(d[12],2),{'text-anchor':'middle','font-size':21,'font-weight':700,fill:'#14242b'})});}
+
+/* ---- área inundada ---- */
+{const svg=$('#areachart');let sel=17;
+ function draw(){svg.innerHTML='';const L=58,R=552,T=12,B=262,max=180;
+  [0,50,100,150].forEach(t=>{const y=B-(B-T)*t/max;el('line',{x1:L,x2:R,y1:y,y2:y,stroke:'#e2dac9'},svg);txt(svg,L-8,y+6,String(t),{'text-anchor':'end','font-size':20,fill:'#566870'})});
+  txt(svg,4,T+2,'ha',{'font-size':19,fill:'#566870'});
+  const bw=(R-L)/18;D.forEach((d,i)=>{const h=(B-T)*d[2]/max,x=L+i*bw;const g=el('g',{style:'cursor:pointer'},svg);el('rect',{x,y:T,width:bw,height:B-T+66,fill:'transparent'},g);
+   el('rect',{x:x+bw*.14,y:B-h,width:bw*.72,height:h,rx:3,fill:i===sel?'#e4572e':(i<12?'#1f7a8c':'#0d3640')},g);
+   txt(g,x+bw/2+5,B+12,d[0],{'font-size':19,'text-anchor':'end',fill:i===sel?'#e4572e':'#14242b','font-weight':i===sel?700:400,transform:`rotate(-60 ${x+bw/2+5} ${B+12})`});
+   g.addEventListener('click',()=>{sel=i;draw();info();window.T3&&T3.fromChart(i)})});}
+ function info(){const d=D[sel],jul=34.8;$('#ainfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${nm(d[0])} · ${fmt(d[1],1)} m³/s</div><div class="kpi" style="font-size:52px;margin:6px 0">${fmt(d[2])} <small>ha</small></div><div class="kl">${sel>=12?`${fmt(d[2]/jul,1)} veces el área de julio · barra mojada ${fmt(d[4])} %`:`flujo dentro del cauce · barra mojada ${fmt(d[4])} %`}</div>`}
+ window.AREA={set(i){sel=i;draw();info()}};
+ draw();info();}
+
+/* ---- modelo 3D animado ---- */
+{const box=$('#t3d'),sec=$('#s-inund');const SC=[['Marzo',11],['Julio',3],['T2',12],['T10',14],['T100',17]];
+ ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ let ready=false,failed=false,idx=4,tt=1,playing=true,lastSwitch=0,R,scene,cam,ctl,wGeo,H,TZ,M,n,zmid,start=null;const VE=2.5,HOLD=3400,STEPS=80;
+ $('#t3chips').innerHTML=SC.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
+ function hud(i){const d=D[SC[i][1]];$('#t3sc').textContent=nm(d[0]);$('#t3q').innerHTML=`${fmt(d[1],1)} m³/s · <b>${fmt(d[2])} ha</b> inundadas`;$$('#t3chips .chip').forEach((b,k)=>b.classList.toggle('on',k===i))}
+ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ function current(){if(tt>=1)return H[idx];const e=ease(tt),T=H[idx],c=new Float32Array(n);for(let k=0;k<n;k++)c[k]=start[k]+(T[k]-start[k])*e;return c}
+ function show(i){if(ready){start=current().slice();tt=0}idx=i;lastSwitch=performance.now();hud(i);window.AREA&&AREA.set(SC[i][1])}
+ function pick(i){playing=false;$('#t3play').textContent='▶';show(i)}
+ $$('#t3chips .chip').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+ $('#t3play').onclick=()=>{playing=!playing;$('#t3play').textContent=playing?'❚❚':'▶';if(playing)show((idx+1)%SC.length)};
+ window.T3={fromChart(ci){const k=SC.findIndex(c=>c[1]===ci);if(k>=0&&k!==idx)pick(k)}};
+ function init(){if(ready||failed)return;if(!window.THREE||!window.TRAMO3D){failed=true;box.insertAdjacentHTML('beforeend','<div style="position:absolute;inset:0;display:grid;place-items:center;color:#566870">No se pudo cargar el modelo 3D</div>');return}
+  try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){failed=true;return}
+  const T=TRAMO3D,m=T.meta,nx=m.nx,ny=m.ny,S=m.S;n=nx*ny;
+  const raw=atob(T.bin),u8=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u8[i]=raw.charCodeAt(i);
+  const u16=new Uint16Array(u8.buffer,0,n*6);M=u8.subarray(n*12);
+  TZ=new Float32Array(n);for(let i=0;i<n;i++)TZ[i]=u16[i]/100+m.zmin;
+  H=[];for(let k=0;k<5;k++){const a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=u16[(k+1)*n+i]/100+m.zmin;H.push(a)}
+  let lo=1e9,hi=-1e9;for(let i=0;i<n;i++)if(M[i]&1){if(TZ[i]<lo)lo=TZ[i];if(TZ[i]>hi)hi=TZ[i]}zmid=lo+(hi-lo)*.25;
+  R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(36,1,10,20000);
+  const tPos=new Float32Array(n*3),uv=new Float32Array(n*2),wPos=new Float32Array(n*3),wCol=new Float32Array(n*3);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i,x=(i-nx/2)*S,z=(j-ny/2)*S;tPos[3*k]=x;tPos[3*k+1]=(TZ[k]-zmid)*VE;tPos[3*k+2]=z;uv[2*k]=i/(nx-1);uv[2*k+1]=1-j/(ny-1);wPos[3*k]=x;wPos[3*k+2]=z}
+  const ti=[],wi=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;
+   if(M[a]&M[b]&M[c]&M[d]&1)ti.push(a,c,b,b,c,d);if((M[a]&M[b]&M[c]&M[d])&2)wi.push(a,c,b,b,c,d)}
+  const tGeo=new THREE.BufferGeometry();tGeo.setAttribute('position',new THREE.BufferAttribute(tPos,3));tGeo.setAttribute('uv',new THREE.BufferAttribute(uv,2));tGeo.setIndex(ti);
+  const img=new Image(),tex=new THREE.Texture(img);img.onload=()=>{tex.needsUpdate=true};img.src=T.tex;tex.anisotropy=4;
+  scene.add(new THREE.Mesh(tGeo,new THREE.MeshBasicMaterial({map:tex})));
+  wGeo=new THREE.BufferGeometry();wGeo.setAttribute('position',new THREE.BufferAttribute(wPos,3));wGeo.setAttribute('color',new THREE.BufferAttribute(wCol,3));wGeo.setIndex(wi);
+  scene.add(new THREE.Mesh(wGeo,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.88})));
+  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=.35;ctl.maxPolarAngle=1.3;ctl.minDistance=400;ctl.maxDistance=6000;ctl.target.set(0,-20,30);
+  cam.position.set(560,1250,1450);ctl.update();ctl.addEventListener('start',()=>{ctl.autoRotate=false});
+  ready=true;start=H[idx];setW(H[idx]);resize();new ResizeObserver(resize).observe(box)}
+ const C0=[.62,.87,.95],C1=[.2,.6,.83],C2=[.06,.22,.52];
+ function setW(W){const p=wGeo.attributes.position.array,c=wGeo.attributes.color.array;
+  for(let k=0;k<n;k++){if(!(M[k]&2))continue;const h=W[k];p[3*k+1]=(h-zmid)*VE;const d=Math.max(0,Math.min(1,(h-TZ[k])/6));
+   let q,a,b;if(d<.5){q=d/.5;a=C0;b=C1}else{q=(d-.5)/.5;a=C1;b=C2}c[3*k]=a[0]+(b[0]-a[0])*q;c[3*k+1]=a[1]+(b[1]-a[1])*q;c[3*k+2]=a[2]+(b[2]-a[2])*q}
+  wGeo.attributes.position.needsUpdate=true;wGeo.attributes.color.needsUpdate=true}
+ function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ let was=false;
+ function frame(now){requestAnimationFrame(frame);const on=sec.classList.contains('on');if(!on){was=false;return}
+  if(!ready){init();if(!ready)return}
+  if(!was){was=true;resize();if(playing){start=H[0].slice();idx=0;tt=0;hud(0);window.AREA&&AREA.set(SC[0][1]);lastSwitch=now}}
+  if(tt<1){tt=Math.min(1,tt+1/STEPS);setW(current());if(tt>=1)lastSwitch=now}
+  else if(playing&&now-lastSwitch>HOLD)show((idx+1)%SC.length);
+  ctl.update();R.render(scene,cam)}
+ hud(idx);requestAnimationFrame(frame);}
+
+/* ---- ubicación en 3D (figura 1) ---- */
+{const box=$('#zona3d'),sec=box.closest('section');const VE=4;
+ const V=[['Región','Región de La Araucanía','Del valle central a la cordillera de los Andes',[0,0,-4],[0,265,150],1],
+  ['Cuenca','Cuenca del río Cautín','Cuenca aportante hasta el tramo, con su red de drenaje',[0,0,5],[-12,86,89]],
+  ['Temuco','Temuco','El río cruza la ciudad aguas abajo del Puente Cautín',[-45,0,26],[-50,15,46]],
+  ['Tramo','Tramo modelado','Sector Los Fundadores: área 2D del modelo HEC-RAS',[-49.2,0,27.9],[-50.6,8.5,39]]];
+ ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ let ready=false,failed=false,idx=0,playing=true,last=0,R,scene,cam,ctl,fly=null,labs=[];const HOLD=5200;
+ $('#z3zones').innerHTML=V.map((v,i)=>`<button class="chip" data-i="${i}">${v[0]}</button>`).join('');
+ function hud(i){$('#z3t').textContent=V[i][1];$('#z3q').textContent=V[i][2];$$('#z3zones .chip').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+ function go(i,inst){idx=i;last=performance.now();hud(i);if(!ready)return;const v=V[i];
+  const t1=new THREE.Vector3(...v[3]),p1=new THREE.Vector3(...v[4]);
+  if(inst){ctl.target.copy(t1);cam.position.copy(p1);fly=null;return}
+  fly={t0:ctl.target.clone(),p0:cam.position.clone(),t1,p1,s:performance.now(),d:i===3?2600:2000}}
+ $$('#z3zones .chip').forEach(b=>b.onclick=()=>{playing=false;$('#z3play').textContent='▶';go(+b.dataset.i)});
+ $('#z3play').onclick=()=>{playing=!playing;$('#z3play').textContent=playing?'❚❚':'▶';last=performance.now()};
+ $('#z3map').onclick=()=>{const im=$('#zona2d');openLB(im.src,im.dataset.z)};
+ function init(){if(ready||failed)return;if(!window.THREE||!window.ZONA3D){failed=true;return}
+  const of=ZONA3D.meta.off||[0,0];V.forEach(v=>{if(v[5])return;v[3][0]+=of[0];v[3][2]+=of[1];v[4][0]+=of[0];v[4][2]+=of[1]});
+  try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){failed=true;return}
+  const m=ZONA3D.meta,nx=m.nx,ny=m.ny,n=nx*ny;
+  const raw=atob(ZONA3D.bin),u8=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u8[i]=raw.charCodeAt(i);
+  const u16=new Uint16Array(u8.buffer,0,n);
+  R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(34,1,.5,3000);
+  const pos=new Float32Array(n*3),uv=new Float32Array(n*2);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;pos[3*k]=-m.W/2+i/(nx-1)*m.W;pos[3*k+1]=Math.max(0,u16[k]/10-20)/1000*VE;pos[3*k+2]=-m.H/2+j/(ny-1)*m.H;uv[2*k]=i/(nx-1);uv[2*k+1]=1-j/(ny-1)}
+  const ix=new Uint32Array((nx-1)*(ny-1)*6);let q=0;for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;ix[q++]=a;ix[q++]=c;ix[q++]=b;ix[q++]=b;ix[q++]=c;ix[q++]=d}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(new THREE.BufferAttribute(ix,1));
+  const im=new Image(),tx=new THREE.Texture(im);im.onload=()=>{tx.needsUpdate=true};im.src=ZONA3D.tex;tx.anisotropy=8;
+  scene.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tx})));
+  // skirt so the block reads as a solid slab
+  const sk=new THREE.Mesh(new THREE.BoxGeometry(m.W,1.6,m.H),new THREE.MeshBasicMaterial({color:0xcfc5ad}));sk.position.y=-.85;scene.add(sk);
+  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.35;ctl.minDistance=3;ctl.maxDistance=420;
+  ctl.addEventListener('start',()=>{fly=null;playing=false;$('#z3play').textContent='▶'});
+  for(const k in m.poi){const p=m.poi[k];const rg=k[0]==='~';const d=document.createElement('div');d.className='t3-lab'+(k==='Tramo'?' hot':'')+(rg?' rg':'')+(k.startsWith('Volc')?' vo':'');d.textContent=k==='Tramo'?'Tramo modelado':rg?k.slice(1):k;box.appendChild(d);labs.push([d,new THREE.Vector3(p[0],p[2]/1000*VE+(k==='Cuenca del Cautín'?3:1.2),p[1])])}
+  ready=true;resize();new ResizeObserver(resize).observe(box);go(idx,true)}
+ function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ let was=false;
+ function frame(){requestAnimationFrame(frame);const now=performance.now();if(!sec.classList.contains('on')){was=false;return}
+  if(!ready){init();if(!ready)return}
+  if(!was){was=true;resize();last=now}
+  if(playing&&!fly&&now-last>HOLD)go((idx+1)%V.length);
+  if(fly){let e=Math.min(1,(now-fly.s)/fly.d);e=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;ctl.target.lerpVectors(fly.t0,fly.t1,e);cam.position.lerpVectors(fly.p0,fly.p1,e);if(e>=1){fly=null;last=now}}
+  else if(playing){const a=.00045;const o=cam.position.clone().sub(ctl.target);o.applyAxisAngle(new THREE.Vector3(0,1,0),a);cam.position.copy(ctl.target).add(o)}
+  ctl.update();R.render(scene,cam);
+  const W=box.clientWidth,H=box.clientHeight,dist=cam.position.distanceTo(ctl.target);
+  for(const[l,v]of labs){const p=v.clone().project(cam);if((l.classList.contains('hot')&&dist>60)||(l.classList.contains('rg')&&dist<150)||(l.classList.contains('vo')&&dist>200)||p.z>1||Math.abs(p.x)>1.05||Math.abs(p.y)>1.05){l.style.display='none';continue}
+   l.style.display='';l.style.transform=`translate(${(p.x+1)/2*W}px,${(1-p.y)/2*H}px) translate(-50%,-100%)`}}
+ hud(0);requestAnimationFrame(frame);}
+
+/* ---- coberturas y Manning en 3D (figura 8) ---- */
+{const box=$('#mann3d'),sec=box.closest('section');const VE=2.5;
+ const C=[['Todo','Coberturas de suelo','Cinco coberturas con su coeficiente de Manning',-1,0],
+  ['Cauce','Cauce · n = 0.040','Cursos mayores y brazos del río',1,.04],
+  ['Planicie','Planicie · n = 0.045','Pasto alto en la llanura de inundación',2,.045],
+  ['Bosque','Bosque · n = 0.100','Árboles y troncos: la cobertura más rugosa',3,.1],
+  ['Residencial','Residencial · n = 0.020','Pavimento: las viviendas ya están en el DEM',4,.02],
+  ['Sin clasificar','Sin clasificar · n = 0.045','Resto del dominio, con el valor de planicie',5,.045]];
+ ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ let ready=false,failed=false,idx=0,playing=true,last=0,R,scene,cam,ctl,mat,lift=0,dim=0;const HOLD=3600;
+ $('#m3zones').innerHTML=C.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
+ function hud(i){$('#m3t').textContent=C[i][1];$('#m3q').textContent=C[i][2];$$('#m3zones .chip').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$$('tr[data-c]').forEach(r=>r.classList.toggle('on',+r.dataset.c===C[i][3]))}
+ function go(i){idx=i;last=performance.now();hud(i);if(ready){mat.uniforms.sel.value=C[i][3];lift=0}}
+ const stop=()=>{playing=false;$('#m3play').textContent='▶'};
+ $$('#m3zones .chip').forEach(b=>b.onclick=()=>{stop();go(+b.dataset.i)});
+ $$('tr[data-c]').forEach(r=>r.onclick=()=>{stop();go(C.findIndex(c=>c[3]===+r.dataset.c))});
+ $('#m3play').onclick=()=>{playing=!playing;$('#m3play').textContent=playing?'❚❚':'▶';last=performance.now()};
+ $('#m3map').onclick=()=>openLB($('#mann2d').src);
+ function init(){if(ready||failed)return;if(!window.THREE||!window.TRAMO3D||!window.MANN3D){failed=true;return}
+  try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){failed=true;return}
+  const T=TRAMO3D,m=T.meta,nx=m.nx,ny=m.ny,S=m.S,n=nx*ny;
+  const raw=atob(T.bin),u8=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u8[i]=raw.charCodeAt(i);
+  const u16=new Uint16Array(u8.buffer,0,n),M=u8.subarray(n*12);
+  let lo=1e9,hi=-1e9;const TZ=new Float32Array(n);for(let i=0;i<n;i++){TZ[i]=u16[i]/100+m.zmin;if(M[i]&1){if(TZ[i]<lo)lo=TZ[i];if(TZ[i]>hi)hi=TZ[i]}}const zmid=lo+(hi-lo)*.25;
+  R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(36,1,10,20000);
+  const pos=new Float32Array(n*3),uv=new Float32Array(n*2);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;pos[3*k]=(i-nx/2)*S;pos[3*k+1]=(TZ[k]-zmid)*VE;pos[3*k+2]=(j-ny/2)*S;uv[2*k]=i/(nx-1);uv[2*k+1]=1-j/(ny-1)}
+  const ix=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;if(M[a]&M[b]&M[c]&M[d]&1)ix.push(a,c,b,b,c,d)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);
+  const tx=(src,near)=>{const im=new Image(),t=new THREE.Texture(im);im.onload=()=>{t.needsUpdate=true};im.src=src;if(near){t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false}else t.anisotropy=4;return t};
+  mat=new THREE.ShaderMaterial({uniforms:{col:{value:tx(MANN3D.col)},cls:{value:tx(MANN3D.cls,1)},sel:{value:-1},lift:{value:0},dim:{value:0}},
+   vertexShader:'uniform sampler2D cls;uniform float sel;uniform float lift;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float k=floor(texture2D(cls,uv).r*255./40.+.5);if(sel>0.&&abs(k-sel)<.5)p.y+=lift;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+   fragmentShader:'uniform sampler2D col;uniform sampler2D cls;uniform float sel;uniform float dim;varying vec2 vUv;void main(){vec4 c=texture2D(col,vUv);float k=floor(texture2D(cls,vUv).r*255./40.+.5);if(sel>0.&&abs(k-sel)>.5){float g=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(g*.9+.08),dim);}gl_FragColor=c;}'});
+  scene.add(new THREE.Mesh(geo,mat));
+  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=.35;ctl.maxPolarAngle=1.3;ctl.minDistance=250;ctl.maxDistance=6000;
+  ctl.target.set(0,-20,40);cam.position.set(300,2700,2400);ctl.update();ctl.addEventListener('start',()=>{ctl.autoRotate=false});
+  ready=true;resize();new ResizeObserver(resize).observe(box);go(idx)}
+ function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ let was=false;
+ function frame(){requestAnimationFrame(frame);const now=performance.now();if(!sec.classList.contains('on')){was=false;return}
+  if(!ready){init();if(!ready)return}
+  if(!was){was=true;resize();last=now}
+  if(playing&&now-last>HOLD)go((idx+1)%C.length);
+  const goal=C[idx][4]*450;lift+=(goal-lift)*.07;dim+=((C[idx][3]>0?1:0)-dim)*.08;mat.uniforms.lift.value=lift;mat.uniforms.dim.value=dim;
+  ctl.update();R.render(scene,cam)}
+ hud(0);requestAnimationFrame(frame);}
+
+/* ---- esfuerzo de corte en 3D ---- */
+{const box=$('#tau3d'),sec=box.closest('section');const SC=D.map(d=>[d[0],nm(d[0])+' · '+fmt(d[1],1)+' m³/s']);
+ const ZN={R1:[1150,-680,1100],R2:[694,300,1300],Barra:[364,273,1100],R3:[-806,300,1400]};
+ ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ let ready=false,failed=false,idx=0,mixT=0,mixGoal=0,playing=true,last=0,R,scene,cam,ctl,mat,fly=null,labels={};const HOLD=3200,VE=2.5;
+ $('#tau3chips').innerHTML=`<button class="chip t3-play" id="tau3play" aria-label="Pausar">❚❚</button>`;
+ $('#tau3zones').innerHTML=['Todo',...Object.keys(ZN)].map(k=>`<button class="chip" data-k="${k}">${k}</button>`).join('');
+ function hud(i){$('#tau3sc').textContent=SC[i][1];window.TAUSEL&&TAUSEL(i)}
+ let cur=-1,texs={};
+ function show(i){idx=i;last=performance.now();hud(i);if(!ready)return;if(cur<0){mat.uniforms.a.value=tex(i);mat.uniforms.b.value=tex(i);cur=i;return}
+  if(i===cur)return;mat.uniforms.a.value=mixT>.5?mat.uniforms.b.value:mat.uniforms.a.value;mat.uniforms.b.value=tex(i);mixT=0;mixGoal=1;cur=i}
+ window.TAU3={pick:i=>{playing=false;$('#tau3play').textContent='▶';show(i)}};
+ $('#tau3play').onclick=()=>{playing=!playing;$('#tau3play').textContent=playing?'❚❚':'▶';last=performance.now()};
+ const HOME={t:[0,-20,40],p:[300,3000,2600]};
+ function flyTo(k){if(!ready)return;$$('#tau3zones .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===k));ctl.autoRotate=false;
+  let t,p;if(k==='Todo'){t=HOME.t;p=HOME.p;ctl.autoRotate=true}else{const z=ZN[k];t=[z[0],-10,z[1]];p=[z[0]+z[2]*.15,z[2]*1.25,z[1]+z[2]*.95]}
+  fly={t0:ctl.target.clone(),p0:cam.position.clone(),t1:new THREE.Vector3(...t),p1:new THREE.Vector3(...p),s:performance.now()}}
+ $$('#tau3zones .chip').forEach(b=>b.onclick=()=>flyTo(b.dataset.k));
+ $('#tau3map').onclick=()=>{const k=SC[idx][0],ims=sec.querySelectorAll('img.pz');if(k==='Jul'||k==='T10'){const im=ims[k==='Jul'?0:1];openLB(im.src,im.dataset.z)}else openLB(TAU3D[k])};
+ function tex(i){const k=SC[i][0];if(texs[k])return texs[k];const im=new Image(),t=new THREE.Texture(im);im.onload=()=>{t.needsUpdate=true};im.src=TAU3D[k];t.anisotropy=4;return texs[k]=t}
+ function init(){if(ready||failed)return;if(!window.THREE||!window.TRAMO3D||!window.TAU3D){failed=true;return}
+  try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){failed=true;return}
+  const T=TRAMO3D,m=T.meta,nx=m.nx,ny=m.ny,S=m.S,n=nx*ny;
+  const raw=atob(T.bin),u8=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u8[i]=raw.charCodeAt(i);
+  const u16=new Uint16Array(u8.buffer,0,n),M=u8.subarray(n*12);
+  let lo=1e9,hi=-1e9;const TZ=new Float32Array(n);for(let i=0;i<n;i++){TZ[i]=u16[i]/100+m.zmin;if(M[i]&1){if(TZ[i]<lo)lo=TZ[i];if(TZ[i]>hi)hi=TZ[i]}}const zmid=lo+(hi-lo)*.25;
+  R.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(R.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(36,1,10,20000);
+  const pos=new Float32Array(n*3),uv=new Float32Array(n*2);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;pos[3*k]=(i-nx/2)*S;pos[3*k+1]=(TZ[k]-zmid)*VE;pos[3*k+2]=(j-ny/2)*S;uv[2*k]=i/(nx-1);uv[2*k+1]=1-j/(ny-1)}
+  const ix=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;if(M[a]&M[b]&M[c]&M[d]&1)ix.push(a,c,b,b,c,d)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(ix);
+  mat=new THREE.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},m:{value:0}},
+   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:'uniform sampler2D a;uniform sampler2D b;uniform float m;varying vec2 vUv;void main(){gl_FragColor=mix(texture2D(a,vUv),texture2D(b,vUv),m);}'});
+  scene.add(new THREE.Mesh(geo,mat));
+  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=.3;ctl.maxPolarAngle=1.3;ctl.minDistance=250;ctl.maxDistance=6000;
+  ctl.target.set(...HOME.t);cam.position.set(...HOME.p);ctl.update();ctl.addEventListener('start',()=>{ctl.autoRotate=false;fly=null});
+  for(const k in ZN){const d=document.createElement('div');d.className='t3-lab';d.textContent=k;box.appendChild(d);labels[k]=d}
+  ready=true;resize();new ResizeObserver(resize).observe(box)}
+ function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ let was=false;
+ function frame(now){requestAnimationFrame(frame);if(!sec.classList.contains('on')){was=false;return}
+  if(!ready){init();if(!ready)return}
+  if(!was){was=true;resize();show(idx)}
+  if(playing&&!fly&&now-last>HOLD)show((idx+1)%SC.length);
+  mixT+=(mixGoal-mixT)*.08;mat.uniforms.m.value=mixT;
+  if(fly){let e=Math.min(1,(now-fly.s)/1400);e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;ctl.target.lerpVectors(fly.t0,fly.t1,e);cam.position.lerpVectors(fly.p0,fly.p1,e);if(e>=1)fly=null}
+  ctl.update();R.render(scene,cam);
+  const W=box.clientWidth,H=box.clientHeight;for(const k in ZN){const p=new THREE.Vector3(ZN[k][0],60,ZN[k][1]).project(cam);const l=labels[k];
+   if(p.z>1){l.style.display='none';continue}l.style.display='';l.style.transform=`translate(${(p.x+1)/2*W}px,${(1-p.y)/2*H}px) translate(-50%,-50%)`}}
+ idx=3;requestAnimationFrame(frame);}
+
+/* ---- granulometría ---- */
+{const svg=$('#granchart');const S=[['MG-1','#1f7a8c',[50.3,99.4,185.1,193.5,227.6,237.9,246.4]],['MG-2','#e4572e',[8.5,56.5,147.7,185.5,221.2,233.8,244.4]],['MG-3','#a89878',[51.4,90.0,121.6,183.7,207.2,218.1,227.1]],['Integrada','#0d3640',[36.7,82.0,151.5,187.6,218.7,229.9,239.3]]];
+ const P=[10,30,50,60,84,90,95];let on=3;
+ function draw(){svg.innerHTML='';const L=80,R=840,T=20,B=450,lx=v=>L+(R-L)*(Math.log10(v)-Math.log10(5))/(Math.log10(300)-Math.log10(5)),ly=p=>B-(B-T)*p/100;
+  [5,10,20,50,100,200,300].forEach(v=>{el('line',{x1:lx(v),x2:lx(v),y1:T,y2:B,stroke:'#e1d9c7'},svg);txt(svg,lx(v),B+26,v,{'text-anchor':'middle','font-size':23,fill:'#566870'})});
+  [0,20,40,60,80,100].forEach(p=>{el('line',{x1:L,x2:R,y1:ly(p),y2:ly(p),stroke:'#e1d9c7'},svg);txt(svg,L-10,ly(p)+6,p+' %',{'text-anchor':'end','font-size':23,fill:'#566870'})});
+  txt(svg,(L+R)/2,B+56,'Diámetro de partícula [mm], escala logarítmica',{'text-anchor':'middle','font-size':22,fill:'#14242b'});
+  el('line',{x1:L,x2:R,y1:ly(50),y2:ly(50),stroke:'#0d3640','stroke-dasharray':'4 6'},svg);
+  S.forEach((s,i)=>{const a=i===on;const d=s[2].map((v,k)=>(k?'L':'M')+lx(v)+' '+ly(P[k])).join('');el('path',{d,fill:'none',stroke:s[1],'stroke-width':a?6:2.5,opacity:a?1:.45},svg);
+   if(a)s[2].forEach((v,k)=>{el('circle',{cx:lx(v),cy:ly(P[k]),r:7,fill:s[1]},svg)})});
+  const s=S[on];txt(svg,lx(s[2][2])-14,ly(50)-14,`d50 = ${fmt(s[2][2])} mm`,{'text-anchor':'end','font-size':22,'font-weight':700,fill:s[1]});
+  $('#granleg').innerHTML=S.map((s,i)=>`<button class="chip ${i===on?'on':''}" data-g="${i}" style="${i===on?`background:${s[1]};border-color:${s[1]}`:''}">${s[0]}</button>`).join('');
+  $$('#granleg button').forEach(b=>b.onclick=()=>{on=+b.dataset.g;draw()});}
+ draw();}
+
+/* ---- movilidad ---- */
+{let sel=3;const max=140,TH=[[27.9,'d10'],[115.3,'d50']];
+ $('#tauchips').innerHTML=D.map((d,i)=>`<button class="chip ${i>=12?'fl':''}" data-i="${i}" style="min-height:44px;padding:4px 13px;font-size:20px">${d[0]}</button>`).join('');
+ function draw(){$$('#tauchips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));const d=D[sel];
+  const rows=[['Barra',d[5]],['R2 · brazos',d[6]],['R3 · aguas abajo',d[8]]];
+  $('#taubars').innerHTML=rows.map((r,k)=>`<div class="brow" style="grid-template-columns:200px 1fr 100px"><b>${r[0]}</b><div class="btrack" style="height:42px">${TH.map(t=>`<div class="thr" style="left:${t[0]/max*100}%">${k===0?`<span>${t[1]}<br>${fmt(t[0])}</span>`:''}</div>`).join('')}<div class="bfill" style="width:${Math.max(.6,r[1]/max*100)}%;background:${r[1]>=27.9?'#e4572e':'#1f7a8c'}"></div></div><b style="font-size:26px;text-align:right">${fmt(r[1])}</b></div>`).join('');
+  $('#tauinfo').innerHTML=`<b>${nm(d[0])} (${fmt(d[1],1)} m³/s)</b><div class="sm">Barra mojada: ${fmt(d[4])} % · R2: ${fmt(d[7])} % de caras sobre el d<sub>10</sub> · R3: ${fmt(d[9])} % sobre el d<sub>10</sub>, ${fmt(d[11])} % sobre el d<sub>50</sub></div>`}
+ $$('#tauchips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw();window.TAU3&&TAU3.pick(sel)});window.TAUSEL=i=>{sel=i;draw()};draw();}
+
+/* ---- lecho móvil ---- */
+{const BD={Abr:[0,64,127,-85],May:[0,105,257,-292],Jun:[3,219,394,-424],Jul:[3,137,271,-370],Ago:[4,207,369,-394],Sep:[3,216,308,-321],Oct:[0,122,327,-384],Nov:[0,103,243,-274],Dic:[0,85,176,-152],Ene:[-22,125,118,-157],Feb:[4,93,81,-60],Mar:[4,117,64,-131],T100:[1,-560,1970,-1685]};
+ const keys=Object.keys(BD);let sel='Jun';const Z=['Barra','Brazos (R2)','Cauce R3','Escalones DEM'];
+ $('#bedchips').innerHTML=keys.map(k=>`<button class="chip ${k==='T100'?'fl':''}" data-k="${k}" style="min-height:44px;padding:4px 13px;font-size:20px">${k}</button>`).join('');
+ function draw(){$$('#bedchips button').forEach(b=>b.classList.toggle('on',b.dataset.k===sel));const svg=$('#bedchart');svg.innerHTML='';const v=BD[sel],m=sel==='T100'?2000:450,L=275,R=660,cx=(L+R)/2,sc=(R-cx)/m;
+  el('line',{x1:cx,x2:cx,y1:20,y2:340,stroke:'#14242b','stroke-width':2},svg);
+  txt(svg,cx-10,16,'← erosión',{'text-anchor':'end','font-size':21,fill:'#566870'});txt(svg,cx+10,16,'depósito →',{'font-size':21,fill:'#566870'});
+  v.forEach((x,i)=>{const y=40+i*76,w=Math.abs(x)*sc;txt(svg,10,y+34,Z[i],{'font-size':23,'font-weight':700,fill:'#14242b'});
+   el('rect',{x:x<0?cx-w:cx,y,width:Math.max(2,w),height:50,rx:5,fill:i===0?'#e4572e':(x<0?'#a89878':'#1f7a8c')},svg);
+   txt(svg,x<0?cx-w-8:cx+w+8,y+33,fmt(x,0)+' m³',{'text-anchor':x<0?'end':'start','font-size':23,'font-weight':700,fill:'#14242b'})});}
+ $$('#bedchips button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});draw();}
+
+/* ---- alternativas ---- */
+
+
+/* numeración de figuras y tablas */
+{let f=0,t=0;slides.forEach(sl=>sl.querySelectorAll('figcaption,.fcap,.tcap').forEach(c=>{const b=document.createElement('b');b.textContent=c.classList.contains('tcap')?`Tabla ${++t}. `:`Figura ${++f}. `;c.prepend(b)}))}
+/* inicio: diapositiva desde el hash */
+const m=/^#d(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0);
+addEventListener('hashchange',()=>{const m=/^#d(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1)});
+}
+</script>
+</body>
+</html>
