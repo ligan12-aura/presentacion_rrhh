@@ -446,7 +446,7 @@ svg text{font-family:var(--b)}
 
 <section class="s" data-sec="5" data-t="Control de calidad">
   <div class="hd"><b>5</b>Modelación y análisis hidráulico · Escenarios y control de calidad</div>
-  <h2>Las 18 simulaciones cierran el balance de volumen: error máximo de 0.44 %</h2>
+  <h2>Control de calidad de las simulaciones</h2>
   <div class="body c2">
     <div class="col">
       <svg id="balchart" viewBox="0 0 760 470" style="width:100%;flex:1"></svg>
@@ -456,7 +456,7 @@ svg text{font-family:var(--b)}
       <figure style="flex:1"><img src="img/hidrogramas.jpg" alt="Hidrogramas de entrada y salida"><figcaption>Caudal en ENTRADA y SALIDA, julio y T = 100 años.</figcaption></figure>
       <ul class="l">
         <li>Salida a menos de 0.6 % de la entrada, estable desde la hora 13.5.</li>
-        <li>Los máximos corresponden al régimen permanente de cada escenario.</li>
+        <li>Lecho móvil: en los 13 escenarios el caudal de salida coincide con el de entrada (diferencia ≤ 0.03 %).</li>
         <li class="w">Sin calibración ni análisis de sensibilidad de Manning o tamaño de celda.</li>
       </ul>
     </div>
@@ -926,7 +926,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
  draw();info();}
 
 /* ---- balance ---- */
-{const svg=$('#balchart');const W=760,H=470,L=60,R=740,T=20,B=380,max=1.1;
+{const svg=$('#balchart');const W=760,H=470,L=100,R=740,T=20,B=380,max=1.1;
  [0,0.25,0.5,0.75,1].forEach(t=>{const y=B-(B-T)*t/max;el('line',{x1:L,x2:R,y1:y,y2:y,stroke:'#d6cdb9'},svg);txt(svg,L-8,y+6,fmt(t,2)+' %',{'text-anchor':'end','font-size':21,fill:'#566870'})});
  const y1=B-(B-T)/max;el('line',{x1:L,x2:R,y1:y1,y2:y1,stroke:'#e4572e','stroke-width':3,'stroke-dasharray':'8 6'},svg);txt(svg,R,y1-10,'Criterio: 1 %',{'text-anchor':'end','font-size':22,fill:'#e4572e','font-weight':700});
  const bw=(R-L)/18;D.forEach((d,i)=>{const h=Math.max(2,(B-T)*d[12]/max),x=L+i*bw+bw*.18;el('rect',{x,y:B-h,width:bw*.64,height:h,rx:3,fill:i<12?'#1f7a8c':'#0d3640'},svg);
