@@ -130,8 +130,8 @@ svg text{font-family:var(--b)}
 .thr span{position:absolute;top:-50px;left:50%;transform:translateX(-50%);font:600 20px/1.1 var(--h);color:var(--accent);white-space:nowrap;text-align:center}
 .alt{background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:left;border:3px solid transparent;transition:border-color .2s}
 .alt.on{border-color:var(--deep)}
-.alt .more{display:block;font-size:22px;line-height:1.3}
-.alt dl{margin:0;display:grid;gap:6px}.alt dt{font:700 21px/1.2 var(--h);color:var(--mute)}.alt dd{margin:0 0 6px}
+.alt .more{display:block;font-size:26px;line-height:1.3}
+.alt dl{margin:0;display:grid;gap:6px}.alt dt{font:700 24px/1.2 var(--h);color:var(--mute)}.alt dd{margin:0 0 6px}
 .pill{font:700 20px/1 var(--h);padding:8px 14px;border-radius:20px;align-self:flex-start}
 .tapme{font-size:21px;color:var(--mute)}
 .ctab{max-width:1320px;margin:0 auto;width:100%}.ctab table{font-size:27px}.ctab th{font-size:24px}.ctab td{padding:14px 16px}.ctab th{padding:12px 16px}
@@ -375,29 +375,6 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
   </div>
 </section>
 
-<section class="s" data-sec="4" data-t="Verificación de caudales">
-  <div class="hd"><b>4</b>Caudales de diseño · Verificación e interpretación</div>
-  <h2>GEV: ajuste, incertidumbre y tendencia</h2>
-  <div class="body c3">
-    <figure><img src="img/gev_gamma_v2.jpg" alt="Ajuste GEV y Gamma"><figcaption>Distribución empírica y ajustes GEV y Gamma, 1980–2025.</figcaption></figure>
-    <div class="col" style="gap:14px">
-      <div class="card" style="padding-top:20px;padding-bottom:18px"><h3>Anderson-Darling</h3>
-        <div class="tcap">Bondad de ajuste de los máximos anuales.</div><table style="font-size:21px"><thead><tr><th>Distribución</th><th class="n">A<sub>n</sub></th><th class="n">p</th></tr></thead><tbody><tr><td>Gamma</td><td class="n">0.4404</td><td class="n">0.8071</td></tr><tr><td><b>GEV</b></td><td class="n">0.5085</td><td class="n">0.7372</td></tr></tbody></table>
-        <p class="xs" style="margin-top:6px">Ambas pasan; GEV tiene cola superior más pesada.</p></div>
-      <div class="card" style="padding-top:20px;padding-bottom:18px"><h3>Incertidumbre</h3><p class="sm">IC 95 %: ±14 % para T = 2 años y ±33 % para T = 100 años (registro de 46 años).</p></div>
-    </div>
-    <div class="col">
-      <div class="card dk"><h3>Tendencia decreciente</h3><p>Mann-Kendall y Spearman: significativa (p &lt; 0.01). Los caudales estimados quedan del lado de la seguridad.</p></div>
-      <div class="card"><h3>Comparación: Q<sub>100</sub></h3>
-        <div class="bars" style="margin-top:8px">
-          <div class="brow" style="grid-template-columns:130px 1fr 90px"><span class="sm">Este estudio</span><div class="btrack"><div class="bfill" style="width:77%"></div></div><b>1867</b></div>
-          <div class="brow" style="grid-template-columns:130px 1fr 90px"><span class="sm">Fuenzalida (2026)</span><div class="btrack"><div class="bfill" style="width:100%;background:var(--gravel)"></div></div><b>2417</b></div>
-        </div>
-        <p class="xs" style="margin-top:10px">+29 %: registro desde 1962 y factor 1.12. Compatibles: cada uno cae en el IC del otro.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- 5 MODELACIÓN HIDRÁULICA Y DE SEDIMENTOS -->
 <section class="s" data-sec="5" data-t="Rugosidad">
   <div class="hd"><b>5</b>Modelación hidráulica y de sedimentos · Rugosidad</div>
@@ -607,7 +584,7 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
       <div class="fcap">Cambio neto de volumen del lecho al término de 1 día [m³]; positivo: depósito.</div>
     </div>
     <div class="col">
-      <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:570px"><img src="img/cambio_fondo_v.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, julio y T = 100 años (rojo: erosión; azul: depósito).</figcaption></figure>
+      <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:570px"><img src="img/cambio_fondo_v.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, julio y T = 100 años, con las zonas R1, R2, barra y R3 (rojo: erosión; azul: depósito).</figcaption></figure>
       <ul class="l">
         <li>Barra: ≤ 22 m³ netos; menos del 0.1 % cambia más de 1 cm, incluso con T = 100.</li>
         <li class="w">La erosión sale de los escalones del DEM: no es aporte natural a la barra.</li>
@@ -620,12 +597,12 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
   <div class="hd"><b>6</b>Resultados · Consecuencias</div>
   <h2>Consecuencias para el proyecto</h2>
   <div class="body c2">
-    <div class="col"><div class="card"><h3>Estabilidad del lecho</h3><p class="sm">Barra y brazos estables frente a caudales medios y crecidas. Aguas abajo de la confluencia, lecho móvil en invierno y en crecidas.</p></div>
-      <div class="card" style="flex:1"><h3>Gasto sólido en los pozos</h3><p class="sm">Aun con d<sub>50</sub> = 30 mm (τ<sub>c</sub> = 22.8 Pa), el esfuerzo permanente de 0 a 5.2 Pa da gasto nulo los 12 meses. Usar el máximo de la simulación (618 a 1176 Pa, llenado inicial) daría 4×10⁸ m³/año: un artefacto numérico.</p><div class="c2 push" style="display:grid;gap:14px"><div><div class="kpi">0–5.2 <small>Pa</small></div><div class="kl">esfuerzo permanente en los pozos</div></div><div><div class="kpi" style="color:var(--accent)">22.8 <small>Pa</small></div><div class="kl">umbral con d<sub>50</sub> = 30 mm</div></div></div></div></div>
+    <div class="col"><div class="card"><h3>Estabilidad del lecho</h3><p class="sm">Barra y brazos estables; aguas abajo de la confluencia, lecho móvil en invierno.</p></div>
+      <div class="card" style="flex:1"><h3>Gasto sólido en los pozos</h3><div class="c2" style="display:grid;gap:14px;margin:auto 0"><div><div class="kpi" style="font-size:76px">0–5.2 <small>Pa</small></div><div class="kl">esfuerzo permanente en los pozos</div></div><div><div class="kpi" style="color:var(--accent);font-size:76px">22.8 <small>Pa</small></div><div class="kl">umbral con d<sub>50</sub> = 30 mm: gasto sólido nulo</div></div></div></div></div>
     <div class="col">
-      <div class="card acc"><h3>Implicancia para la extracción</h3><p>Sin reposición, la excavación sería un pozo permanente. En crecidas (desde T = 2 años) podría captar el flujo y erosionar sus bordes.</p></div>
-      <div class="card"><h3>Efectos aguas arriba y abajo</h3><p class="sm">En el cauce, la incisión avanzaría por erosión retrogresiva y por déficit de sedimento, hasta el Puente Cautín.</p></div>
-      <div class="card dk"><h3>Incertidumbre</h3><p>Si el remanso de los brazos no existe en el río real, su movilidad sería parecida a la de R3. El resultado describe el modelo, no el río.</p></div>
+      <div class="card acc"><h3>Implicancia para la extracción</h3><p>Sin reposición, la excavación sería un pozo permanente que en crecidas podría captar el flujo.</p></div>
+      <div class="card"><h3>Efectos aguas arriba y abajo</h3><p class="sm">En el cauce, la incisión podría avanzar hasta el Puente Cautín.</p></div>
+      <div class="card dk"><h3>Incertidumbre</h3><p>El resultado describe el modelo, no el río: depende del fondo del DEM.</p></div>
     </div>
   </div>
 </section>
