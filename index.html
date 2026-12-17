@@ -153,6 +153,13 @@ svg text{font-family:var(--b)}
 .t3-lab{position:absolute;left:0;top:0;z-index:1;font:800 20px/1 var(--h);color:var(--deep);background:rgba(255,255,255,.85);padding:4px 9px;border-radius:9px;pointer-events:none;white-space:nowrap}.t3-lab.hot{background:#e4572e;color:#fff}tr[data-c].on td{background:#fff3d6}.t3-lab.rg{background:none;color:#1d2b30;font:italic 700 22px/1 var(--h);text-shadow:0 0 6px #fff,0 0 3px #fff}#z3zones{top:auto;bottom:16px;max-width:none}
 .eq math{font-size:40px;color:var(--deep)}.eqs .eq math{font-size:29px}.eqs .eq{padding:12px 14px}.tight td,.tight th{padding-top:7px;padding-bottom:7px}
 @media (prefers-reduced-motion:reduce){.s,.s.on,.bfill,#prog{transition:none}}
+.ncmp{position:absolute;z-index:3;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.86);box-shadow:0 2px 10px rgba(0,0,0,.15);pointer-events:none;right:18px;bottom:18px}
+.ncmp .r{position:absolute;inset:0;transition:none}
+#zona3d .ncmp{top:18px;bottom:auto}
+#mann3d .ncmp{top:84px;bottom:auto}
+#t3d .ncmp{top:100px;bottom:auto}
+.ncmp svg{position:absolute;inset:0;width:100%;height:100%}
+.ncmp b{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font:800 17px/1 var(--fh,inherit);color:#c0392b}
 </style>
 </head>
 <body>
@@ -935,6 +942,13 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
  draw();info();}
 
 /* ---- modelo 3D animado ---- */
+/* ---- brújula de los modelos 3D: la aguja apunta al norte (−z de la malla) ---- */
+function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div');el.className='ncmp';
+ el.innerHTML='<div class="r"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="#c9bfa8" stroke-width="1.5"/><path d="M39 13 L46 39 L39 35 L32 39Z" fill="#c0392b"/><path d="M39 65 L46 39 L39 43 L32 39Z" fill="#7d8b91"/><circle cx="39" cy="39" r="3" fill="#123"/></svg><b>N</b></div>';
+ if(box._ncpos)Object.assign(el.style,box._ncpos);box.appendChild(el);box._nc=el;el._r=el.firstChild}
+ const fx=ctl.target.x-cam.position.x,fz=ctl.target.z-cam.position.z;const a=Math.atan2(-fx,-fz)*180/Math.PI;
+ el._r.style.transform='rotate('+a.toFixed(1)+'deg)'}
+
 {const box=$('#t3d'),sec=$('#s-inund');const SC=[['Marzo',11],['Julio',3],['T2',12],['T10',14],['T100',17]];
  ['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
  let ready=false,failed=false,idx=4,tt=1,playing=true,lastSwitch=0,R,scene,cam,ctl,wGeo,H,TZ,M,n,zmid,start=null;const VE=2.5,HOLD=3400,STEPS=80;
@@ -981,7 +995,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
   if(!was){was=true;resize();if(playing){start=H[0].slice();idx=0;tt=0;hud(0);window.AREA&&AREA.set(SC[0][1]);lastSwitch=now}}
   if(tt<1){tt=Math.min(1,tt+1/STEPS);setW(current());if(tt>=1)lastSwitch=now}
   else if(playing&&now-lastSwitch>HOLD)show((idx+1)%SC.length);
-  ctl.update();R.render(scene,cam)}
+  ctl.update();R.render(scene,cam);NC(box,cam,ctl)}
  hud(idx);requestAnimationFrame(frame);}
 
 /* ---- ubicación en 3D (figura 1) ---- */
@@ -1029,7 +1043,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
   if(playing&&!fly&&now-last>HOLD)go((idx+1)%V.length);
   if(fly){let e=Math.min(1,(now-fly.s)/fly.d);e=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;ctl.target.lerpVectors(fly.t0,fly.t1,e);cam.position.lerpVectors(fly.p0,fly.p1,e);if(e>=1){fly=null;last=now}}
   else if(playing){const a=.00045;const o=cam.position.clone().sub(ctl.target);o.applyAxisAngle(new THREE.Vector3(0,1,0),a);cam.position.copy(ctl.target).add(o)}
-  ctl.update();R.render(scene,cam);
+  ctl.update();R.render(scene,cam);NC(box,cam,ctl);
   const W=box.clientWidth,H=box.clientHeight,dist=cam.position.distanceTo(ctl.target);
   for(const[l,v]of labs){const p=v.clone().project(cam);if((l.classList.contains('hot')&&dist>60)||(l.classList.contains('rg')&&dist<150)||(l.classList.contains('vo')&&dist>200)||p.z>1||Math.abs(p.x)>1.05||Math.abs(p.y)>1.05){l.style.display='none';continue}
    l.style.display='';l.style.transform=`translate(${(p.x+1)/2*W}px,${(1-p.y)/2*H}px) translate(-50%,-100%)`}}
@@ -1080,7 +1094,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
   if(!was){was=true;resize();last=now}
   if(playing&&now-last>HOLD)go((idx+1)%C.length);
   const goal=C[idx][4]*450;lift+=(goal-lift)*.07;dim+=((C[idx][3]>0?1:0)-dim)*.08;mat.uniforms.lift.value=lift;mat.uniforms.dim.value=dim;
-  ctl.update();R.render(scene,cam)}
+  ctl.update();R.render(scene,cam);NC(box,cam,ctl)}
  hud(0);requestAnimationFrame(frame);}
 
 /* ---- esfuerzo de corte en 3D ---- */
@@ -1131,7 +1145,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
   if(playing&&!fly&&now-last>HOLD)show((idx+1)%SC.length);
   mixT+=(mixGoal-mixT)*.08;mat.uniforms.m.value=mixT;
   if(fly){let e=Math.min(1,(now-fly.s)/1400);e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;ctl.target.lerpVectors(fly.t0,fly.t1,e);cam.position.lerpVectors(fly.p0,fly.p1,e);if(e>=1)fly=null}
-  ctl.update();R.render(scene,cam);
+  ctl.update();R.render(scene,cam);NC(box,cam,ctl);
   const W=box.clientWidth,H=box.clientHeight;for(const k in ZN){const p=new THREE.Vector3(ZN[k][0],60,ZN[k][1]).project(cam);const l=labels[k];
    if(p.z>1){l.style.display='none';continue}l.style.display='';l.style.transform=`translate(${(p.x+1)/2*W}px,${(1-p.y)/2*H}px) translate(-50%,-50%)`}}
  idx=3;requestAnimationFrame(frame);}
