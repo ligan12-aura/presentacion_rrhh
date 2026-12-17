@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+.cit{font-size:.8em;opacity:.8;font-weight:400;white-space:nowrap}
 :root{color-scheme:light;--deep:#0d3640;--water:#1f7a8c;--teal:#2a9d8f;--sand:#f4f0e7;--sand2:#e9e2d3;--gravel:#a89878;--ink:#14242b;--mute:#566870;--accent:#e4572e;--ok:#2a9d8f;--line:#d6cdb9;--white:#fff;
 --h:'Archivo',system-ui,sans-serif;--b:'Source Sans 3',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -197,7 +198,7 @@ svg text{font-family:var(--b)}
         <li>Extraer más áridos de lo que el río repone <b>profundiza el lecho</b>, y la incisión se propaga aguas arriba y aguas abajo.</li>
         <li>Tramo urbano de Temuco, aguas abajo del Puente Cautín, junto a viviendas en la planicie.</li>
         <li>Riesgos: socavación de fundaciones, erosión de riberas, descenso del nivel freático y cambios del flujo en crecidas (Kondolf, 1994; Rinaldi et al., 2005).</li>
-        <li><b>Ley N.° 21.800</b> (vigente desde febrero de 2027): habilitación técnica de la DOH y autorización municipal.</li>
+        <li><b>Ley N.° 21.800</b> (vigente desde febrero de 2027): habilitación técnica de la DOH y autorización municipal (MOP, 2026).</li>
         <li>El Informe 1 entregó los caudales; aquí se modela su efecto para decidir <b>dónde, cuánto y cuándo</b> extraer.</li>
       </ul>
     </div>
@@ -253,7 +254,7 @@ svg text{font-family:var(--b)}
       <ul class="l">
         <li>Centro del tramo en 702 298 E, 5 706 330 N (EPSG:32718).</li>
         <li>Cuatro coberturas: cauce activo, planicie, bosque y zona residencial.</li>
-        <li>Aguas arriba, la Isla Cautín (28 ha) reparte el flujo entre dos brazos en crecidas.</li>
+        <li>Aguas arriba, la Isla Cautín (28 ha), parque urbano concebido como infraestructura hidroecológica, reparte el flujo entre dos brazos en crecidas (Moreno Flores, 2023).</li>
         <li>Lagunas de forma regular en la barra: pozos anteriores. Definen la <b>posible zona de extracción</b>.</li>
         <li class="w">Elementos expuestos: viviendas de la planicie y el Puente Cautín.</li>
       </ul>
@@ -285,18 +286,18 @@ svg text{font-family:var(--b)}
   <h2>Criterios de diseño y documentos aplicables</h2>
   <div class="body c2n">
     <div class="col">
-      <div class="card"><h3>Rugosidad</h3><p class="sm">Manning por cobertura, del Manual de Carreteras Vol. 3, al no haber datos para calibrar.</p></div>
+      <div class="card"><h3>Rugosidad</h3><p class="sm">Manning por cobertura, del Manual de Carreteras Vol. 3 (Dirección de Vialidad, 2025), al no haber datos para calibrar.</p></div>
       <div class="card"><h3>Escenarios de caudal</h3><p class="sm">Caudales medios mensuales para la operación de la faena; crecidas de 2 a 100 años para eventos frecuentes y extremos.</p></div>
       <div class="card dk"><h3>Validez numérica</h3><p>Una simulación se acepta si su error de balance de volumen es <b>menor a 1 %</b> y no presenta inestabilidades.</p></div>
     </div>
     <div><div class="tcap">Documentos técnicos y normativos aplicables.</div><table>
       <thead><tr><th>Documento</th><th>Versión</th><th>Aplicación</th></tr></thead>
       <tbody>
-        <tr><td><b>Manual de Carreteras, Vol. 3</b></td><td>2025 · Tablas 3.702.2.B, 3.707.104.A, 3.705.1.A</td><td>Período de retorno y coeficientes de Manning</td></tr>
-        <tr><td><b>HEC-RAS Hydraulic Reference y 2D User's Manual</b></td><td>6.6 (simulado en 6.4.1)</td><td>Ecuaciones, malla, bordes y control numérico</td></tr>
-        <tr><td><b>HEC-RAS 2D Sediment Transport</b></td><td>2023</td><td>Modelo de transporte de sedimentos</td></tr>
-        <tr><td><b>Ley N.° 21.800</b></td><td>Publicada 24/02/2026, vigente feb. 2027</td><td>Habilitación técnica DOH previa a la autorización municipal</td></tr>
-        <tr><td><b>Instructivo DOH de extracción mecanizada</b></td><td>2022</td><td>Estudios técnicos exigidos por la DOH</td></tr>
+        <tr><td><b>Manual de Carreteras, Vol. 3</b> <span class="cit">(Dirección de Vialidad, 2025)</span></td><td>2025 · Tablas 3.702.2.B, 3.707.104.A, 3.705.1.A</td><td>Período de retorno y coeficientes de Manning</td></tr>
+        <tr><td><b>HEC-RAS Hydraulic Reference y 2D User's Manual</b> <span class="cit">(USACE, 2024)</span></td><td>6.6 (simulado en 6.4.1)</td><td>Ecuaciones, malla, bordes y control numérico</td></tr>
+        <tr><td><b>HEC-RAS 2D Sediment Transport</b> <span class="cit">(USACE, 2023)</span></td><td>2023</td><td>Modelo de transporte de sedimentos</td></tr>
+        <tr><td><b>Ley N.° 21.800</b> <span class="cit">(MOP, 2026)</span></td><td>Publicada 24/02/2026, vigente feb. 2027</td><td>Habilitación técnica DOH previa a la autorización municipal</td></tr>
+        <tr><td><b>Instructivo DOH de extracción mecanizada</b> <span class="cit">(DOH, 2022)</span></td><td>2022</td><td>Estudios técnicos exigidos por la DOH</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -422,7 +423,7 @@ svg text{font-family:var(--b)}
           <tr data-c="5" style="cursor:pointer"><td><span class="tag" style="background:#e4e4e4">Sin clasificar</span> <span class="xs">resto del dominio</span></td><td class="n"><b>0.045</b></td></tr>
         </tbody>
       </table>
-      <p class="sm">La zona residencial va como superficie pavimentada porque las viviendas ya están en el DEM como obstáculos. Fuente: Manual de Carreteras Vol. 3, Tablas 3.707.104.A y 3.705.1.A.</p>
+      <p class="sm">La zona residencial va como superficie pavimentada porque las viviendas ya están en el DEM como obstáculos. Fuente: Manual de Carreteras Vol. 3, Tablas 3.707.104.A y 3.705.1.A (Dirección de Vialidad, 2025), basadas en Chow (1959).</p>
     </div>
   </div>
 </section>
@@ -433,7 +434,7 @@ svg text{font-family:var(--b)}
   <div class="body c2">
     <div class="col">
       <div class="card"><h3>ENTRADA: hidrograma de caudal</h3><p class="sm">Constante hasta 158.8 m³/s. Desde 204.2 m³/s, rampa lineal en las primeras 12 h (T = 100: de 190 a 1867.22 m³/s) para evitar un frente de onda irreal. S<sub>f</sub> = 0.002 m/m.</p></div>
-      <div class="card"><h3>SALIDA: profundidad normal</h3><div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mspace width="0.15em"/><mi>A</mi><mspace width="0.1em"/><msup><mi>R</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mspace width="0.1em"/><msubsup><mi>S</mi><mi>f</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msubsup></math></div><p class="sm" style="margin-top:10px">S<sub>f</sub> = 0.002 m/m, cercana a la pendiente media (0.0019). Las pendientes locales (0.012 y 0.020) se descartaron.</p></div>
+      <div class="card"><h3>SALIDA: profundidad normal</h3><p class="xs" style="margin:-4px 0 0">Ecuación de Manning (Chow, 1959)</p><div class="eq"><math display="block"><mi>Q</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mspace width="0.15em"/><mi>A</mi><mspace width="0.1em"/><msup><mi>R</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mspace width="0.1em"/><msubsup><mi>S</mi><mi>f</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msubsup></math></div><p class="sm" style="margin-top:10px">S<sub>f</sub> = 0.002 m/m, cercana a la pendiente media (0.0019). Las pendientes locales (0.012 y 0.020) se descartaron.</p></div>
     </div>
     <div class="col">
       <div class="card"><h3>Condición inicial</h3><p class="sm">Dominio seco. Calentamiento de 2 h (lecho fijo), 6 h (T = 100 y lecho móvil), rampa 0.8.</p></div>
@@ -536,7 +537,7 @@ svg text{font-family:var(--b)}
         <div class="eq"><math display="block"><mi>θ</mi><mo>=</mo><mfrac><msub><mi>τ</mi><mi>b</mi></msub><mrow><mo>(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo>−</mo><mi>ρ</mi><mo>)</mo><mspace width="0.1em"/><mi>g</mi><mspace width="0.1em"/><mi>d</mi></mrow></mfrac></math></div>
         <div class="eq"><math display="block"><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>λ</mi><mi>p</mi></msub><mo>)</mo><mfrac><mrow><mo>∂</mo><msub><mi>z</mi><mi>b</mi></msub></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>·</mo><msub><mi>q</mi><mi>b</mi></msub><mo>=</mo><mn>0</mn></math><div class="xs">Exner</div></div>
       </div>
-      <div class="tcap">Esfuerzos críticos del material del lecho.</div>
+      <div class="tcap">Esfuerzos críticos del material del lecho según Meyer-Peter y Müller (1948).</div>
       <table class="tight">
         <thead><tr><th>Umbral de movimiento</th><th class="n">d [mm]</th><th class="n">τ<sub>c</sub> [Pa]</th></tr></thead>
         <tbody>
@@ -546,7 +547,7 @@ svg text{font-family:var(--b)}
       </table>
     </div>
     <div class="col">
-      <div class="card"><h3>Configuración</h3><p class="sm">Capa activa de espesor d<sub>90</sub>, velocidad de caída de Soulsby, carga de equilibrio en ENTRADA y SALIDA.</p></div>
+      <div class="card"><h3>Configuración</h3><p class="sm">Capa activa de espesor d<sub>90</sub>, velocidad de caída de Soulsby (1997), carga de equilibrio en ENTRADA y SALIDA.</p></div>
       <div class="card"><h3>Mecanismos de socavación</h3>
         <p class="sm"><b>Degradación general:</b> movilidad del lecho y cambio de fondo.<br><b>Contracción:</b> no aplica, sin obras ni geometría con extracción.<br><b>Local:</b> no aplica, el puente está fuera del dominio.</p></div>
       <div class="card acc"><p style="margin:0">MPM se calibró con gravas de hasta unos 30 mm: los volúmenes se leen como <b>órdenes de magnitud</b>.</p></div>
@@ -600,7 +601,7 @@ svg text{font-family:var(--b)}
       <div class="fcap">Cambio neto de volumen del lecho al término de 1 día [m³]; positivo: depósito.</div>
     </div>
     <div class="col">
-      <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:570px"><img src="img/cambio_fondo_v.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, junio y T = 100 años.</figcaption></figure>
+      <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:570px"><img src="img/cambio_fondo_v.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, julio y T = 100 años (rojo: erosión; azul: depósito).</figcaption></figure>
       <ul class="l">
         <li>Barra: ≤ 22 m³ netos; menos del 0.1 % cambia más de 1 cm, incluso con T = 100.</li>
         <li class="w">La erosión sale de los escalones del DEM: no es aporte natural a la barra.</li>
@@ -722,19 +723,19 @@ svg text{font-family:var(--b)}
   <div class="body c2" style="font-size:23px;line-height:1.35;gap:32px">
     <div class="col" style="gap:10px">
       <p>Chow, V. T. (1959). <i>Open-Channel Hydraulics</i>. McGraw-Hill.</p>
-      <p>Dirección de Obras Hidráulicas. (2022). <i>Instructivo de extracción mecanizada de áridos desde cauces naturales</i>. MOP.</p>
+      <p>Dirección de Obras Hidráulicas [DOH]. (2022). <i>Instructivo de extracción mecanizada de áridos desde cauces naturales</i>. MOP.</p>
       <p>Dirección de Vialidad. (2025). <i>Manual de Carreteras, Volumen 3</i>. MOP.</p>
       <p>Fuenzalida Curín, F. I. (2026). <i>Análisis hidrodinámico y de diseño de estabilidad geotécnica para obras de mitigación fluvial ante eventos de crecida centenaria: Proyecto Los Cipreses 2, río Cautín</i>. Universidad de La Frontera.</p>
       <p>Kondolf, G. M. (1994). Geomorphic and environmental effects of instream gravel mining. <i>Landscape and Urban Planning</i>, 28(2-3), 225-243.</p>
       <p>Meyer-Peter, E., &amp; Müller, R. (1948). Formulas for bed-load transport. <i>Proc. 2nd Meeting IAHR</i>, 39-64.</p>
-      <p>Ministerio de Obras Públicas. (2026). <i>Ley N.° 21.800: Regula la extracción de áridos</i>.</p>
+      <p>Ministerio de Obras Públicas [MOP]. (2026). <i>Ley N.° 21.800: Regula la extracción de áridos</i>.</p>
     </div>
     <div class="col" style="gap:10px">
       <p>Moreno Flores, O. (2023). Parque Urbano Isla Cautín, Temuco. <i>ARQ</i>, (114), 70-79.</p>
       <p>Rinaldi, M., Wyżga, B., &amp; Surian, N. (2005). Sediment mining in alluvial channels. <i>River Research and Applications</i>, 21(7), 805-828.</p>
       <p>Soulsby, R. (1997). <i>Dynamics of Marine Sands</i>. Thomas Telford.</p>
-      <p>U.S. Army Corps of Engineers, HEC. (2023). <i>HEC-RAS 2D Sediment Transport User's Manual</i>.</p>
-      <p>U.S. Army Corps of Engineers, HEC. (2024). <i>HEC-RAS 2D User's Manual</i> y <i>Hydraulic Reference Manual</i>, versión 6.6.</p>
+      <p>U.S. Army Corps of Engineers [USACE], HEC. (2023). <i>HEC-RAS 2D Sediment Transport User's Manual</i>.</p>
+      <p>U.S. Army Corps of Engineers [USACE], HEC. (2024). <i>HEC-RAS 2D User's Manual</i> y <i>Hydraulic Reference Manual</i>, versión 6.6.</p>
     </div>
   </div>
 </section>
@@ -1179,8 +1180,8 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
  $$('#tauchips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw();window.TAU3&&TAU3.pick(sel)});window.TAUSEL=i=>{sel=i;draw()};draw();}
 
 /* ---- lecho móvil ---- */
-{const BD={Abr:[0,64,127,-85],May:[0,105,257,-292],Jun:[3,219,394,-424],Jul:[3,137,271,-370],Ago:[4,207,369,-394],Sep:[3,216,308,-321],Oct:[0,122,327,-384],Nov:[0,103,243,-274],Dic:[0,85,176,-152],Ene:[-22,125,118,-157],Feb:[4,93,81,-60],Mar:[4,117,64,-131],T100:[1,-560,1970,-1685]};
- const keys=Object.keys(BD);let sel='Jun';const Z=['Barra','Brazos (R2)','Cauce R3','Escalones DEM'];
+{const BD={Abr:[0,66,126,-85],May:[0,107,254,-292],Jun:[3,146,390,-424],Jul:[3,156,431,-472],Ago:[4,137,365,-394],Sep:[3,125,305,-321],Oct:[0,126,323,-384],Nov:[0,106,240,-274],Dic:[0,86,174,-152],Ene:[-22,116,117,-157],Feb:[4,32,81,-60],Mar:[4,49,64,-131],T100:[1,-595,1936,-1685]};
+ const keys=Object.keys(BD);let sel='Jul';const Z=['Barra','Brazos (R2)','Cauce R3','Escalones DEM'];
  $('#bedchips').innerHTML=keys.map(k=>`<button class="chip ${k==='T100'?'fl':''}" data-k="${k}" style="min-height:44px;padding:4px 13px;font-size:20px">${k}</button>`).join('');
  function draw(){$$('#bedchips button').forEach(b=>b.classList.toggle('on',b.dataset.k===sel));const svg=$('#bedchart');svg.innerHTML='';const v=BD[sel],m=sel==='T100'?2000:450,L=275,R=660,cx=(L+R)/2,sc=(R-cx)/m;
   el('line',{x1:cx,x2:cx,y1:20,y2:340,stroke:'#14242b','stroke-width':2},svg);
