@@ -400,7 +400,7 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
           <tr data-c="2" style="cursor:pointer"><td><span class="tag" style="background:#e1ecc8">Planicie</span> <span class="xs">pasto alto, 0.030–0.050</span></td><td class="n"><b>0.045</b></td></tr>
           <tr data-c="3" style="cursor:pointer"><td><span class="tag" style="background:#c7dfc0">Bosque</span> <span class="xs">árboles y troncos</span></td><td class="n"><b>0.100</b></td></tr>
           <tr data-c="4" style="cursor:pointer"><td><span class="tag" style="background:#f2e2a0">Residencial</span> <span class="xs">hormigón sin alisar</span></td><td class="n"><b>0.020</b></td></tr>
-          <tr data-c="5" style="cursor:pointer"><td><span class="tag" style="background:#e4e4e4">Sin clasificar</span> <span class="xs">resto del dominio</span></td><td class="n"><b>0.045</b></td></tr>
+          <tr data-c="5" style="cursor:pointer"><td><span class="tag" style="background:#cbbde8">Sin clasificar</span> <span class="xs">resto del dominio</span></td><td class="n"><b>0.045</b></td></tr>
         </tbody>
       </table>
       <p class="sm" style="margin:0">Residencial como superficie pavimentada: las viviendas ya están en el DEM como obstáculos.</p>
@@ -1131,7 +1131,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
   const tx=(src,near)=>{const im=new Image(),t=new THREE.Texture(im);im.onload=()=>{t.needsUpdate=true};im.src=src;if(near){t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false}else t.anisotropy=4;return t};
   mat=new THREE.ShaderMaterial({uniforms:{col:{value:tx(MANN3D.col)},cls:{value:tx(MANN3D.cls,1)},sel:{value:-1},lift:{value:0},dim:{value:0}},
    vertexShader:'uniform sampler2D cls;uniform float sel;uniform float lift;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float k=floor(texture2D(cls,uv).r*255./40.+.5);if(sel>0.&&abs(k-sel)<.5)p.y+=lift;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
-   fragmentShader:'uniform sampler2D col;uniform sampler2D cls;uniform float sel;uniform float dim;varying vec2 vUv;void main(){vec4 c=texture2D(col,vUv);float k=floor(texture2D(cls,vUv).r*255./40.+.5);if(sel>0.&&abs(k-sel)>.5){float g=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(g*.9+.08),dim);}gl_FragColor=c;}'});
+   fragmentShader:'uniform sampler2D col;uniform sampler2D cls;uniform float sel;uniform float dim;varying vec2 vUv;void main(){vec4 c=texture2D(col,vUv);float k=floor(texture2D(cls,vUv).r*255./40.+.5);if(abs(k-5.)<.5){float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=vec3(.68,.58,.88)*(.5+.6*l);}if(sel>0.&&abs(k-sel)>.5){float g=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(g*.9+.08),dim);}gl_FragColor=c;}'});
   scene.add(new THREE.Mesh(geo,mat));
   ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=.35;ctl.maxPolarAngle=1.3;ctl.minDistance=250;ctl.maxDistance=6000;
   ctl.target.set(0,-20,40);cam.position.set(300,2700,2400);ctl.update();ctl.addEventListener('start',()=>{ctl.autoRotate=false});
