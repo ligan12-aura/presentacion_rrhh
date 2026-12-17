@@ -75,18 +75,18 @@ tr.no td{color:var(--accent)}
 .flow>div.cond{background:transparent;border:2px dashed var(--gravel)}
 .flow>div:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:2px;background:var(--gravel)}
 /* cover */
-#s-portada{padding:0;flex-direction:row;background:var(--deep);color:#fff}
-#s-portada .ph{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,38,45,.55) 0%,rgba(9,38,45,.72) 55%,rgba(9,38,45,.88) 100%),url(img/portada.jpg) center/cover}
-#s-portada .tx{position:relative;flex:1;padding:70px 120px 130px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px}
-#s-portada h1{font-size:84px;max-width:1200px;text-shadow:0 4px 24px rgba(0,0,0,.35);line-height:1.02;font-weight:800;color:#fff}
-#s-portada .sub{font-size:38px;color:#cfe3e6;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-#s-portada .who{font-size:31px;color:#f0f6f7;line-height:1.5;margin-top:18px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-#s-portada .logo{position:absolute;left:36px;top:36px;background:#fff;border-radius:16px;padding:10px 14px}
-#s-portada .logo img{height:120px;display:block}#s-portada .logo.rv{left:auto;right:36px;padding:8px}#s-portada .logo.rv img{height:124px}
+.cov{padding:0;flex-direction:row;background:var(--deep);color:#fff}
+.cov .ph{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,38,45,.55) 0%,rgba(9,38,45,.72) 55%,rgba(9,38,45,.88) 100%),url(img/portada.jpg) center/cover}
+.cov .tx{position:relative;flex:1;padding:70px 120px 130px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px}
+.cov h1{font-size:84px;max-width:1200px;text-shadow:0 4px 24px rgba(0,0,0,.35);line-height:1.02;font-weight:800;color:#fff}
+.cov .sub{font-size:38px;color:#cfe3e6;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cov .who{font-size:31px;color:#f0f6f7;line-height:1.5;margin-top:18px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cov .logo{position:absolute;left:36px;top:36px;background:#fff;border-radius:16px;padding:10px 14px}
+.cov .logo img{height:120px;display:block}.cov .logo.rv{left:auto;right:36px;padding:8px}.cov .logo.rv img{height:124px}
 .start{align-self:flex-start;margin-top:22px;background:var(--accent);color:#fff;font:700 26px/1 var(--h);padding:22px 36px;border-radius:44px}
 /* controls */
 #bar{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;gap:10px;padding:0 18px;background:rgba(244,240,231,.96);border-top:1px solid var(--line);z-index:5}
-#s-portada.on~#bar,#stage.dark #bar{background:rgba(13,54,64,.92);border-color:#21505b}
+.cov.on~#bar,#stage.dark #bar{background:rgba(13,54,64,.92);border-color:#21505b}
 .nb{width:64px;height:64px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;flex:none}
 .nb svg{width:30px;height:30px}
 .nb.ghost{background:transparent;color:var(--deep);border:2px solid var(--line)}
@@ -166,7 +166,7 @@ svg text{font-family:var(--b)}
 <div id="vp"><div id="stage">
 
 <!-- PORTADA -->
-<section class="s" id="s-portada" data-sec="0" data-t="Portada">
+<section class="s cov" id="s-portada" data-sec="0" data-t="Portada">
   <div class="ph"></div>
   <div class="logo"><img src="img/logo.png" alt="Universidad de La Frontera"></div>
   <div class="logo rv"><img src="img/roble.png" alt="Roble Viejo, consultora de ingeniería"></div>
@@ -739,6 +739,18 @@ svg text{font-family:var(--b)}
   </div>
 </section>
 
+<section class="s cov" id="s-cierre" data-sec="9" data-t="Portada (cierre)" data-dark="1">
+  <div class="ph"></div>
+  <div class="logo"><img src="img/logo.png" alt="Universidad de La Frontera"></div>
+  <div class="logo rv"><img src="img/roble.png" alt="Roble Viejo, consultora de ingeniería"></div>
+  <div class="tx">
+    <div class="sub">IIO484 · Proyecto de Recursos Hídricos e Hidráulica</div>
+    <h1>Extracción de áridos en el río Cautín</h1>
+    <div class="sub">Modelación hidráulica 2D y transporte de sedimentos<br>Sector Los Fundadores, Temuco</div>
+    <div class="who">Benjamín Merino · Joaquín Michellod · Benjamín Poblete · Matías Riquelme<br>Profesora: Natalia Bustamante<br>Facultad de Ingeniería y Ciencias, Universidad de La Frontera · 18 de diciembre de 2026</div>
+  </div>
+</section>
+
 <section class="s" data-sec="9" data-t="Anexo: diferencias del DEM">
   <div class="hd"><b>9</b>Referencias y anexos · Anexo A</div>
   <h2>Las simulaciones usaron una versión del DEM distinta de la final</h2>
@@ -750,14 +762,6 @@ svg text{font-family:var(--b)}
     </ul></div>
   </div>
 </section>
-
-<section class="s" data-sec="9" data-t="Preguntas" data-dark="1" style="background:var(--deep);color:#fff;justify-content:center;align-items:flex-start">
-  <h1 style="font-size:92px;color:#fff;line-height:1">¡Gracias!</h1>
-  <p style="font-size:34px;color:#b8d4d8;margin-top:20px">¿Preguntas?</p>
-  <p style="font-size:22px;color:#e6f1f2;margin-top:40px;line-height:1.6">Benjamín Merino · Joaquín Michellod · Benjamín Poblete · Matías Riquelme<br>IIO484 Proyecto de Recursos Hídricos e Hidráulica · Universidad de La Frontera</p>
-  <button class="start" data-go="0" style="margin-top:36px;background:#fff;color:var(--deep)">Volver al inicio</button>
-</section>
-
 <div id="prog"></div>
 <nav id="bar">
   <button class="nb ghost" id="bov" aria-label="Ver todas las diapositivas"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
