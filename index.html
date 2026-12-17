@@ -357,7 +357,7 @@ svg text{font-family:var(--b)}
 <!-- 4 CAUDALES -->
 <section class="s" data-sec="4" data-t="Escenarios de caudal">
   <div class="hd"><b>4</b>Caudales de diseño · Escenarios</div>
-  <h2>18 escenarios: 12 caudales medios mensuales y 6 crecidas GEV</h2>
+  <h2>Escenarios de caudal</h2>
   <div class="body c2w">
     <div class="col">
       <svg id="qchart" viewBox="0 0 860 560" style="width:100%;flex:1"></svg>
@@ -367,7 +367,7 @@ svg text{font-family:var(--b)}
       <div class="card dk" id="qinfo" style="min-height:250px"></div>
       <ul class="l">
         <li>Caudales medios: base para estimar la reposición anual y el volumen extraíble.</li>
-        <li>Crecidas: inundación y movilidad del lecho en condiciones extremas. T = 100 años como referencia (defensas fluviales, MC Vol. 3).</li>
+        <li>Crecidas: inundación y movilidad del lecho; T = 100 años como referencia (MC Vol. 3).</li>
       </ul>
     </div>
   </div>
@@ -921,7 +921,7 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
    g.addEventListener('click',()=>{sel=i;draw();info()});});
   txt(svg,pc.x0,B+52,'Barras de error: IC 95 %',{'font-size':21,fill:'#566870'});
  }
- function info(){const d=D[sel],isM=sel<12;$('#qinfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${isM?'Caudal medio mensual':'Crecida de diseño (GEV)'}</div><h3 style="font-size:34px;margin:4px 0 10px">${nm(d[0])}</h3><div class="kpi">${fmt(d[1],2)} <small>m³/s</small></div>${isM?'':`<div class="kl">IC 95 %: ${fmt(IC[d[0]][0],0)} a ${fmt(IC[d[0]][1],0)} m³/s</div>`}<div class="kl" style="margin-top:12px">Área inundada ${fmt(d[2])} ha · V<sub>95</sub> ${fmt(d[3],2)} m/s</div>`}
+ function info(){const d=D[sel],isM=sel<12;$('#qinfo').innerHTML=`<div class="sm" style="color:#b8d4d8">${isM?'Caudal medio mensual':'Crecida de diseño (GEV)'}</div><h3 style="font-size:34px;margin:4px 0 10px">${nm(d[0])}</h3><div class="kpi">${fmt(d[1],2)} <small>m³/s</small></div>${isM?'':`<div class="kl">IC 95 %: ${fmt(IC[d[0]][0],0)} a ${fmt(IC[d[0]][1],0)} m³/s</div>`}`}
  draw();info();}
 
 /* ---- balance ---- */
