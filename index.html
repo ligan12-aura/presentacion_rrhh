@@ -164,6 +164,7 @@ svg text{font-family:var(--b)}
 section[data-t="Conclusiones"] .kl{font-size:27px;line-height:1.35}section[data-t="Conclusiones"] .card.acc p:not(.xs){font-size:27px;line-height:1.35}
 section[data-t="Recomendaciones"] .step{padding:14px 22px}section[data-t="Recomendaciones"] .step .sm{font-size:26px;line-height:1.3}section[data-t="Recomendaciones"] .steps{gap:18px}
 .card.acc ul.l li::before,.card.dk ul.l li::before{background:#fff}
+section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5px 10px}section[data-t="Anexo: configuración de sedimentos"] table td{padding:12px 16px}section[data-t="Anexo: movilidad por zona"] table td{padding:2px 10px;line-height:1.15}section[data-t="Anexo: movilidad por zona"] h2{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -735,6 +736,77 @@ section[data-t="Recomendaciones"] .step{padding:14px 22px}section[data-t="Recome
       <li>Diferencias concentradas en bancas, fondo del cauce, vegetación y construcciones.</li>
       <li>Escala de ±10 cm: no cambian los escalones de varios metros que controlan el resultado.</li>
     </ul></div>
+  </div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: configuración de sedimentos">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo B</div>
+  <h2>Configuración del modelo de sedimentos</h2>
+  <div class="body" style="align-content:center"><div class="ctab"><table>
+    <thead><tr><th style="width:38%">Parámetro</th><th>Valor adoptado en HEC-RAS 6.4.1</th></tr></thead><tbody>
+    <tr><td><b>Función de transporte</b></td><td>Meyer-Peter y Müller (θ<sub>c</sub> = 0.047, coeficiente 8, exponente 1.5)</td></tr><tr><td><b>Método de mezcla</b></td><td>Capa activa, espesor según d<sub>90</sub>, máximo 3 m</td></tr><tr><td><b>Velocidad de caída</b></td><td>Soulsby</td></tr><tr><td><b>Gradación del lecho</b></td><td>Curva acumulada integrada, uniforme en todo el dominio</td></tr><tr><td><b>Densidad relativa y porosidad</b></td><td>2.65 y 0.3</td></tr><tr><td><b>Borde ENTRADA y SALIDA</b></td><td>Carga de equilibrio (Equilibrium Load)</td></tr><tr><td><b>Aceleración morfológica</b></td><td>1 (sin aceleración)</td></tr><tr><td><b>Ángulo de reposo</b></td><td>32°</td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: planes de HEC-RAS">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo C</div>
+  <h2>Planes de HEC-RAS por escenario</h2>
+  <div class="body c2" style="align-items:start">
+    <div><table style="font-size:19px"><thead><tr><th>Escenario</th><th>Fijo</th><th>Móvil</th><th>Entrada [m³/s]</th></tr></thead><tbody><tr><td><b>Enero</b></td><td>p11</td><td>p21</td><td>Constante</td></tr><tr><td><b>Febrero</b></td><td>p12</td><td>p22</td><td>Constante</td></tr><tr><td><b>Marzo</b></td><td>p13</td><td>p23</td><td>Constante</td></tr><tr><td><b>Abril</b></td><td>p02</td><td>p24</td><td>Constante</td></tr><tr><td><b>Mayo</b></td><td>p03</td><td>p25</td><td>Constante</td></tr><tr><td><b>Junio</b></td><td>p04</td><td>p26</td><td>25 → 254.8 en 12 h</td></tr><tr><td><b>Julio</b></td><td>p05</td><td>p27</td><td>28 → 277.1 en 12 h</td></tr><tr><td><b>Agosto</b></td><td>p06</td><td>p28</td><td>24 → 237.6 en 12 h</td></tr><tr><td><b>Septiembre</b></td><td>p07</td><td>p29</td><td>20 → 204.2 en 12 h</td></tr><tr><td><b>Octubre</b></td><td>p08</td><td>p30</td><td>Constante</td></tr><tr><td><b>Noviembre</b></td><td>p09</td><td>p31</td><td>Constante</td></tr><tr><td><b>Diciembre</b></td><td>p10</td><td>p32</td><td>Constante</td></tr></tbody></table></div>
+    <div class="col"><table style="font-size:19px"><thead><tr><th>Escenario</th><th>Fijo</th><th>Móvil</th><th>Entrada en 12 h [m³/s]</th></tr></thead><tbody><tr><td><b>T = 2</b></td><td>p19</td><td>—</td><td>80 → 814.3</td></tr><tr><td><b>T = 5</b></td><td>p18</td><td>—</td><td>115 → 1130.5</td></tr><tr><td><b>T = 10</b></td><td>p17</td><td>—</td><td>135 → 1325.2</td></tr><tr><td><b>T = 25</b></td><td>p16</td><td>—</td><td>160 → 1555.7</td></tr><tr><td><b>T = 50</b></td><td>p15</td><td>—</td><td>175 → 1716.2</td></tr><tr><td><b>T = 100</b></td><td>p14</td><td>p20</td><td>190 → 1867.2</td></tr></tbody></table>
+      <div class="card" style="padding:16px 22px"><h3>Configuración común</h3><ul class="l" style="gap:6px;margin-top:8px;font-size:21px">
+        <li>55 832 celdas; simulación de 1 día; Courant 0.5 a 2.</li>
+        <li>Lecho fijo: aguas someras completas, paso de 15 s.</li>
+        <li>Lecho móvil: onda difusiva, paso de 1 min.</li></ul></div></div>
+  </div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: eje hidráulico completo">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo D</div>
+  <h2>Eje hidráulico: meses y crecidas</h2>
+  <div class="body c2">
+    <figure><img src="img/anexos/A14_eje_meses.jpg" alt="Eje hidráulico, 12 meses"><figcaption>Caudales medios mensuales; régimen permanente, lecho fijo.</figcaption></figure>
+    <figure><img src="img/anexos/A15_eje_crecidas.jpg" alt="Eje hidráulico, crecidas"><figcaption>Crecidas de 2 a 100 años; régimen permanente, lecho fijo.</figcaption></figure>
+  </div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: número de Froude">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo E</div>
+  <h2>Número de Froude</h2>
+  <div class="body c2w">
+    <figure><img src="img/anexos/A12_froude.jpg" alt="Número de Froude"><figcaption>Número de Froude en régimen permanente: marzo, julio, T = 2 y T = 100 años; lecho fijo.</figcaption></figure>
+    <div class="col" style="justify-content:center"><ul class="l"><li>Flujo subcrítico (Fr &lt; 1) en casi todo el dominio.</li><li class="w">Solo 0.6 a 1.1&nbsp;% de las celdas con agua tiene Fr &gt; 1, sobre todo en los escalones del DEM.</li></ul></div>
+  </div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: movilidad por zona">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo F</div>
+  <h2>Movilidad del lecho por zona</h2>
+  <div class="body" style="align-content:start;gap:8px"><table style="font-size:17px;text-align:center">
+    <thead><tr><th></th><th colspan="2">Barra</th><th colspan="3">R2 · brazo principal</th><th colspan="4">R3 · aguas abajo</th></tr>
+    <tr><th style="text-align:left">Escenario</th><th>% mojado</th><th>τ<sub>90</sub> [Pa]</th><th>S<sub>w</sub> [m/m]</th><th>τ<sub>90</sub> [Pa]</th><th>% &gt; d<sub>10</sub></th><th>S<sub>w</sub> [m/m]</th><th>τ<sub>90</sub> [Pa]</th><th>% &gt; d<sub>10</sub></th><th>% &gt; d<sub>50</sub></th></tr></thead>
+    <tbody><tr><td><b>Enero</b></td><td>2.8</td><td>0.5</td><td>0.00009</td><td>1.7</td><td>0.0</td><td>0.00218</td><td>12.7</td><td>3.8</td><td>0.3</td></tr><tr><td><b>Febrero</b></td><td>2.6</td><td>0.4</td><td>0.00008</td><td>1.3</td><td>0.0</td><td>0.00220</td><td>10.1</td><td>3.4</td><td>0.2</td></tr><tr><td><b>Marzo</b></td><td>2.6</td><td>0.4</td><td>0.00008</td><td>1.2</td><td>0.0</td><td>0.00219</td><td>9.5</td><td>3.1</td><td>0.3</td></tr><tr><td><b>Abril</b></td><td>2.8</td><td>0.6</td><td>0.00009</td><td>1.9</td><td>0.0</td><td>0.00218</td><td>13.9</td><td>4.0</td><td>0.3</td></tr><tr><td><b>Mayo</b></td><td>4.1</td><td>0.7</td><td>0.00016</td><td>4.1</td><td>0.2</td><td>0.00223</td><td>31.0</td><td>11.4</td><td>0.5</td></tr><tr><td><b>Junio</b></td><td>8.1</td><td>1.9</td><td>0.00026</td><td>7.9</td><td>1.1</td><td>0.00230</td><td>48.7</td><td>23.2</td><td>1.0</td></tr><tr><td><b>Julio</b></td><td>8.8</td><td>2.2</td><td>0.00028</td><td>8.4</td><td>1.1</td><td>0.00231</td><td>51.5</td><td>25.1</td><td>1.2</td></tr><tr><td><b>Agosto</b></td><td>7.3</td><td>1.7</td><td>0.00025</td><td>7.5</td><td>1.1</td><td>0.00229</td><td>46.7</td><td>21.8</td><td>0.9</td></tr><tr><td><b>Septiembre</b></td><td>5.8</td><td>0.9</td><td>0.00022</td><td>6.6</td><td>0.8</td><td>0.00227</td><td>43.5</td><td>19.0</td><td>0.8</td></tr><tr><td><b>Octubre</b></td><td>4.9</td><td>1.0</td><td>0.00018</td><td>5.3</td><td>0.6</td><td>0.00225</td><td>37.1</td><td>14.0</td><td>0.6</td></tr><tr><td><b>Noviembre</b></td><td>3.9</td><td>0.7</td><td>0.00015</td><td>4.0</td><td>0.1</td><td>0.00222</td><td>29.2</td><td>10.6</td><td>0.5</td></tr><tr><td><b>Diciembre</b></td><td>3.0</td><td>0.7</td><td>0.00011</td><td>2.9</td><td>0.0</td><td>0.00220</td><td>20.5</td><td>6.2</td><td>0.3</td></tr><tr style="border-top:2px solid #0d3640"><td><b>T = 2</b></td><td>79.9</td><td>2.5</td><td>0.00058</td><td>16.5</td><td>3.9</td><td>0.00252</td><td>88.0</td><td>48.6</td><td>4.0</td></tr><tr><td><b>T = 5</b></td><td>87.5</td><td>4.6</td><td>0.00070</td><td>23.6</td><td>7.8</td><td>0.00282</td><td>111.7</td><td>52.0</td><td>9.1</td></tr><tr><td><b>T = 10</b></td><td>88.3</td><td>5.8</td><td>0.00077</td><td>28.9</td><td>10.5</td><td>0.00286</td><td>121.2</td><td>53.2</td><td>11.0</td></tr><tr><td><b>T = 25</b></td><td>89.4</td><td>7.4</td><td>0.00087</td><td>35.1</td><td>14.1</td><td>0.00297</td><td>127.7</td><td>53.8</td><td>12.1</td></tr><tr><td><b>T = 50</b></td><td>89.8</td><td>8.6</td><td>0.00093</td><td>39.3</td><td>17.5</td><td>0.00303</td><td>130.2</td><td>54.5</td><td>12.5</td></tr><tr><td><b>T = 100</b></td><td>90.2</td><td>9.8</td><td>0.00099</td><td>43.0</td><td>20.2</td><td>0.00306</td><td>135.3</td><td>55.5</td><td>13.3</td></tr></tbody></table>
+    <div style="color:#566870;font-size:18px">S<sub>w</sub>: pendiente de la superficie libre. Umbrales: 27.9 Pa (d<sub>10</sub>) y 115.3 Pa (d<sub>50</sub>). Régimen permanente, lecho fijo.</div></div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: cambio de fondo, enero a junio">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo G</div>
+  <h2>Cambio de fondo: enero a junio</h2>
+  <div class="body" style="grid-template-columns:1fr"><figure><img src="img/anexos/A20_fondo_ene_jun.jpg" alt="Cambio de fondo, enero a junio"><figcaption>Cambio de fondo al término de 1 día de lecho móvil; se ocultan cambios menores a 5 mm.</figcaption></figure></div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: cambio de fondo, julio a diciembre">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo H</div>
+  <h2>Cambio de fondo: julio a diciembre</h2>
+  <div class="body" style="grid-template-columns:1fr"><figure><img src="img/anexos/A21_fondo_jul_dic.jpg" alt="Cambio de fondo, julio a diciembre"><figcaption>Cambio de fondo al término de 1 día de lecho móvil; se ocultan cambios menores a 5 mm.</figcaption></figure></div>
+</section>
+
+<section class="s" data-sec="9" data-t="Anexo: control del lecho móvil">
+  <div class="hd"><b>9</b>Referencias y anexos · Anexo I</div>
+  <h2>Control de las simulaciones de lecho móvil</h2>
+  <div class="body" style="grid-template-columns:1.05fr 1fr;align-items:center">
+    <table style="font-size:17px;text-align:right"><thead><tr><th style="text-align:left">Escenario</th><th>Q entrada [m³/s]</th><th>Q salida [m³/s]</th><th>Dif. [%]</th><th>Erosión [m³]</th><th>Depósito [m³]</th><th>Neto [m³]</th></tr></thead><tbody><tr><td><b>Enero</b></td><td>50.5</td><td>50.5</td><td>+0.01</td><td>1 075</td><td>1 023</td><td>−52</td></tr><tr><td><b>Febrero</b></td><td>40.3</td><td>40.3</td><td>+0.01</td><td>725</td><td>705</td><td>−20</td></tr><tr><td><b>Marzo</b></td><td>37.5</td><td>37.5</td><td>+0.03</td><td>975</td><td>899</td><td>−75</td></tr><tr><td><b>Abril</b></td><td>55.2</td><td>55.2</td><td>+0.02</td><td>587</td><td>584</td><td>−3</td></tr><tr><td><b>Mayo</b></td><td>128.2</td><td>128.2</td><td>+0.02</td><td>1 082</td><td>1 078</td><td>−4</td></tr><tr><td><b>Junio</b></td><td>254.8</td><td>254.8</td><td>+0.02</td><td>1 964</td><td>1 955</td><td>−9</td></tr><tr><td><b>Julio</b></td><td>277.1</td><td>277.1</td><td>0.00</td><td>2 030</td><td>2 022</td><td>−8</td></tr><tr><td><b>Agosto</b></td><td>237.6</td><td>237.6</td><td>+0.02</td><td>1 961</td><td>1 951</td><td>−9</td></tr><tr><td><b>Septiembre</b></td><td>204.2</td><td>204.3</td><td>+0.03</td><td>1 796</td><td>1 783</td><td>−14</td></tr><tr><td><b>Octubre</b></td><td>158.8</td><td>158.8</td><td>+0.02</td><td>1 389</td><td>1 383</td><td>−6</td></tr><tr><td><b>Noviembre</b></td><td>120.1</td><td>120.1</td><td>+0.01</td><td>1 026</td><td>1 023</td><td>−4</td></tr><tr><td><b>Diciembre</b></td><td>83.8</td><td>83.9</td><td>+0.07</td><td>726</td><td>723</td><td>−3</td></tr><tr><td><b>T = 100</b></td><td>1 867.2</td><td>1 867.4</td><td>+0.01</td><td>5 030</td><td>5 026</td><td>−4</td></tr></tbody></table>
+    <figure><img src="img/anexos/A22_volumen_sedimentos.jpg" alt="Volumen erosionado y depositado"><figcaption>Volumen de lecho erosionado (a) y depositado (b) acumulado en todo el dominio, incluidos los escalones del DEM.</figcaption></figure>
   </div>
 </section>
 <div id="prog"></div>
