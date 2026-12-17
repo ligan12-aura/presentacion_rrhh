@@ -189,13 +189,7 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
   <h2>Introducción</h2>
   <div class="body c2" style="grid-template-columns:1.75fr 1fr;gap:34px">
     <div class="col" style="gap:6px;min-height:0">
-      <div id="zona3d" class="t3box">
-        <div class="t3-hud"><div class="t3-sc" id="z3t" style="font-size:30px">Región de La Araucanía</div><div class="t3-q" id="z3q"></div></div>
-        <div class="t3-zn chips" id="z3zones"></div>
-        <div class="t3-ctl"><button class="chip t3-play" id="z3play" aria-label="Pausar">❚❚</button><button class="chip" id="z3map">Mapa 2D</button></div>
-      </div>
-      <div class="fcap">Ubicación del área de estudio: cuenca del río Cautín hasta el tramo (azul), área 2D del modelo (rojo) y límites regionales sobre el relieve 3D (×4). Fuentes: AWS Terrain Tiles y Natural Earth.</div>
-      <div hidden><img id="zona2d" src="img/zona_estudio.jpg" alt="Ubicación del área de estudio" data-z='{"Región": [0.025, 0.032, 0.538, 0.983], "Cuenca": [0.2, 0.4, 0.465, 0.665], "Temuco": [0.1, 0.56, 0.26, 0.685], "Tramo": [0.615, 0.045, 0.995, 0.68], "Entrada": [0.86, 0.08, 0.995, 0.23], "Salida": [0.615, 0.215, 0.74, 0.355], "Leyenda": [0.583, 0.72, 0.962, 0.985]}'></div>
+      <figure style="flex:1;min-height:0;margin:0"><img src="img/zona_estudio.jpg" alt="Ubicación del área de estudio" data-z='{"Región": [0.025, 0.032, 0.538, 0.983], "Cuenca": [0.2, 0.4, 0.465, 0.665], "Temuco": [0.1, 0.56, 0.26, 0.685], "Tramo": [0.615, 0.045, 0.995, 0.68], "Entrada": [0.86, 0.08, 0.995, 0.23], "Salida": [0.615, 0.215, 0.74, 0.355], "Leyenda": [0.583, 0.72, 0.962, 0.985]}'><figcaption>Ubicación del área de estudio: cuenca del río Cautín (izquierda) y área 2D del modelo (derecha). Elaboración propia en QGIS.</figcaption></figure>
     </div>
     <div class="col" style="justify-content:center">
       <ul class="l" style="font-size:26px">
@@ -830,7 +824,7 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
 <script src="js/three.min.js"></script>
 <script src="js/OrbitControls.js"></script>
 <script src="js/tramo3d_data.js"></script>
-<script src="js/zona3d_data.js"></script>
+<!-- zona3d_data.js ya no se usa: la lámina 2 es estática -->
 <script src="js/mann3d_data.js"></script>
 <script>
 {
@@ -1048,7 +1042,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
  hud(idx);requestAnimationFrame(frame);}
 
 /* ---- ubicación en 3D (figura 1) ---- */
-{const box=$('#zona3d'),sec=box.closest('section');const VE=4;
+if($('#zona3d')){const box=$('#zona3d'),sec=box.closest('section');const VE=4;
  const V=[['Región','Región de La Araucanía','Del valle central a la cordillera de los Andes',[0,0,-4],[0,265,150],1],
   ['Cuenca','Cuenca del río Cautín','Cuenca aportante hasta el tramo, con su red de drenaje',[0,0,5],[-12,86,89]],
   ['Temuco','Temuco','El río cruza la ciudad aguas abajo del Puente Cautín',[-45,0,26],[-50,15,46]],
