@@ -964,12 +964,12 @@ const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textCo
 /* ---- modelo 3D animado ---- */
 /* ---- encuadre fijo de los modelos 3D: todo el terreno visible, norte arriba ---- */
 function FIT(cam,ctl,bb,pol,mx,my,dy){const c=bb.getCenter(new THREE.Vector3());ctl.target.copy(c);
- const dir=new THREE.Vector3(0,Math.cos(pol),Math.sin(pol)),P=[];for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z])P.push(new THREE.Vector3(x,y,z));
+ const dir=new THREE.Vector3(0,Math.cos(pol),Math.sin(pol)),P=bb.pts;
  cam.updateProjectionMatrix();let lo=50,hi=cam.far*.8;
  for(let it=0;it<40;it++){const d=(lo+hi)/2;cam.position.copy(c).addScaledVector(dir,d);cam.lookAt(c);cam.updateMatrixWorld();
   let ok=true;for(const q of P){const v=q.clone().project(cam);if(Math.abs(v.x)>mx||v.y-dy>my||dy-v.y>my){ok=false;break}}if(ok)hi=d;else lo=d}
  cam.position.copy(c).addScaledVector(dir,hi);ctl.update()}
-function BB(pos,M,n){const bb=new THREE.Box3();const v=new THREE.Vector3();for(let k=0;k<n;k++)if(M[k]&1){v.set(pos[3*k],pos[3*k+1],pos[3*k+2]);bb.expandByPoint(v)}return bb}
+function BB(pos,M,n,up){const bb=new THREE.Box3(),pts=[];for(let k=0;k<n;k++)if(M[k]&1){const v=new THREE.Vector3(pos[3*k],pos[3*k+1]+(up||0),pos[3*k+2]);bb.expandByPoint(v);if(k%7===0)pts.push(v)}bb.pts=pts;return bb}
 /* ---- brújula de los modelos 3D: la aguja apunta al norte (−z de la malla) ---- */
 function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div');el.className='ncmp';
  el.innerHTML='<div class="r"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="30" fill="none" stroke="#c9bfa8" stroke-width="1.5"/><path d="M39 13 L46 39 L39 35 L32 39Z" fill="#c0392b"/><path d="M39 65 L46 39 L39 43 L32 39Z" fill="#7d8b91"/><circle cx="39" cy="39" r="3" fill="#123"/></svg><b>N</b></div>';
@@ -1113,7 +1113,7 @@ if($('#zona3d')){const box=$('#zona3d'),sec=box.closest('section');const VE=4;
    fragmentShader:'uniform sampler2D col;uniform sampler2D cls;uniform float sel;uniform float dim;varying vec2 vUv;void main(){vec4 c=texture2D(col,vUv);float k=floor(texture2D(cls,vUv).r*255./40.+.5);if(abs(k-5.)<.5){float l=dot(c.rgb,vec3(.3,.59,.11));c.rgb=vec3(.68,.58,.88)*(.5+.6*l);}if(sel>0.&&abs(k-sel)>.5){float g=dot(c.rgb,vec3(.3,.59,.11));c.rgb=mix(c.rgb,vec3(g*.9+.08),dim);}gl_FragColor=c;}'});
   scene.add(new THREE.Mesh(geo,mat));
   ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=false;ctl.enabled=false;
-  bb=BB(pos,M,n);bb.max.y+=450;
+  bb=BB(pos,M,n,50);
   ready=true;resize();new ResizeObserver(resize).observe(box);go(idx)}
  function resize(){if(!R)return;const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();FIT(cam,ctl,bb,.75,.94,.7,-.06)}
  let was=false;
