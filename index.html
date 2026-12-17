@@ -513,9 +513,10 @@ svg text{font-family:var(--b)}
       <div class="chips" id="granleg"></div>
     </div>
     <div class="col">
-      <div class="c2" style="display:grid;gap:14px">
-        <div class="card dk"><div class="kpi">151.5</div><div class="kl">d<sub>50</sub> integrado [mm]</div></div>
-        <div class="card"><div class="kpi">5.11</div><div class="kl">C<sub>u</sub> integrado; MG-2 llega a 21.8</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div class="card dk" style="padding:18px 20px"><div class="kpi" style="font-size:54px">151.5</div><div class="kl">d<sub>50</sub> integrado [mm]</div></div>
+        <div class="card" style="padding:18px 20px"><div class="kpi" style="font-size:54px">36.7</div><div class="kl">d<sub>10</sub> integrado [mm]</div></div>
+        <div class="card" style="padding:18px 20px"><div class="kpi" style="font-size:54px">5.11</div><div class="kl">C<sub>u</sub> integrado (MG-2: 21.8)</div></div>
       </div>
       <ul class="l">
         <li>Macrogranulometría GHD (2018), muestras MG-1 a MG-3 en Los Cipreses 2, a 1 km del tramo.</li>
@@ -1166,7 +1167,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
   S.forEach((s,i)=>{const a=i===on;const d=s[2].map((v,k)=>(k?'L':'M')+lx(v)+' '+ly(P[k])).join('');el('path',{d,fill:'none',stroke:s[1],'stroke-width':a?6:2.5,opacity:a?1:.45},svg);
    if(a)s[2].forEach((v,k)=>{el('circle',{cx:lx(v),cy:ly(P[k]),r:7,fill:s[1]},svg)})});
   const s=S[on];txt(svg,lx(s[2][2])-14,ly(50)-14,`d50 = ${fmt(s[2][2])} mm`,{'text-anchor':'end','font-size':22,'font-weight':700,fill:s[1]});
-  $('#granleg').innerHTML=S.map((s,i)=>`<button class="chip ${i===on?'on':''}" data-g="${i}" style="${i===on?`background:${s[1]};border-color:${s[1]}`:''}">${s[0]}</button>`).join('');
+  $('#granleg').innerHTML=S.map((s,i)=>`<button class="chip ${i===on?'on':''}" data-g="${i}" style="${i===on?`background:${s[1]};border-color:${s[1]}`:`border-color:${s[1]}`}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${i===on?'#fff':s[1]};margin-right:8px;vertical-align:middle"></span>${s[0]}</button>`).join('');
   $$('#granleg button').forEach(b=>b.onclick=()=>{on=+b.dataset.g;draw()});}
  draw();}
 
