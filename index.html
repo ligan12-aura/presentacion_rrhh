@@ -575,13 +575,14 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
 
 <section class="s" data-sec="6" data-t="Movilidad del lecho" style="padding-right:770px">
   <div class="hd"><b>6</b>Resultados · Movilidad del lecho</div>
-  <h2>Movilidad del lecho</h2>
+  <h2 style="font-size:42px;white-space:nowrap">Movilidad del lecho por escenario</h2>
   <div class="body" style="grid-template-columns:1fr">
     <div class="col">
       <div class="chips" id="tauchips" style="gap:8px"></div>
-      <div class="bars" id="taubars" style="margin-top:44px"></div>
+      <div class="bars" id="taubars" style="margin-top:34px"></div>
       <div class="fcap">Percentil 90 del esfuerzo de corte τ<sub>90</sub> [Pa], régimen permanente, lecho fijo. Líneas: umbrales del d<sub>10</sub> (27.9 Pa) y del d<sub>50</sub> (115.3 Pa).</div>
       <div class="card" id="tauinfo" style="margin-top:auto;padding:14px 22px"></div>
+      <ul class="l" style="margin-top:0"><li class="w">Con caudales medios solo se mueve R3; la barra no supera el umbral ni con T&nbsp;=&nbsp;100 años (9.8 Pa).</li></ul>
     </div>
     <div style="position:absolute;top:28px;right:44px;bottom:108px;width:700px;display:flex;flex-direction:column;gap:6px">
       <div id="tau3d" class="t3box">
@@ -590,7 +591,7 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
         <div class="t3-zn chips" id="tau3zones"></div>
         <div class="t3-ctl"><div class="chips" id="tau3chips"></div><button class="chip" id="tau3map">Mapa 2D</button></div>
       </div>
-      <div class="fcap">Esfuerzo de corte por umbral sobre el DEM en 3D (relieve ×2.5) para el escenario elegido en la Figura 16; régimen permanente, lecho fijo. Toca una zona para acercarte.</div>
+      <div class="fcap">Esfuerzo de corte por umbral sobre el DEM en 3D (relieve ×2.5) para el escenario elegido a la izquierda; régimen permanente, lecho fijo. Toca una zona para acercarte.</div>
       <div hidden><img class="pz" src="img/tau_a.jpg" alt="Esfuerzo de corte, julio" data-z='{"R1": [0.68, 0.06, 0.99, 0.32], "R2": [0.44, 0.14, 0.9, 0.72], "Barra": [0.5, 0.33, 0.8, 0.68], "R3": [0.05, 0.24, 0.5, 0.78]}'><img class="pz" src="img/tau_b.jpg" alt="Esfuerzo de corte, T = 10 años" data-z='{"R1": [0.68, 0.06, 0.99, 0.32], "R2": [0.44, 0.14, 0.9, 0.72], "Barra": [0.5, 0.33, 0.8, 0.68], "R3": [0.05, 0.24, 0.5, 0.78]}'></div>
     </div>
   </div>
@@ -1181,7 +1182,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
  function draw(){$$('#tauchips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));const d=D[sel];
   const rows=[['Barra',d[5]],['R2 · brazos',d[6]],['R3 · aguas abajo',d[8]]];
   $('#taubars').innerHTML=rows.map((r,k)=>`<div class="brow" style="grid-template-columns:200px 1fr 100px"><b>${r[0]}</b><div class="btrack" style="height:42px">${TH.map(t=>`<div class="thr" style="left:${t[0]/max*100}%">${k===0?`<span>${t[1]}<br>${fmt(t[0])}</span>`:''}</div>`).join('')}<div class="bfill" style="width:${Math.max(.6,r[1]/max*100)}%;background:${r[1]>=27.9?'#e4572e':'#1f7a8c'}"></div></div><b style="font-size:26px;text-align:right">${fmt(r[1])}</b></div>`).join('');
-  $('#tauinfo').innerHTML=`<b>${nm(d[0])} (${fmt(d[1],1)} m³/s)</b><div class="sm">Barra mojada: ${fmt(d[4])} % · R2: ${fmt(d[7])} % de caras sobre el d<sub>10</sub> · R3: ${fmt(d[9])} % sobre el d<sub>10</sub>, ${fmt(d[11])} % sobre el d<sub>50</sub></div>`}
+  $('#tauinfo').innerHTML=`<b>${nm(d[0])} (${fmt(d[1],1)} m³/s)</b><div class="sm">Barra: mojada en ${fmt(d[4])} %, sin movimiento<br>Área sobre el umbral del d<sub>10</sub>: R2 ${fmt(d[7])} % · R3 ${fmt(d[9])} % (d<sub>50</sub>: ${fmt(d[11])} %)</div>`}
  $$('#tauchips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw();window.TAU3&&TAU3.pick(sel)});window.TAUSEL=i=>{sel=i;draw()};draw();}
 
 /* ---- lecho móvil ---- */
