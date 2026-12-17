@@ -575,14 +575,14 @@ section[data-t="Recomendaciones"] .step{padding:22px 22px}section[data-t="Recome
   <div class="body" style="grid-template-columns:1fr">
     <div class="col">
       <div class="chips" id="bedchips"></div>
-      <svg id="bedchart" viewBox="0 0 760 360" style="width:100%;height:300px;flex:none"></svg>
+      <svg id="bedchart" viewBox="0 0 760 360" style="width:100%;height:270px;flex:none"></svg>
       <div class="fcap">Cambio neto de volumen del lecho al término de 1 día [m³]; positivo: depósito.</div>
     </div>
     <div class="col">
       <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:570px"><img src="img/cambio_fondo_v.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, julio y T = 100 años, con las zonas R1, R2, barra y R3 (rojo: erosión; azul: depósito).</figcaption></figure>
       <ul class="l">
-        <li>Barra: ≤ 22 m³ netos; menos del 0.1 % cambia más de 1 cm, incluso con T = 100.</li>
-        <li class="w">La erosión sale de los escalones del DEM: no es aporte natural a la barra.</li>
+        <li>Barra: ≤ 22 m³ netos en todos los escenarios; menos del 0.1 % de su área cambia más de 1 cm, aun con T&nbsp;=&nbsp;100 años.</li>
+        <li class="w">La erosión se concentra en los escalones del DEM; ese material se deposita en R2 y R3, no en la barra.</li>
       </ul>
     </div>
   </div>
@@ -1112,7 +1112,7 @@ function NC(box,cam,ctl){let el=box._nc;if(!el){el=document.createElement('div')
   txt(svg,cx-10,16,'← erosión',{'text-anchor':'end','font-size':21,fill:'#566870'});txt(svg,cx+10,16,'depósito →',{'font-size':21,fill:'#566870'});
   v.forEach((x,i)=>{const y=40+i*76,w=Math.abs(x)*sc;txt(svg,10,y+34,Z[i],{'font-size':23,'font-weight':700,fill:'#14242b'});
    el('rect',{x:x<0?cx-w:cx,y,width:Math.max(2,w),height:50,rx:5,fill:i===0?'#e4572e':(x<0?'#a89878':'#1f7a8c')},svg);
-   txt(svg,x<0?cx-w-8:cx+w+8,y+33,fmt(x,0)+' m³',{'text-anchor':x<0?'end':'start','font-size':23,'font-weight':700,fill:'#14242b'})});}
+   const inn=x<0&&w>120;txt(svg,inn?cx-w+12:(x<0?cx-w-8:cx+w+8),y+33,fmt(x,0)+' m³',{'text-anchor':inn?'start':(x<0?'end':'start'),'font-size':23,'font-weight':700,fill:inn?'#fff':'#14242b'})});}
  $$('#bedchips button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});draw();}
 
 /* ---- alternativas ---- */
