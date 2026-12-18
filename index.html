@@ -515,7 +515,6 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
     <div class="col">
       <div class="chips" id="tauchips" style="gap:8px"></div>
       <div class="bars" id="taubars" style="margin-top:46px"></div>
-      <div class="fcap">Percentil 90 del esfuerzo de corte τ<sub>90</sub> [Pa], régimen permanente, lecho fijo. Líneas: umbrales del d<sub>10</sub> (27.9 Pa) y del d<sub>50</sub> (115.3 Pa).</div>
       <div class="card" id="tauinfo" style="margin-top:auto;padding:14px 22px"></div>
       <ul class="l" style="margin-top:0"><li class="w">Con caudales medios solo se mueve R3; la barra no supera el umbral ni con T&nbsp;=&nbsp;100 años (9.8 Pa).</li></ul>
     </div>
@@ -1145,7 +1144,7 @@ if($('#zona3d')){const box=$('#zona3d'),sec=box.closest('section');const VE=4;
  function draw(){$$('#tauchips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));const d=D[sel];
   const rows=[['Barra',d[5]],['R2 · brazos',d[6]],['R3 · aguas abajo',d[8]]];
   $('#taubars').innerHTML=rows.map((r,k)=>`<div class="brow" style="grid-template-columns:200px 1fr 100px"><b>${r[0]}</b><div class="btrack" style="height:42px">${TH.map(t=>`<div class="thr" style="left:${t[0]/max*100}%">${k===0?`<span>${t[1]}<br>${fmt(t[0])}</span>`:''}</div>`).join('')}<div class="bfill" style="width:${Math.max(.6,r[1]/max*100)}%;background:${r[1]>=27.9?'#e4572e':'#1f7a8c'}"></div></div><b style="font-size:26px;text-align:right">${fmt(r[1])}</b></div>`).join('');
-  $('#tau2img').src='img/tau2d_v3/'+d[0]+'.jpg';$('#tau2sc').textContent=nm(d[0])+' · '+fmt(d[1],1)+' m³/s';$('#tauinfo').innerHTML=`<b>${nm(d[0])} (${fmt(d[1],1)} m³/s)</b><div class="sm">Barra: mojada en ${fmt(d[4])} %, sin movimiento<br>Área sobre el umbral del d<sub>10</sub>: R2 ${fmt(d[7])} % · R3 ${fmt(d[9])} % (d<sub>50</sub>: ${fmt(d[11])} %)</div>`}
+  $('#tau2img').src='img/tau2d_v3/'+d[0]+'.jpg';$('#tau2sc').textContent=nm(d[0])+' · '+fmt(d[1],1)+' m³/s';$('#tauinfo').innerHTML=`<b>${nm(d[0])} (${fmt(d[1],1)} m³/s)</b><div class="sm">Barra: mojada en ${fmt(d[4])} %, sin movimiento</div>`}
  $$('#tauchips button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});draw();}
 
 /* ---- lecho móvil ---- */
