@@ -49,8 +49,8 @@ ul.l li.w::before{background:var(--accent)}
 .tag.r{background:var(--accent);color:#fff}.tag.g{background:var(--teal);color:#fff}
 figure{margin:0;position:relative;background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;min-height:0;cursor:zoom-in;box-shadow:0 8px 24px rgba(13,54,64,.08)}
 figure img{width:100%;height:100%;object-fit:contain;min-height:0;flex:1;border-radius:8px;pointer-events:none}
-figcaption,.fcap{font-size:21px;color:var(--mute);padding:8px 6px 2px;line-height:1.3}.fcap{padding:6px 0 0}figcaption b,.fcap b,.tcap b{color:var(--deep)}
-.tcap{font:600 22px/1.3 var(--b);color:var(--mute);margin-bottom:8px}
+figcaption,.fcap{font-size:24px;color:var(--mute);padding:8px 6px 2px;line-height:1.3}.fcap{padding:6px 0 0}figcaption b,.fcap b,.tcap b{color:var(--deep)}
+.tcap{font:600 24px/1.3 var(--b);color:var(--mute);margin-bottom:8px}
 .pzf::after{display:none}.pzf img.pz{pointer-events:auto;cursor:zoom-in;min-height:0;flex:1 1 0}
 #lbz{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:none;gap:10px;z-index:2}#lbz.on{display:flex}#lbz button{min-height:56px;padding:0 24px;border-radius:28px;font:700 22px/1 var(--h);background:rgba(13,54,64,.88);color:#fff;border:2px solid rgba(255,255,255,.5);box-shadow:0 4px 14px rgba(0,0,0,.25)}#lbz button.on{background:var(--accent);border-color:var(--accent)}
 figure::after{content:"";position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;background:rgba(13,54,64,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center/24px no-repeat}
@@ -407,12 +407,12 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
       <div class="chips" id="granleg"></div>
     </div>
     <div class="col">
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
-        <div class="card dk" style="padding:18px 20px"><div class="kpi" style="font-size:54px">151.5</div><div class="kl">d<sub>50</sub> integrado [mm]</div></div>
-        <div class="card" style="padding:18px 20px"><div class="kpi" style="font-size:54px">36.7</div><div class="kl">d<sub>10</sub> integrado [mm]</div></div>
-        <div class="card" style="padding:18px 20px"><div class="kpi" style="font-size:54px">5.11</div><div class="kl">C<sub>u</sub> integrado (MG-2: 21.8)</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card dk" style="padding:12px 20px"><div class="kpi" style="font-size:48px">151.5</div><div class="kl">d<sub>50</sub> integrado [mm]</div></div>
+        <div class="card" style="padding:12px 20px"><div class="kpi" style="font-size:48px">36.7</div><div class="kl">d<sub>10</sub> integrado [mm]</div></div>
       </div>
-      <ul class="l">
+      <div class="card acc" style="padding:14px 24px"><h3 style="font-size:26px;margin-bottom:4px">Condiciones de borde del modelo con sedimento</h3><ul class="l" style="gap:4px;margin-top:4px;font-size:22px"><li><b>ENTRADA:</b> hidrograma de caudal · <b>SALIDA:</b> profundidad normal (S = 0.002 m/m).</li><li><b>Sedimento en ambos bordes:</b> carga de equilibrio (<i>Equilibrium Load</i>), sin aporte externo.</li></ul></div>
+      <ul class="l" style="font-size:24px;gap:8px">
         <li>Macrogranulometría GHD (2018), muestras MG-1 a MG-3 en Los Cipreses 2, a 1 km del tramo.</li>
         <li>Densidad relativa 2.65 y porosidad 0.3, asignadas a todo el dominio.</li>
         <li>En HEC-RAS: clases de 16 a 256 mm (CG, VCG, SC, LC).</li>
@@ -434,7 +434,6 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
     </div>
     <div class="col" style="justify-content:start;gap:16px">
       <div class="card acc" style="padding:20px 28px"><h3>Criterio de movilidad</h3><p style="margin:0">El lecho se mueve donde el esfuerzo de corte τ<sub>b</sub> supera el esfuerzo crítico τ<sub>c</sub> de la tabla.</p></div>
-      <div class="card" style="padding:20px 28px"><h3>Condiciones de borde del sedimento</h3><ul class="l" style="gap:6px;margin-top:8px;font-size:22px"><li><b>ENTRADA y SALIDA:</b> carga de equilibrio (<i>Equilibrium Load</i>).</li></ul></div>
     </div>
     <div style="grid-column:1/-1;justify-self:center;width:62%">
         <div class="tcap">Esfuerzos críticos según Meyer-Peter y Müller (1948), con θ<sub>c</sub> = 0.047.</div>
@@ -491,7 +490,7 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
     </div>
     <div class="col" style="gap:12px">
       <div class="card" style="padding:16px 16px 6px">
-        <svg id="areachart" viewBox="0 0 560 330" style="width:100%"></svg>
+        <svg id="areachart" viewBox="0 0 560 330" style="width:100%;height:245px"></svg>
       </div>
       <div class="fcap">Área inundada por escenario (profundidad &gt; 5 cm); en crecidas el agua llega al borde del dominio, por lo que son valores mínimos.</div>
       <div class="card dk" id="ainfo"></div>
@@ -524,7 +523,7 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
   <div class="body" style="grid-template-columns:1fr">
     <div class="col">
       <div class="chips" id="bedchips"></div>
-      <svg id="bedchart" viewBox="0 0 760 360" style="width:100%;height:225px;flex:none"></svg>
+      <svg id="bedchart" viewBox="0 0 760 360" style="width:100%;height:200px;flex:none"></svg>
       <div class="fcap">Cambio neto de volumen del lecho al término de 1 día [m³]; positivo: depósito.</div>
     </div>
     <div class="col">
@@ -883,7 +882,7 @@ const MES={Abr:'Abril',May:'Mayo',Jun:'Junio',Jul:'Julio',Ago:'Agosto',Sep:'Sept
 const nm=n=>MES[n]||('T = '+n.slice(1)+' años');
 const fmt=(v,d=1)=>{const[a,b]=Math.abs(v).toFixed(d).split('.');return(v<0?'−':'')+a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')+(b?'.'+b:'')};
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const txt=(p,x,y,s,a)=>{const e=el('text',Object.assign({x,y},a||{}),p);e.textContent=s;return e};
+const txt=(p,x,y,s,a)=>{a=Object.assign({},a||{});a['font-size']=Math.round((+a['font-size']||18)*1.2);const e=el('text',Object.assign({x,y},a),p);e.textContent=s;return e};
 
 /* ---- caudales ---- */
 {const svg=$('#qchart');let sel=3;
