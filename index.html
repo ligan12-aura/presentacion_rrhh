@@ -471,16 +471,8 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
 <section class="s" data-sec="6" data-t="Profundidades y velocidades">
   <div class="hd"><b>6</b>Resultados · Hidráulica</div>
   <h2>Profundidad y velocidad: julio y T = 100 años</h2>
-  <div class="body c2w" style="grid-template-columns:1.75fr 1fr">
-    <figure><img src="img/prof_vel_v2.jpg" alt="Profundidad y velocidad máximas"><figcaption>Profundidad (arriba) y velocidad (abajo) máximas, julio y T = 100 años, lecho fijo; misma escala de velocidad (0 a 6 m/s). Elaboración propia en QGIS.</figcaption></figure>
-    <div class="col">
-      <div class="card"><div class="kpi">2.7–3.3 <small>m/s</small></div><div class="kl">V<sub>95</sub> con caudales medios; hasta 4.5 m/s en la curva S2</div></div>
-      <ul class="l">
-        <li>Crecidas: planicie con V &lt; 1 m/s; cauce principal con 3 a 5 m/s.</li>
-        <li>En S2 la velocidad máxima baja al subir el caudal: más flujo escurre por la planicie.</li>
-        <li class="w">En los escalones del DEM aparecen velocidades puntuales de 8 a 21 m/s, sin significado físico. Por eso se informa el percentil 95.</li>
-      </ul>
-    </div>
+  <div class="body" style="grid-template-columns:1fr">
+    <figure><div class="chips" id="pvchips" style="justify-content:center;margin-bottom:6px"><button class="chip on" data-f="prof" style="min-height:44px;padding:4px 18px;font-size:20px">Profundidad</button><button class="chip" data-f="vel" style="min-height:44px;padding:4px 18px;font-size:20px">Velocidad</button></div><img id="pvimg" src="img/prof_v.jpg" data-full="img/prof_vel_v2.jpg" alt="Profundidad y velocidad máximas"><figcaption>Profundidad y velocidad máximas, julio (izquierda) y T = 100 años (derecha), lecho fijo; misma escala de velocidad (0 a 6 m/s). Elaboración propia en QGIS.</figcaption></figure>
   </div>
 </section>
 
@@ -525,17 +517,17 @@ section[data-t^="Anexo:"] table td,section[data-t^="Anexo:"] table th{padding:5p
   </div>
 </section>
 
-<section class="s" data-sec="6" data-t="Modelo de lecho móvil" style="padding-right:640px">
+<section class="s" data-sec="6" data-t="Modelo de lecho móvil" style="padding-right:900px">
   <div class="hd"><b>6</b>Resultados · Lecho móvil</div>
   <h2>Modelo de lecho móvil</h2>
   <div class="body" style="grid-template-columns:1fr">
     <div class="col">
       <div class="chips" id="bedchips"></div>
-      <svg id="bedchart" viewBox="0 0 760 360" style="width:100%;height:270px;flex:none"></svg>
+      <svg id="bedchart" viewBox="0 0 760 360" style="width:100%;height:225px;flex:none"></svg>
       <div class="fcap">Cambio neto de volumen del lecho al término de 1 día [m³]; positivo: depósito.</div>
     </div>
     <div class="col">
-      <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:570px"><img src="img/cambio_fondo_v.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, julio y T = 100 años, con las zonas R1, R2, barra y R3 y los dos escalones del DEM (rojo: erosión; azul: depósito).</figcaption></figure>
+      <figure style="position:absolute;top:28px;right:44px;bottom:108px;width:820px"><div class="chips" id="fondochips" style="justify-content:center;margin-bottom:6px"><button class="chip on" data-f="jul" style="min-height:44px;padding:4px 16px;font-size:20px">Julio (277.1 m³/s)</button><button class="chip fl" data-f="t100" style="min-height:44px;padding:4px 16px;font-size:20px">T = 100 años (1867 m³/s)</button></div><img id="fondoimg" src="img/cambio_fondo_jul.jpg" alt="Cambio de fondo"><figcaption>Cambio de fondo al término de 1 día, con las zonas R1, R2, barra y R3 y los escalones del DEM (rojo: erosión; azul: depósito).</figcaption></figure>
       <ul class="l">
         <li>Barra: ≤ 22 m³ netos en todos los escenarios; menos del 0.1 % de su área cambia más de 1 cm, aun con T&nbsp;=&nbsp;100 años.</li>
         <li class="w">La erosión se concentra en los escalones del DEM; ese material se deposita en R2 y R3, no en la barra.</li>
@@ -1147,6 +1139,8 @@ if($('#zona3d')){const box=$('#zona3d'),sec=box.closest('section');const VE=4;
    el('rect',{x:x<0?cx-w:cx,y,width:Math.max(2,w),height:50,rx:5,fill:i===0?'#e4572e':(x<0?'#a89878':'#1f7a8c')},svg);
    const inn=x<0&&w>120;txt(svg,inn?cx-w+12:(x<0?cx-w-8:cx+w+8),y+33,fmt(x,0)+' m³',{'text-anchor':inn?'start':(x<0?'end':'start'),'font-size':23,'font-weight':700,fill:inn?'#fff':'#14242b'})});}
  $$('#bedchips button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});draw();}
+ {const pi=$('#pvimg');new Image().src='img/vel_v.jpg';$$('#pvchips button').forEach(b=>b.onclick=e=>{e.stopPropagation();pi.src='img/'+b.dataset.f+'_v.jpg';$$('#pvchips button').forEach(c=>c.classList.toggle('on',c===b))});}
+ {const fi=$('#fondoimg');new Image().src='img/cambio_fondo_t100.jpg';$$('#fondochips button').forEach(b=>b.onclick=e=>{e.stopPropagation();fi.src='img/cambio_fondo_'+b.dataset.f+'.jpg';$$('#fondochips button').forEach(c=>c.classList.toggle('on',c===b))});}
 
 /* ---- alternativas ---- */
 
